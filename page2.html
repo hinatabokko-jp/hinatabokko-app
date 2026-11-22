@@ -350,7 +350,7 @@ h1 {
   flex-basis: 100%;
 }
 
-/* 問題文ボックス（数直線文章題用） */
+/* 問題文ボックス（数直線文章題・平均文章題用） */
 .problem-box {
   background: #212836;
   border: 1px solid #343e52;
@@ -367,6 +367,20 @@ h1 {
 .problem-box .highlight {
   color: #ffca58;
   font-weight: 800;
+}
+
+.average-answer-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+
+.unit-label {
+  font-size: 22px;
+  font-weight: 800;
+  color: #f2f4f8;
 }
 
 /* 二重数直線コンテナ */
@@ -948,7 +962,7 @@ function playCorrectSound() {
   } catch (e) {}
 }
 
-let TOTAL = 20;
+let TOTAL = 22;
 
 let questions = [];
 let current = 0;
@@ -980,6 +994,51 @@ function gcd(a, b) {
 // 最小公倍数
 function lcm(a, b) {
   return (a * b) / gcd(a, b);
+}
+
+// 小学5年生向け 平均の問題生成（2問用：整数または小数第1位までで割り切れる数値のみ）
+function makeAverageQuestions() {
+  // 1問目：5個のデータの平均（5で割るため、合計がどんな整数でも必ず整数または小数第1位で割り切れる）
+  const base1 = rand(14, 34);
+  const v1 = base1 - rand(2, 5);
+  const v2 = base1 + rand(2, 6);
+  const v3 = base1 - rand(1, 4);
+  const v4 = base1 + rand(1, 5);
+  const v5 = base1 + rand(-3, 4);
+  const sum1 = v1 + v2 + v3 + v4 + v5;
+  const q1Avg = Number((sum1 / 5).toFixed(1));
+
+  const q1 = {
+    type: "平均（小学5年）",
+    kind: "average_problem",
+    text: `5つの箱に入っているカードの枚数は、それぞれ<span class="highlight">${v1}枚</span>、<span class="highlight">${v2}枚</span>、<span class="highlight">${v3}枚</span>、<span class="highlight">${v4}枚</span>、<span class="highlight">${v5}枚</span>です。1つの箱あたりの平均は何枚ですか？`,
+    unit: "枚",
+    answers: [q1Avg],
+    explanation: `合計は ${v1} ＋ ${v2} ＋ ${v3} ＋ ${v4} ＋ ${v5} ＝ ${sum1}（枚）。<br>5つの箱でわるので ${sum1} ÷ 5 ＝ ${q1Avg}枚 です。`
+  };
+
+  // 2問目：4個のデータの平均（合計を偶数にすることで、4で割ったとき必ず整数または小数第1位(.5)で割り切れる）
+  const base2 = rand(35, 80);
+  const s1 = base2 - rand(3, 9);
+  const s2 = base2 + rand(3, 9);
+  const s3 = base2 - rand(2, 8);
+  let s4 = base2 + rand(1, 8);
+  if ((s1 + s2 + s3 + s4) % 2 !== 0) {
+    s4 += 1;
+  }
+  const sum2 = s1 + s2 + s3 + s4;
+  const q2Avg = Number((sum2 / 4).toFixed(1));
+
+  const q2 = {
+    type: "平均（小学5年）",
+    kind: "average_problem",
+    text: `算数のテストを4回受けました。点数はそれぞれ<span class="highlight">${s1}点</span>、<span class="highlight">${s2}点</span>、<span class="highlight">${s3}点</span>、<span class="highlight">${s4}点</span>でした。4回の平均は何点ですか？`,
+    unit: "点",
+    answers: [q2Avg],
+    explanation: `合計は ${s1} ＋ ${s2} ＋ ${s3} ＋ ${s4} ＝ ${sum2}（点）。<br>4回分なので ${sum2} ÷ 4 ＝ ${q2Avg}点 です。`
+  };
+
+  return [q1, q2];
 }
 
 // 数直線文章題生成テンプレート
@@ -1239,6 +1298,32 @@ class Scratchpad {
 }
 
 let scratchpadInstance = null;
+
+function bindScratchpadTools() {
+  const canvasEl = document.getElementById("scratch-canvas");
+  if (!canvasEl) return;
+  scratchpadInstance = new Scratchpad(canvasEl);
+
+  const penBtn = document.getElementById("tool-pen");
+  const eraserBtn = document.getElementById("tool-eraser");
+  const clearBtn = document.getElementById("tool-clear");
+
+  penBtn.addEventListener("click", () => {
+    scratchpadInstance.setMode("pen");
+    penBtn.classList.add("active");
+    eraserBtn.classList.remove("active");
+  });
+
+  eraserBtn.addEventListener("click", () => {
+    scratchpadInstance.setMode("eraser");
+    eraserBtn.classList.add("active");
+    penBtn.classList.remove("active");
+  });
+
+  clearBtn.addEventListener("click", () => {
+    scratchpadInstance.clear();
+  });
+}
 
 function makeQuestions() {
   const q = [];
@@ -1624,6 +1709,10 @@ function makeQuestions() {
   const b9 = [makeWordProblem(), makeWordProblem()];
   q.push(...b9);
 
+  // 10. 平均（小学5年生向け・2問）
+  const b10 = makeAverageQuestions();
+  q.push(...b10);
+
   TOTAL = q.length;
   return q;
 }
@@ -1632,6 +1721,7 @@ function makeQuestions() {
 /* スタート画面 */
 function showStart() {
   removeKeyListener();
+  answered = false;
 
   document.getElementById("screen").innerHTML = `
     <div class="start">
@@ -1649,7 +1739,8 @@ function showStart() {
         6. 通分（共通の分母） (2問)<br>
         7. 通分（通分後の分子） (1問)<br>
         8. 分数同士の計算 (3問)<br>
-        9. 数直線文章題 (2問)
+        9. 数直線文章題 (2問)<br>
+        10. 平均（小学5年） (2問)
       </p>
       <button id="btn-start" class="btn-primary">
         スタート
@@ -1687,6 +1778,7 @@ function removeKeyListener() {
 /* 問題表示 */
 function renderQuestion() {
   removeKeyListener();
+  answered = false;
 
   const q = questions[current];
   activeBoxIndex = 0;
@@ -1765,28 +1857,82 @@ function renderQuestion() {
       </div>
     `;
 
-    const canvasEl = document.getElementById("scratch-canvas");
-    scratchpadInstance = new Scratchpad(canvasEl);
+    bindScratchpadTools();
+  } else if (q.kind === "average_problem") {
+    userInputs = new Array(q.answers.length).fill("");
 
-    const penBtn = document.getElementById("tool-pen");
-    const eraserBtn = document.getElementById("tool-eraser");
-    const clearBtn = document.getElementById("tool-clear");
+    document.getElementById("screen").innerHTML = `
+      <h1>計算トレーニング</h1>
+      <div class="quiz-layout">
+        <div class="pane-left">
+          <div class="progress-wrap">
+            <div class="progress-info">
+              <span>第 ${current + 1} 問 / ${TOTAL} 問</span>
+              <span>正解 ${score} 問</span>
+            </div>
+            <div class="bar">
+              <span style="width:${(current / TOTAL) * 100}%"></span>
+            </div>
+          </div>
 
-    penBtn.addEventListener("click", () => {
-      scratchpadInstance.setMode("pen");
-      penBtn.classList.add("active");
-      eraserBtn.classList.remove("active");
-    });
+          <div class="category-wrap">
+            <span class="category">${q.type}</span>
+          </div>
 
-    eraserBtn.addEventListener("click", () => {
-      scratchpadInstance.setMode("eraser");
-      eraserBtn.classList.add("active");
-      penBtn.classList.remove("active");
-    });
+          <div class="problem-box">
+            ${q.text}
+          </div>
 
-    clearBtn.addEventListener("click", () => {
-      scratchpadInstance.clear();
-    });
+          <div class="average-answer-row">
+            <div id="box-0" class="answer-box active" data-index="0" style="min-width:110px;"></div>
+            <span class="unit-label">${q.unit}</span>
+          </div>
+
+          <!-- ひっ算手書きメモエリア -->
+          <div class="scratchpad-card" style="margin-top:16px;">
+            <div class="scratchpad-header">
+              <div class="scratchpad-title">
+                ✍️ ひっ算・計算メモスペース
+              </div>
+              <div class="scratchpad-tools">
+                <button class="tool-btn active" id="tool-pen">ペン</button>
+                <button class="tool-btn" id="tool-eraser">消しゴム</button>
+                <button class="tool-btn" id="tool-clear">全消去</button>
+              </div>
+            </div>
+            <div class="scratchpad-container" style="height:200px;">
+              <canvas id="scratch-canvas" class="scratchpad-canvas"></canvas>
+            </div>
+          </div>
+
+          <div id="feedback" class="feedback"></div>
+        </div>
+
+        <div class="pane-right">
+          <div class="keypad" id="keypad">
+            <button class="key" data-key="1">1</button>
+            <button class="key" data-key="2">2</button>
+            <button class="key" data-key="3">3</button>
+
+            <button class="key" data-key="4">4</button>
+            <button class="key" data-key="5">5</button>
+            <button class="key" data-key="6">6</button>
+
+            <button class="key" data-key="7">7</button>
+            <button class="key" data-key="8">8</button>
+            <button class="key" data-key="9">9</button>
+
+            <button class="key action" data-key="0">0</button>
+            <button class="key action" data-key=".">.</button>
+            <button class="key action" data-key="back">⌫</button>
+          </div>
+
+          <button class="decide" id="submit">決定</button>
+        </div>
+      </div>
+    `;
+
+    bindScratchpadTools();
   } else {
     userInputs = new Array(q.answers.length).fill("");
     const qTextClass = (q.kind === "common_numerators") ? "q-text full-width" : "q-text";
@@ -1934,28 +2080,7 @@ function renderQuestion() {
     `;
 
     if (showScratchpad) {
-      const canvasEl = document.getElementById("scratch-canvas");
-      scratchpadInstance = new Scratchpad(canvasEl);
-
-      const penBtn = document.getElementById("tool-pen");
-      const eraserBtn = document.getElementById("tool-eraser");
-      const clearBtn = document.getElementById("tool-clear");
-
-      penBtn.addEventListener("click", () => {
-        scratchpadInstance.setMode("pen");
-        penBtn.classList.add("active");
-        eraserBtn.classList.remove("active");
-      });
-
-      eraserBtn.addEventListener("click", () => {
-        scratchpadInstance.setMode("eraser");
-        eraserBtn.classList.add("active");
-        penBtn.classList.remove("active");
-      });
-
-      clearBtn.addEventListener("click", () => {
-        scratchpadInstance.clear();
-      });
+      bindScratchpadTools();
     }
   }
 
@@ -1991,8 +2116,12 @@ function renderQuestion() {
         activeBoxIndex--;
         updateBoxHighlights();
       }
+    } else if (k === ".") {
+      if (q.kind !== "average_problem") return;
+      if (currentVal.includes(".") || currentVal.length === 0 || currentVal.length >= 5) return;
+      userInputs[activeBoxIndex] += ".";
     } else {
-      if (currentVal.length >= 5) return;
+      if (currentVal.length >= 6) return;
       userInputs[activeBoxIndex] += k;
 
       if (userInputs.length > 1 && activeBoxIndex < userInputs.length - 1) {
@@ -2005,7 +2134,7 @@ function renderQuestion() {
 
     boxes.forEach((b, idx) => {
       b.textContent = userInputs[idx];
-      if (q.kind === "word_problem" || q.kind.startsWith("fraction_calc")) {
+      if (q.kind === "word_problem" || q.kind.startsWith("fraction_calc") || q.kind === "average_problem") {
         b.classList.toggle("filled", userInputs[idx] !== "");
       }
     });
@@ -2023,6 +2152,8 @@ function renderQuestion() {
 
     if (e.key >= "0" && e.key <= "9") {
       inputKey(e.key);
+    } else if (e.key === "." && q.kind === "average_problem") {
+      inputKey(".");
     } else if (e.key === "Backspace") {
       inputKey("back");
     } else if (e.key === "Enter") {
@@ -2087,9 +2218,9 @@ function checkAnswer(keys, btn) {
 
   const feedback = document.getElementById("feedback");
 
-  const hasEmpty = userInputs.some(val => val === "");
+  const hasEmpty = userInputs.some(val => val === "" || val.endsWith("."));
   if (hasEmpty) {
-    feedback.innerHTML = "答えを入力してください。";
+    feedback.innerHTML = "答えを正しく入力してください。";
     feedback.className = "feedback wrong";
     return;
   }
@@ -2099,7 +2230,13 @@ function checkAnswer(keys, btn) {
   btn.disabled = true;
 
   const q = questions[current];
-  const isCorrect = userInputs.every((val, idx) => Number(val) === q.answers[idx]);
+  const isCorrect = userInputs.every((val, idx) => {
+    if (q.kind === "average_problem") {
+      const expected = String(q.answers[idx]);
+      return val === expected;
+    }
+    return Number(val) === q.answers[idx];
+  });
 
   if (isCorrect) {
     score++;
@@ -2142,6 +2279,19 @@ function showWrongModal() {
         </div>
         <div class="modal-label">正解の数値</div>
         <div class="modal-answer-list">${answersHtml}</div>
+        <button class="modal-button" id="modal-next">もう一度挑戦する (Enter)</button>
+      </div>
+    `;
+  } else if (q.kind === "average_problem") {
+    overlay.innerHTML = `
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-title">❌ 不正解</div>
+        <div class="modal-problem">${q.text}</div>
+        <div style="color:#adb5c4; font-size:14px; text-align:left; margin-bottom:12px; background:#141821; padding:10px 14px; border-radius:10px;">
+          💡 <strong>解き方のコツ:</strong><br>${q.explanation}
+        </div>
+        <div class="modal-label">正しい答え</div>
+        <div class="modal-answer">${q.answers[0]} ${q.unit}</div>
         <button class="modal-button" id="modal-next">もう一度挑戦する (Enter)</button>
       </div>
     `;
@@ -2255,7 +2405,7 @@ function showResult() {
   removeKeyListener();
 
   const totalPlayed = Math.min(current, TOTAL);
-  const percent = Math.round((score / totalPlayed) * 100);
+  const percent = totalPlayed > 0 ? Math.round((score / totalPlayed) * 100) : 0;
 
   const message =
     percent === 100
