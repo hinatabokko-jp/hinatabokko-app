@@ -1070,35 +1070,38 @@ function lcm(a, b) {
   return (a * b) / gcd(a, b);
 }
 
-// 小学5年生向け 平均の問題生成（2問用）
+// 小学5年生向け 平均の問題生成（2問用：整数または小数第1位までで割り切れる数値のみ）
 function makeAverageQuestions() {
-  const q1Avg = rand(12, 35);
-  const d1 = rand(1, 5);
-  const d2 = rand(1, 5);
-  const v1 = q1Avg - d1;
-  const v2 = q1Avg + d2;
-  const v3 = q1Avg + (d1 - d2);
-  const sum1 = v1 + v2 + v3;
+  // 1問目：5個のデータの平均（5で割るため、合計がどんな整数でも必ず整数または小数第1位で割り切れる）
+  const base1 = rand(14, 34);
+  const v1 = base1 - rand(2, 5);
+  const v2 = base1 + rand(2, 6);
+  const v3 = base1 - rand(1, 4);
+  const v4 = base1 + rand(1, 5);
+  const v5 = base1 + rand(-3, 4);
+  const sum1 = v1 + v2 + v3 + v4 + v5;
+  const q1Avg = Number((sum1 / 5).toFixed(1));
 
   const q1 = {
     type: "平均（小学5年）",
     kind: "average_problem",
-    text: `3つの箱に入っているカードの枚数は、それぞれ<span class="highlight">${v1}枚</span>、<span class="highlight">${v2}枚</span>、<span class="highlight">${v3}枚</span>です。1つの箱あたりの平均は何枚ですか？`,
+    text: `5つの箱に入っているカードの枚数は、それぞれ<span class="highlight">${v1}枚</span>、<span class="highlight">${v2}枚</span>、<span class="highlight">${v3}枚</span>、<span class="highlight">${v4}枚</span>、<span class="highlight">${v5}枚</span>です。1つの箱あたりの平均は何枚ですか？`,
     unit: "枚",
     answers: [q1Avg],
-    explanation: `合計は ${v1} ＋ ${v2} ＋ ${v3} ＝ ${sum1}（枚）。<br>3つの箱でわるので ${sum1} ÷ 3 ＝ ${q1Avg}枚 です。`
+    explanation: `合計は ${v1} ＋ ${v2} ＋ ${v3} ＋ ${v4} ＋ ${v5} ＝ ${sum1}（枚）。<br>5つの箱でわるので ${sum1} ÷ 5 ＝ ${q1Avg}枚 です。`
   };
 
-  const q2Avg = rand(25, 80);
-  const p1 = rand(2, 8);
-  const p2 = rand(2, 8);
-  const p3 = rand(2, 8);
-  const p4 = rand(2, 8);
-  const s1 = q2Avg - p1;
-  const s2 = q2Avg + p2;
-  const s3 = q2Avg - p3;
-  const s4 = q2Avg + p4;
+  // 2問目：4個のデータの平均（合計を偶数にすることで、4で割ったとき必ず整数または小数第1位(.5)で割り切れる）
+  const base2 = rand(35, 80);
+  const s1 = base2 - rand(3, 9);
+  const s2 = base2 + rand(3, 9);
+  const s3 = base2 - rand(2, 8);
+  let s4 = base2 + rand(1, 8);
+  if ((s1 + s2 + s3 + s4) % 2 !== 0) {
+    s4 += 1;
+  }
   const sum2 = s1 + s2 + s3 + s4;
+  const q2Avg = Number((sum2 / 4).toFixed(1));
 
   const q2 = {
     type: "平均（小学5年）",
@@ -1993,7 +1996,8 @@ function renderQuestion() {
             <button class="key" data-key="8">8</button>
             <button class="key" data-key="9">9</button>
 
-            <button class="key action zero" data-key="0">0</button>
+            <button class="key action" data-key="0">0</button>
+            <button class="key action" data-key=".">.</button>
             <button class="key action" data-key="back">⌫</button>
           </div>
 
@@ -2186,8 +2190,12 @@ function renderQuestion() {
         activeBoxIndex--;
         updateBoxHighlights();
       }
+    } else if (k === ".") {
+      if (q.kind !== "average_problem") return;
+      if (currentVal.includes(".") || currentVal.length === 0 || currentVal.length >= 5) return;
+      userInputs[activeBoxIndex] += ".";
     } else {
-      if (currentVal.length >= 5) return;
+      if (currentVal.length >= 6) return;
       userInputs[activeBoxIndex] += k;
 
       if (userInputs.length > 1 && activeBoxIndex < userInputs.length - 1) {
@@ -2218,6 +2226,8 @@ function renderQuestion() {
 
     if (e.key >= "0" && e.key <= "9") {
       inputKey(e.key);
+    } else if (e.key === "." && q.kind === "average_problem") {
+      inputKey(".");
     } else if (e.key === "Backspace") {
       inputKey("back");
     } else if (e.key === "Enter") {
@@ -2282,9 +2292,9 @@ function checkAnswer(keys, btn) {
 
   const feedback = document.getElementById("feedback");
 
-  const hasEmpty = userInputs.some(val => val === "");
+  const hasEmpty = userInputs.some(val => val === "" || val.endsWith("."));
   if (hasEmpty) {
-    feedback.innerHTML = "答えを入力してください。";
+    feedback.innerHTML = "答えを正しく入力してください。";
     feedback.className = "feedback wrong";
     return;
   }
@@ -2294,7 +2304,13 @@ function checkAnswer(keys, btn) {
   btn.disabled = true;
 
   const q = questions[current];
-  const isCorrect = userInputs.every((val, idx) => Number(val) === q.answers[idx]);
+  const isCorrect = userInputs.every((val, idx) => {
+    if (q.kind === "average_problem") {
+      const expected = String(q.answers[idx]);
+      return val === expected;
+    }
+    return Number(val) === q.answers[idx];
+  });
 
   if (isCorrect) {
     score++;
