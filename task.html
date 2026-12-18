@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>タスクカレンダー</title>
+  <style>
+    :root {
+      --bg-grad: radial-gradient(circle at 15% 15%, #1e293b 0%, #0f172a 55%, #020617 100%);
+      --glass-bg: rgba(30, 41, 59, 0.58);
+      --glass-border: rgba(148, 163, 184, 0.18);
+      --cell-bg: rgba(15, 23, 42, 0.52);
+      --cell-bg-off: rgba(15, 23, 42, 0.25);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --sun-color: #fb7185;
+      --sat-color: #60a5fa;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --gold-glow: rgba(251, 191, 36, 0.45);
+      --complete-bg: rgba(16, 185, 129, 0.24);
+      --complete-border: #34d399;
+      --stamp-color: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", "Meiryo", sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      padding: 10px 12px 12px;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ヘッダー */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      flex-shrink: 0;
+      gap: 10px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn, .icon-btn {
+      background: rgba(51, 65, 85, 0.65);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .nav-btn:hover, .icon-btn:hover {
+      background: rgba(71, 85, 105, 0.85);
+    }
+
+    .nav-btn:active, .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .month-title {
+      font-size: clamp(18px, 2.3vw, 26px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      min-width: 145px;
+      text-align: center;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .legend-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* メイン領域（左ボタンパネル + カレンダー + 右端ゲージ） */
+    .main-area {
+      flex: 1;
+      display: flex;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    /* 左端のアプリリンクボタンパネル */
+    .links-panel {
+      width: clamp(92px, 9.5vw, 128px);
+      flex-shrink: 0;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 8px 7px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow-y: auto;
+    }
+
+    .links-panel::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .links-panel::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+
+    .link-btn {
+      flex: 1;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 10px;
+      padding: 4px 5px;
+      font-size: clamp(10px, 0.95vw, 12px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-main);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      word-break: break-word;
+    }
+
+    .link-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+    }
+
+    .link-btn:active {
+      transform: scale(0.94);
+    }
+
+    .link-btn.chat-btn {
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .link-btn.chat-btn:hover {
+      background: rgba(52, 211, 153, 0.25);
+      border-color: #34d399;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.25);
+    }
+
+    .link-btn.life-btn {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .link-btn.life-btn:hover {
+      background: rgba(251, 191, 36, 0.24);
+      border-color: #fbbf24;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.25);
+    }
+
+    .calendar-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 8px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      gap: 6px;
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .weekday {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 0;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.45);
+      color: var(--text-sub);
+    }
+
+    .weekday.sun { color: var(--sun-color); }
+    .weekday.sat { color: var(--sat-color); }
+
+    .grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-auto-rows: 1fr;
+      gap: 6px;
+      min-height: 0;
+    }
+
+    .day-cell {
+      background: var(--cell-bg);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      position: relative;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .day-cell.other-month {
+      opacity: 0.28;
+      background: var(--cell-bg-off);
+    }
+
+    .day-cell.weekend,
+    .day-cell.holiday-off {
+      background: var(--cell-bg-off);
+    }
+
+    .day-cell.today {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4), inset 0 0 14px rgba(56, 189, 248, 0.12);
+    }
+
+    .day-cell.completed {
+      background: var(--complete-bg);
+      border-color: var(--complete-border);
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.45), inset 0 0 12px rgba(52, 211, 153, 0.16);
+    }
+
+    .day-cell.completed .task-box.checked {
+      background: rgba(6, 78, 59, 0.55);
+      border-color: rgba(52, 211, 153, 0.6);
+    }
+
+    .day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 3px;
+      flex-shrink: 0;
+      min-height: 18px;
+    }
+
+    .day-num {
+      font-size: clamp(13px, 1.4vw, 17px);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-main);
+    }
+
+    .day-cell.sun .day-num,
+    .day-cell.holiday .day-num {
+      color: var(--sun-color);
+    }
+
+    .day-cell.sat .day-num {
+      color: var(--sat-color);
+    }
+
+    .holiday-name {
+      font-size: 9px;
+      color: var(--sun-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 700;
+      flex: 1;
+      text-align: right;
+    }
+
+    .complete-badge {
+      font-size: 9px;
+      font-weight: 800;
+      color: #064e3b;
+      background: #34d399;
+      padding: 1px 5px;
+      border-radius: 999px;
+      animation: popIn 0.25s ease;
+    }
+
+    /* 4項目 2x2 グリッド */
+    .tasks-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 4px;
+      min-height: 0;
+    }
+
+    .task-box {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .task-box:hover {
+      border-color: rgba(148, 163, 184, 0.45);
+      background: rgba(51, 65, 85, 0.72);
+    }
+
+    .task-box:active {
+      transform: scale(0.92);
+    }
+
+    .task-label {
+      font-size: clamp(9px, 0.9vw, 12px);
+      font-weight: 700;
+      color: rgba(203, 213, 225, 0.55);
+      text-align: center;
+      padding: 0 2px;
+      line-height: 1.1;
+      pointer-events: none;
+    }
+
+    .task-box.checked {
+      background: rgba(15, 23, 42, 0.8);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .task-box.checked .task-label {
+      opacity: 0.2;
+    }
+
+    .stamp-mark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      animation: stampBounce 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stamp-circle {
+      height: 68%;
+      width: auto;
+      aspect-ratio: 1 / 1;
+      max-width: 42px;
+      max-height: 42px;
+      border-radius: 50%;
+      border: 4px solid var(--stamp-color);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .stamp-img {
+      width: 86%;
+      height: 86%;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+    }
+
+    .off-label {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: rgba(148, 163, 184, 0.45);
+      font-weight: 700;
+    }
+
+    /* 右端の縦型達成ゲージ */
+    .gauge-panel {
+      width: clamp(92px, 9.5vw, 128px);
+      flex-shrink: 0;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gauge-panel.achieved {
+      border-color: var(--gold);
+      box-shadow: 0 0 22px var(--gold-glow), inset 0 0 18px rgba(251, 191, 36, 0.14);
+    }
+
+    .gauge-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.3;
+      color: #e2e8f0;
+    }
+
+    .gauge-goal {
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: var(--gold);
+      line-height: 1.25;
+      width: 100%;
+    }
+
+    .gauge-panel.achieved .gauge-goal {
+      background: linear-gradient(135deg, #f59e0b, #fde047);
+      color: #0f172a;
+      border-color: #fef08a;
+      animation: bounceCelebrate 0.9s infinite alternate ease-in-out;
+    }
+
+    .gauge-track {
+      flex: 1;
+      width: 44px;
+      min-height: 120px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid rgba(148, 163, 184, 0.3);
+      border-radius: 999px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gauge-fill {
+      width: 100%;
+      height: 0%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #38bdf8 0%, #34d399 65%, #10b981 100%);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+      transition: height 0.45s cubic-bezier(0.34, 1.36, 0.64, 1), background 0.35s ease;
+      position: relative;
+    }
+
+    .gauge-panel.achieved .gauge-fill {
+      background: linear-gradient(180deg, #fef08a 0%, #fbbf24 55%, #f59e0b 100%);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.85);
+    }
+
+    .gauge-percent {
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 900;
+      color: #f8fafc;
+      line-height: 1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .gauge-panel.achieved .gauge-percent {
+      color: var(--gold);
+    }
+
+    .gauge-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    /* モーダル */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+
+    .setting-section {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .setting-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 8px;
+    }
+
+    .setting-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #cbd5e1;
+    }
+
+    .stamp-type-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .radio-pill {
+      flex: 1;
+      text-align: center;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.5);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .radio-pill.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.18);
+      color: #e0f2fe;
+    }
+
+    .color-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .color-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .color-swatch.active {
+      border-color: #ffffff;
+      transform: scale(1.12);
+    }
+
+    .img-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .img-preview {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      object-fit: contain;
+    }
+
+    .task-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 紙吹雪キャンバス */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    @keyframes stampBounce {
+      0% { transform: scale(0.2); opacity: 0; }
+      70% { transform: scale(1.16); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes bounceCelebrate {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-4px) scale(1.04); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app">
+    <header class="header">
+      <div class="nav-group">
+        <button class="nav-btn" id="prevBtn" aria-label="前の月">◀</button>
+        <div class="month-title" id="monthTitle">2026年 12月</div>
+        <button class="nav-btn" id="nextBtn" aria-label="次の月">▶</button>
+        <button class="nav-btn" id="todayBtn">今月</button>
+      </div>
+
+      <div class="legend" id="legend"></div>
+
+      <div class="controls">
+        <button class="icon-btn" id="soundToggleBtn" title="効果音のオン/オフ">🔊</button>
+        <button class="icon-btn" id="settingsBtn">⚙ 設定</button>
+      </div>
+    </header>
+
+    <div class="main-area">
+      <!-- 左端のアプリリンクボタン -->
+      <nav class="links-panel" aria-label="学習・家族アプリリンク">
+        <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/page2" target="_blank" rel="noopener noreferrer">計算<br>トレーニング</a>
+        <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/" target="_blank" rel="noopener noreferrer">漢字テスト</a>
+        <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/page3.html" target="_blank" rel="noopener noreferrer">理科<br>トレーニング</a>
+        <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/page1" target="_blank" rel="noopener noreferrer">社会科<br>トレーニング</a>
+        <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/page4" target="_blank" rel="noopener noreferrer">百人一首</a>
+        <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app2/hikkitai.html" target="_blank" rel="noopener noreferrer">筆記体</a>
+        <a class="link-btn life-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app2/asagohan.html" target="_blank" rel="noopener noreferrer">朝ごはん</a>
+        <a class="link-btn chat-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app2/page28.html" target="_blank" rel="noopener noreferrer">FamilyChat<br>おとうさん</a>
+        <a class="link-btn chat-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app2/page26.html" target="_blank" rel="noopener noreferrer">FamilyChat<br>おかあさん</a>
+      </nav>
+
+      <div class="calendar-wrap">
+        <div class="weekdays">
+          <div class="weekday sun">日</div>
+          <div class="weekday">月</div>
+          <div class="weekday">火</div>
+          <div class="weekday">水</div>
+          <div class="weekday">木</div>
+          <div class="weekday">金</div>
+          <div class="weekday sat">土</div>
+        </div>
+        <div class="grid" id="calendarGrid"></div>
+      </div>
+
+      <aside class="gauge-panel" id="gaugePanel">
+        <div class="gauge-title">今月の<br>たっせいゲージ</div>
+        <div class="gauge-goal" id="gaugeGoal">100%で<br>おこづかい<br>ゲット！</div>
+        <div class="gauge-track">
+          <div class="gauge-fill" id="gaugeFill"></div>
+        </div>
+        <div class="gauge-percent" id="gaugePercent">0%</div>
+        <div class="gauge-count" id="gaugeCount">0 / 0</div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 設定モーダル -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2>カレンダー設定</h2>
+
+      <div class="setting-section">
+        <span class="setting-label">スタンプの種類</span>
+        <div class="stamp-type-row">
+          <div class="radio-pill" id="typeCircle">〇（まる）</div>
+          <div class="radio-pill" id="typeImage">好きな画像</div>
+        </div>
+
+        <div id="circleOptions">
+          <div class="color-row" id="colorSwatches"></div>
+        </div>
+
+        <div id="imageOptions" style="display:none;">
+          <input type="file" id="imageFileInput" accept="image/*" />
+          <div class="img-preview-row">
+            <img id="imagePreview" class="img-preview" alt="プレビュー" />
+            <span style="font-size:12px; color:#94a3b8;">端末の画像を選ぶと、スタンプとして押せます</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-section">
+        <span class="setting-label">4つのタスク名（短縮ラベル）</span>
+        <div class="task-inputs">
+          <input type="text" class="text-input" id="taskName0" placeholder="タスク1" />
+          <input type="text" class="text-input" id="taskName1" placeholder="タスク2" />
+          <input type="text" class="text-input" id="taskName2" placeholder="タスク3" />
+          <input type="text" class="text-input" id="taskName3" placeholder="タスク4" />
+        </div>
+      </div>
+
+      <div class="setting-section">
+        <span class="setting-label">表示・音の設定</span>
+        <div class="toggle-row">
+          <span>祝日はタスクをお休みにする</span>
+          <input type="checkbox" id="holidayOffToggle" />
+        </div>
+        <div class="toggle-row">
+          <span>効果音を鳴らす</span>
+          <input type="checkbox" id="soundSettingToggle" />
+        </div>
+      </div>
+
+      <div class="setting-section">
+        <button class="btn-danger" id="resetMonthBtn">今月のスタンプをすべてリセット</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" id="closeSettingsBtn">保存して閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_DATA = 'kids_task_calendar_data_v1';
+    const STORAGE_KEY_SETTINGS = 'kids_task_calendar_settings_v1';
+
+    const STAMP_COLORS = ['#34d399', '#38bdf8', '#fb7185', '#fbbf24', '#c084fc'];
+    const TASK_BADGE_COLORS = ['#38bdf8', '#a78bfa', '#fbbf24', '#fb7185'];
+
+    const DEFAULT_SETTINGS = {
+      stampType: 'circle', // 'circle' | 'image'
+      stampColor: '#34d399',
+      stampImage: '',
+      taskLabels: ['計算', '漢字', 'チャレンジ', '宿題'],
+      taskFullNames: [
+        '計算トレーニングアプリ',
+        '漢字テストアプリ',
+        'チャレンジ（進研ゼミ）',
+        '宿題'
+      ],
+      holidayOff: true,
+      soundOn: true
+    };
+
+    let settings = loadSettings();
+    let checkData = loadData();
+    const today = new Date();
+    let currentYear = today.getFullYear();
+    let currentMonth = today.getMonth(); // 0-11
+    let lastAchievedKey = null;
+
+    // 効果音（Web Audio API）
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, startOffset, duration, type = 'sine', volume = 0.14) {
+      if (!settings.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + startOffset);
+      gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + startOffset + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startOffset + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + startOffset);
+      osc.stop(ctx.currentTime + startOffset + duration + 0.02);
+    }
+
+    function playStampSound() {
+      playTone(660, 0, 0.09, 'triangle', 0.14);
+      playTone(880, 0.05, 0.12, 'sine', 0.12);
+    }
+
+    function playUncheckSound() {
+      playTone(330, 0, 0.08, 'sine', 0.08);
+    }
+
+    function playDayCompleteSound() {
+      playTone(523.25, 0, 0.12, 'triangle', 0.14);
+      playTone(659.25, 0.09, 0.12, 'triangle', 0.14);
+      playTone(783.99, 0.18, 0.2, 'triangle', 0.16);
+    }
+
+    function playFanfare() {
+      if (!settings.soundOn) return;
+      const notes = [
+        [523.25, 0.0, 0.14],
+        [523.25, 0.16, 0.14],
+        [523.25, 0.32, 0.14],
+        [659.25, 0.48, 0.24],
+        [783.99, 0.74, 0.24],
+        [1046.5, 1.0, 0.55]
+      ];
+      notes.forEach(([f, t, d]) => playTone(f, t, d, 'triangle', 0.16));
+    }
+
+    // 紙吹雪アニメーション
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti() {
+      const colors = ['#fbbf24', '#38bdf8', '#fb7185', '#34d399', '#c084fc', '#fde047'];
+      for (let i = 0; i < 140; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * confettiCanvas.height * 0.4,
+          w: 7 + Math.random() * 8,
+          h: 5 + Math.random() * 7,
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: 2.8 + Math.random() * 4.2,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.22,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles = confettiParticles.filter(p => p.y < confettiCanvas.height + 30);
+      for (const p of confettiParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      }
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    // 日本の祝日計算（春分・秋分・ハッピーマンデー・振替休日・国民の休日対応）
+    function getNthWeekday(year, month, weekday, n) {
+      const first = new Date(year, month, 1);
+      const offset = (weekday - first.getDay() + 7) % 7;
+      return 1 + offset + (n - 1) * 7;
+    }
+
+    function getVernalEquinox(year) {
+      return Math.floor(20.8431 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
+    }
+
+    function getAutumnEquinox(year) {
+      return Math.floor(23.2488 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
+    }
+
+    function getJapaneseHolidays(year) {
+      const map = {};
+      const add = (m, d, name) => {
+        map[`${year}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`] = name;
+      };
+
+      add(0, 1, '元日');
+      add(0, getNthWeekday(year, 0, 1, 2), '成人の日');
+      add(1, 11, '建国記念の日');
+      if (year >= 2020) add(1, 23, '天皇誕生日');
+      add(2, getVernalEquinox(year), '春分の日');
+      add(3, 29, '昭和の日');
+      add(4, 3, '憲法記念日');
+      add(4, 4, 'みどりの日');
+      add(4, 5, 'こどもの日');
+      add(6, getNthWeekday(year, 6, 1, 3), '海の日');
+      if (year >= 2016) add(7, 11, '山の日');
+      add(8, getNthWeekday(year, 8, 1, 3), '敬老の日');
+      add(8, getAutumnEquinox(year), '秋分の日');
+      add(9, getNthWeekday(year, 9, 1, 2), 'スポーツの日');
+      add(10, 3, '文化の日');
+      add(10, 23, '勤労感謝の日');
+
+      // 振替休日
+      const baseKeys = Object.keys(map).sort();
+      for (const key of baseKeys) {
+        const [y, m, d] = key.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        if (dt.getDay() === 0) {
+          let next = new Date(y, m - 1, d + 1);
+          while (map[formatDateKey(next.getFullYear(), next.getMonth(), next.getDate())]) {
+            next.setDate(next.getDate() + 1);
+          }
+          map[formatDateKey(next.getFullYear(), next.getMonth(), next.getDate())] = '振替休日';
+        }
+      }
+
+      // 国民の休日（祝日に挟まれた平日）
+      for (let m = 0; m < 12; m++) {
+        const days = new Date(year, m + 1, 0).getDate();
+        for (let d = 1; d <= days; d++) {
+          const k = formatDateKey(year, m, d);
+          if (map[k]) continue;
+          const prev = new Date(year, m, d - 1);
+          const next = new Date(year, m, d + 1);
+          const pk = formatDateKey(prev.getFullYear(), prev.getMonth(), prev.getDate());
+          const nk = formatDateKey(next.getFullYear(), next.getMonth(), next.getDate());
+          if (map[pk] && map[nk] && new Date(year, m, d).getDay() !== 0) {
+            map[k] = '国民の休日';
+          }
+        }
+      }
+
+      return map;
+    }
+
+    function formatDateKey(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+        return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
+      } catch {
+        return { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function saveSettings() {
+      localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DATA);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(checkData));
+    }
+
+    function renderLegend() {
+      const legend = document.getElementById('legend');
+      legend.innerHTML = '';
+      settings.taskLabels.forEach((label, idx) => {
+        const item = document.createElement('div');
+        item.className = 'legend-item';
+        const badge = document.createElement('span');
+        badge.className = 'legend-badge';
+        badge.style.background = TASK_BADGE_COLORS[idx];
+        badge.textContent = idx + 1;
+        const text = document.createElement('span');
+        text.textContent = label;
+        item.appendChild(badge);
+        item.appendChild(text);
+        legend.appendChild(item);
+      });
+    }
+
+    function createStampElement() {
+      const wrap = document.createElement('div');
+      wrap.className = 'stamp-mark';
+      if (settings.stampType === 'image' && settings.stampImage) {
+        const img = document.createElement('img');
+        img.className = 'stamp-img';
+        img.src = settings.stampImage;
+        img.alt = 'スタンプ';
+        wrap.appendChild(img);
+      } else {
+        const circle = document.createElement('div');
+        circle.className = 'stamp-circle';
+        circle.style.borderColor = settings.stampColor;
+        wrap.appendChild(circle);
+      }
+      return wrap;
+    }
+
+    function updateGauge(triggerCelebrate = false) {
+      const holidays = getJapaneseHolidays(currentYear);
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      let totalTasks = 0;
+      let doneTasks = 0;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dow = new Date(currentYear, currentMonth, d).getDay();
+        if (dow === 0 || dow === 6) continue;
+        const key = formatDateKey(currentYear, currentMonth, d);
+        if (settings.holidayOff && holidays[key]) continue;
+
+        totalTasks += 4;
+        const arr = checkData[key];
+        if (Array.isArray(arr)) {
+          doneTasks += arr.filter(Boolean).length;
+        }
+      }
+
+      const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      const panel = document.getElementById('gaugePanel');
+      const fill = document.getElementById('gaugeFill');
+      const pctEl = document.getElementById('gaugePercent');
+      const countEl = document.getElementById('gaugeCount');
+      const goalEl = document.getElementById('gaugeGoal');
+
+      fill.style.height = `${pct}%`;
+      pctEl.textContent = `${pct}%`;
+      countEl.textContent = `${doneTasks} / ${totalTasks}`;
+
+      const monthKey = `${currentYear}-${currentMonth + 1}`;
+      const isAchieved = totalTasks > 0 && pct === 100;
+
+      if (isAchieved) {
+        panel.classList.add('achieved');
+        goalEl.innerHTML = '🎉<br>おこづかい<br>ゲット！';
+        if (triggerCelebrate && lastAchievedKey !== monthKey) {
+          lastAchievedKey = monthKey;
+          playFanfare();
+          launchConfetti();
+        }
+      } else {
+        panel.classList.remove('achieved');
+        goalEl.innerHTML = '100%で<br>おこづかい<br>ゲット！';
+        if (lastAchievedKey === monthKey) lastAchievedKey = null;
+      }
+    }
+
+    function renderCalendar() {
+      document.documentElement.style.setProperty('--stamp-color', settings.stampColor);
+      document.getElementById('monthTitle').textContent = `${currentYear}年 ${currentMonth + 1}月`;
+      document.getElementById('soundToggleBtn').textContent = settings.soundOn ? '🔊' : '🔇';
+      renderLegend();
+
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
+      const holidays = getJapaneseHolidays(currentYear);
+      const firstDay = new Date(currentYear, currentMonth, 1);
+      const startDow = firstDay.getDay();
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
+
+      const totalCells = Math.ceil((startDow + daysInMonth) / 7) * 7;
+      const todayKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+      for (let i = 0; i < totalCells; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'day-cell';
+
+        let y = currentYear;
+        let m = currentMonth;
+        let d;
+        let isOther = false;
+
+        if (i < startDow) {
+          d = prevMonthDays - startDow + i + 1;
+          m = currentMonth - 1;
+          if (m < 0) { m = 11; y--; }
+          isOther = true;
+        } else if (i >= startDow + daysInMonth) {
+          d = i - startDow - daysInMonth + 1;
+          m = currentMonth + 1;
+          if (m > 11) { m = 0; y++; }
+          isOther = true;
+        } else {
+          d = i - startDow + 1;
+        }
+
+        const dow = i % 7;
+        const dateKey = formatDateKey(y, m, d);
+        const holidayName = y === currentYear ? holidays[dateKey] : null;
+        const isWeekend = dow === 0 || dow === 6;
+        const isTaskDay = !isOther && !isWeekend && !(settings.holidayOff && holidayName);
+
+        if (isOther) cell.classList.add('other-month');
+        if (dow === 0) cell.classList.add('sun');
+        if (dow === 6) cell.classList.add('sat');
+        if (isWeekend) cell.classList.add('weekend');
+        if (holidayName) cell.classList.add('holiday');
+        if (holidayName && settings.holidayOff) cell.classList.add('holiday-off');
+        if (dateKey === todayKey) cell.classList.add('today');
+
+        const header = document.createElement('div');
+        header.className = 'day-header';
+
+        const num = document.createElement('span');
+        num.className = 'day-num';
+        num.textContent = d;
+        header.appendChild(num);
+
+        if (holidayName) {
+          const hn = document.createElement('span');
+          hn.className = 'holiday-name';
+          hn.textContent = holidayName;
+          hn.title = holidayName;
+          header.appendChild(hn);
+        } else if (isTaskDay) {
+          const dayState = checkData[dateKey] || [false, false, false, false];
+          if (dayState.every(Boolean)) {
+            cell.classList.add('completed');
+            const badge = document.createElement('span');
+            badge.className = 'complete-badge';
+            badge.textContent = 'コンプ!';
+            header.appendChild(badge);
+          }
+        }
+
+        cell.appendChild(header);
+
+        if (isTaskDay) {
+          const dayState = checkData[dateKey] || [false, false, false, false];
+          const tasksGrid = document.createElement('div');
+          tasksGrid.className = 'tasks-grid';
+
+          for (let t = 0; t < 4; t++) {
+            const box = document.createElement('div');
+            box.className = 'task-box' + (dayState[t] ? ' checked' : '');
+            box.title = settings.taskLabels[t];
+
+            const label = document.createElement('span');
+            label.className = 'task-label';
+            label.textContent = settings.taskLabels[t];
+            box.appendChild(label);
+
+            if (dayState[t]) {
+              box.appendChild(createStampElement());
+            }
+
+            box.addEventListener('click', () => {
+              const arr = checkData[dateKey] ? [...checkData[dateKey]] : [false, false, false, false];
+              const wasComplete = arr.every(Boolean);
+              arr[t] = !arr[t];
+              checkData[dateKey] = arr;
+              saveData();
+
+              if (arr[t]) {
+                if (!wasComplete && arr.every(Boolean)) {
+                  playDayCompleteSound();
+                } else {
+                  playStampSound();
+                }
+              } else {
+                playUncheckSound();
+              }
+
+              renderCalendar();
+              updateGauge(true);
+            });
+
+            tasksGrid.appendChild(box);
+          }
+          cell.appendChild(tasksGrid);
+        } else if (!isOther && (holidayName && settings.holidayOff)) {
+          const off = document.createElement('div');
+          off.className = 'off-label';
+          off.textContent = 'おやすみ';
+          cell.appendChild(off);
+        }
+
+        grid.appendChild(cell);
+      }
+
+      updateGauge(false);
+    }
+
+    // ナビゲーション
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      currentMonth--;
+      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+      renderCalendar();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      currentMonth++;
+      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+      renderCalendar();
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      currentYear = today.getFullYear();
+      currentMonth = today.getMonth();
+      renderCalendar();
+    });
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      settings.soundOn = !settings.soundOn;
+      saveSettings();
+      document.getElementById('soundToggleBtn').textContent = settings.soundOn ? '🔊' : '🔇';
+    });
+
+    // 設定モーダル制御
+    const modal = document.getElementById('settingsModal');
+    const typeCircle = document.getElementById('typeCircle');
+    const typeImage = document.getElementById('typeImage');
+    const circleOptions = document.getElementById('circleOptions');
+    const imageOptions = document.getElementById('imageOptions');
+    const imagePreview = document.getElementById('imagePreview');
+    const colorSwatches = document.getElementById('colorSwatches');
+
+    function syncSettingsUI() {
+      typeCircle.classList.toggle('active', settings.stampType === 'circle');
+      typeImage.classList.toggle('active', settings.stampType === 'image');
+      circleOptions.style.display = settings.stampType === 'circle' ? 'block' : 'none';
+      imageOptions.style.display = settings.stampType === 'image' ? 'block' : 'none';
+
+      colorSwatches.innerHTML = '';
+      STAMP_COLORS.forEach(c => {
+        const sw = document.createElement('div');
+        sw.className = 'color-swatch' + (settings.stampColor === c ? ' active' : '');
+        sw.style.background = c;
+        sw.addEventListener('click', () => {
+          settings.stampColor = c;
+          syncSettingsUI();
+        });
+        colorSwatches.appendChild(sw);
+      });
+
+      if (settings.stampImage) {
+        imagePreview.src = settings.stampImage;
+        imagePreview.style.display = 'block';
+      } else {
+        imagePreview.style.display = 'none';
+      }
+
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`taskName${i}`).value = settings.taskLabels[i] || '';
+      }
+      document.getElementById('holidayOffToggle').checked = settings.holidayOff;
+      document.getElementById('soundSettingToggle').checked = settings.soundOn;
+    }
+
+    typeCircle.addEventListener('click', () => {
+      settings.stampType = 'circle';
+      syncSettingsUI();
+    });
+
+    typeImage.addEventListener('click', () => {
+      settings.stampType = 'image';
+      syncSettingsUI();
+    });
+
+    document.getElementById('imageFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        settings.stampImage = reader.result;
+        settings.stampType = 'image';
+        syncSettingsUI();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('settingsBtn').addEventListener('click', () => {
+      syncSettingsUI();
+      modal.classList.add('open');
+    });
+
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+      for (let i = 0; i < 4; i++) {
+        const val = document.getElementById(`taskName${i}`).value.trim();
+        if (val) settings.taskLabels[i] = val;
+      }
+      settings.holidayOff = document.getElementById('holidayOffToggle').checked;
+      settings.soundOn = document.getElementById('soundSettingToggle').checked;
+      saveSettings();
+      modal.classList.remove('open');
+      renderCalendar();
+    });
+
+    document.getElementById('resetMonthBtn').addEventListener('click', () => {
+      if (!confirm(`${currentYear}年${currentMonth + 1}月のスタンプをすべて消しますか？`)) return;
+      const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-`;
+      Object.keys(checkData).forEach(k => {
+        if (k.startsWith(prefix)) delete checkData[k];
+      });
+      saveData();
+      lastAchievedKey = null;
+      renderCalendar();
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    // 初期描画
+    renderCalendar();
+  </script>
+</body>
+</html>
