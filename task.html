@@ -740,16 +740,16 @@
       100% { transform: translateY(-4px) scale(1.04); }
     }
 
-    /* 印刷用スタイル（白背景・黒線のインク節約仕様） */
+    /* 印刷用スタイル（白背景・黒線のインク節約仕様 / 余白広め・縮小） */
     @page {
       size: A4 landscape;
-      margin: 8mm;
+      margin: 16mm;
     }
 
     @media print {
       html, body {
-        width: 100%;
-        height: 100%;
+        width: auto;
+        height: auto;
         overflow: visible;
         background: #ffffff !important;
         color: #000000 !important;
@@ -769,61 +769,66 @@
 
       .app {
         width: 100%;
-        height: 100vh;
+        height: auto;
         padding: 0;
         gap: 6px;
         background: #ffffff !important;
+        zoom: 0.78;
       }
 
       .header {
         background: #ffffff !important;
         border: none !important;
-        border-bottom: 2px solid #000000 !important;
+        border-bottom: 1.5px solid #000000 !important;
         border-radius: 0 !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        padding: 2px 4px 6px !important;
+        padding: 2px 2px 5px !important;
       }
 
       .month-title {
         color: #000000 !important;
-        font-size: 20pt !important;
+        font-size: 15pt !important;
         min-width: auto;
         text-align: left;
       }
 
       .legend {
         color: #000000 !important;
-        gap: 8px;
+        gap: 6px;
+        font-size: 9.5pt;
       }
 
       .legend-item {
         background: #ffffff !important;
         border: 1px solid #000000 !important;
         color: #000000 !important;
-        padding: 2px 8px;
+        padding: 1px 6px;
       }
 
       .legend-badge {
         background: #ffffff !important;
         color: #000000 !important;
         border: 1px solid #000000 !important;
+        width: 15px;
+        height: 15px;
+        font-size: 9pt;
       }
 
       .main-area {
         display: block;
-        height: calc(100% - 46px);
+        height: auto;
       }
 
       .calendar-wrap {
-        height: 100%;
+        height: auto;
         background: #ffffff !important;
         border: 1px solid #000000 !important;
         border-radius: 0 !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        padding: 4px;
-        gap: 4px;
+        padding: 3px;
+        gap: 3px;
       }
 
       .weekdays {
@@ -836,8 +841,8 @@
         color: #000000 !important;
         border: 1px solid #000000;
         border-radius: 0;
-        font-size: 11pt;
-        padding: 3px 0;
+        font-size: 9.5pt;
+        padding: 2px 0;
       }
 
       .weekday.sun,
@@ -847,7 +852,8 @@
 
       .grid {
         gap: 0;
-        height: 100%;
+        height: auto;
+        grid-auto-rows: minmax(76px, auto);
       }
 
       .day-cell {
@@ -855,8 +861,10 @@
         border: 1px solid #000000 !important;
         border-radius: 0 !important;
         box-shadow: none !important;
-        padding: 3px;
+        padding: 2.5px;
         color: #000000 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
       .day-cell.other-month {
@@ -871,6 +879,11 @@
         box-shadow: none !important;
       }
 
+      .day-header {
+        margin-bottom: 2px;
+        min-height: 14px;
+      }
+
       .day-num,
       .day-cell.sun .day-num,
       .day-cell.sat .day-num,
@@ -878,17 +891,25 @@
       .holiday-name,
       .off-label {
         color: #000000 !important;
+        font-size: 10pt;
+      }
+
+      .holiday-name {
+        font-size: 7.5pt;
       }
 
       .complete-badge {
         background: #ffffff !important;
         color: #000000 !important;
         border: 1px solid #000000 !important;
+        font-size: 7pt;
+        padding: 0 3px;
         animation: none !important;
       }
 
       .tasks-grid {
         gap: 2px;
+        min-height: 46px;
       }
 
       .task-box {
@@ -905,7 +926,7 @@
 
       .task-label {
         color: #000000 !important;
-        font-size: 8.5pt !important;
+        font-size: 7.5pt !important;
       }
 
       .task-box.checked .task-label {
@@ -918,7 +939,9 @@
 
       .stamp-circle {
         border-color: #000000 !important;
-        border-width: 2.5px !important;
+        border-width: 2px !important;
+        max-width: 26px;
+        max-height: 26px;
         box-shadow: none !important;
       }
 
