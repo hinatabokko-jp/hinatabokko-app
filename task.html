@@ -143,20 +143,10 @@
       font-weight: 700;
       padding: 4px 9px;
       border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      border: 1px solid rgba(52, 211, 153, 0.5);
       background: rgba(15, 23, 42, 0.65);
-      color: #cbd5e1;
-      white-space: nowrap;
-    }
-
-    .sync-pill.synced {
-      border-color: rgba(52, 211, 153, 0.5);
       color: #6ee7b7;
-    }
-
-    .sync-pill.error {
-      border-color: rgba(251, 113, 133, 0.5);
-      color: #fda4af;
+      white-space: nowrap;
     }
 
     /* メイン領域 */
@@ -766,7 +756,7 @@
       <div class="legend" id="legend"></div>
 
       <div class="controls">
-        <span class="sync-pill" id="syncStatus">DB接続中...</span>
+        <span class="sync-pill" id="syncStatus">ブラウザ保存</span>
         <button class="icon-btn" id="soundToggleBtn" title="効果音のオン/オフ">🔊</button>
         <button class="icon-btn" id="settingsBtn">⚙ 設定</button>
       </div>
@@ -867,23 +857,7 @@
     </div>
   </div>
 
-  <!-- Firebase Compat SDK (GitHub Pages / ブラウザ直置き向け) -->
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyDIsyG5ksP67YlOz77sDxQdSpATPSx1etA",
-      authDomain: "family-chat-3e0d6.firebaseapp.com",
-      databaseURL: "https://family-chat-3e0d6-default-rtdb.firebaseio.com",
-      projectId: "family-chat-3e0d6",
-      storageBucket: "family-chat-3e0d6.firebasestorage.app",
-      messagingSenderId: "929536387295",
-      appId: "1:929536387295:web:84d62b03ef370f19f7a16a",
-      measurementId: "G-CT2HGLK75T"
-    };
-
     const STORAGE_KEY_DATA = 'kids_task_calendar_data_v1';
     const STORAGE_KEY_SETTINGS = 'kids_task_calendar_settings_v1';
     const STORAGE_KEY_LOCAL_IMAGE = 'kids_task_calendar_stamp_image_v1';
@@ -912,18 +886,6 @@
     let currentYear = today.getFullYear();
     let currentMonth = today.getMonth();
     let lastAchievedKey = null;
-
-    let db = null;
-    let auth = null;
-    let currentUid = null;
-    let isDbReady = false;
-
-    function setSyncStatus(text, state = '') {
-      const el = document.getElementById('syncStatus');
-      if (!el) return;
-      el.textContent = text;
-      el.className = 'sync-pill' + (state ? ` ${state}` : '');
-    }
 
     // 効果音
     let audioCtx = null;
@@ -1169,113 +1131,6 @@
       localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(checkData));
     }
 
-    // Firebase 初期化＆匿名認証＆同期
-    function initFirebaseSync() {
-      try {
-        if (!firebase.apps.length) {
-          firebase.initializeApp(firebaseConfig);
-        }
-        auth = firebase.auth();
-        db = firebase.database();
-
-        auth.onAuthStateChanged((user) => {
-          if (user) {
-            currentUid = user.uid;
-            isDbReady = true;
-            setSyncStatus('同期済', 'synced');
-            attachDbListeners();
-          }
-        });
-
-        auth.signInAnonymously().catch((err) => {
-          console.error('匿名認証エラー:', err);
-          setSyncStatus('認証エラー', 'error');
-        });
-      } catch (err) {
-        console.error('Firebase初期化エラー:', err);
-        setSyncStatus('オフライン', 'error');
-      }
-    }
-
-    function attachDbListeners() {
-      if (!db || !currentUid) return;
-
-      // 〇チェック状況のリアルタイム購読
-      db.ref('task_calendar_data').on('value', (snap) => {
-        const val = snap.val() || {};
-        const nextData = {};
-        Object.keys(val).forEach(dateKey => {
-          nextData[dateKey] = normalizeDayArray(val[dateKey]);
-        });
-        checkData = nextData;
-        saveDataLocal();
-        renderCalendar();
-        updateGauge(false);
-        setSyncStatus('同期済', 'synced');
-      }, (err) => {
-        console.error('task_calendar_data 読込エラー:', err);
-        setSyncStatus('同期エラー', 'error');
-      });
-
-      // 設定のリアルタイム購読（stampImageは端末ローカル維持）
-      db.ref('task_calendar_settings').on('value', (snap) => {
-        const remote = snap.val();
-        if (!remote) return;
-        const localImg = localStorage.getItem(STORAGE_KEY_LOCAL_IMAGE) || settings.stampImage || '';
-        settings = {
-          ...DEFAULT_SETTINGS,
-          ...settings,
-          stampType: remote.stampType === 'image' && localImg ? 'image' : (remote.stampType || 'circle'),
-          stampColor: remote.stampColor || DEFAULT_SETTINGS.stampColor,
-          taskLabels: Array.isArray(remote.taskLabels) && remote.taskLabels.length === 4
-            ? remote.taskLabels
-            : settings.taskLabels,
-          holidayOff: typeof remote.holidayOff === 'boolean' ? remote.holidayOff : settings.holidayOff,
-          soundOn: typeof remote.soundOn === 'boolean' ? remote.soundOn : settings.soundOn,
-          stampImage: localImg
-        };
-        saveSettingsLocal();
-        renderCalendar();
-      });
-    }
-
-    function syncDayToDb(dateKey, arr) {
-      saveDataLocal();
-      if (!isDbReady || !db) return;
-      setSyncStatus('保存中...');
-      const hasAny = arr.some(Boolean);
-      const ref = db.ref(`task_calendar_data/${dateKey}`);
-      const req = hasAny
-        ? ref.set({
-            0: Boolean(arr[0]),
-            1: Boolean(arr[1]),
-            2: Boolean(arr[2]),
-            3: Boolean(arr[3]),
-            updatedAt: Date.now(),
-            updatedBy: currentUid || 'anon'
-          })
-        : ref.remove();
-
-      req.then(() => setSyncStatus('同期済', 'synced'))
-         .catch(() => setSyncStatus('保存失敗', 'error'));
-    }
-
-    function syncSettingsToDb() {
-      saveSettingsLocal();
-      if (!isDbReady || !db) return;
-      setSyncStatus('保存中...');
-      db.ref('task_calendar_settings').set({
-        stampType: settings.stampType === 'image' ? 'image' : 'circle',
-        stampColor: settings.stampColor,
-        taskLabels: settings.taskLabels,
-        holidayOff: settings.holidayOff,
-        soundOn: settings.soundOn,
-        updatedAt: Date.now(),
-        updatedBy: currentUid || 'anon'
-      }).then(() => setSyncStatus('同期済', 'synced'))
-        .catch(() => setSyncStatus('保存失敗', 'error'));
-    }
-
     function renderLegend() {
       const legend = document.getElementById('legend');
       legend.innerHTML = '';
@@ -1465,8 +1320,12 @@
               const arr = normalizeDayArray(checkData[dateKey]);
               const wasComplete = arr.every(Boolean);
               arr[t] = !arr[t];
-              checkData[dateKey] = arr;
-              syncDayToDb(dateKey, arr);
+              if (arr.some(Boolean)) {
+                checkData[dateKey] = arr;
+              } else {
+                delete checkData[dateKey];
+              }
+              saveDataLocal();
 
               if (arr[t]) {
                 if (!wasComplete && arr.every(Boolean)) {
@@ -1519,7 +1378,7 @@
 
     document.getElementById('soundToggleBtn').addEventListener('click', () => {
       settings.soundOn = !settings.soundOn;
-      syncSettingsToDb();
+      saveSettingsLocal();
       document.getElementById('soundToggleBtn').textContent = settings.soundOn ? '🔊' : '🔇';
     });
 
@@ -1598,7 +1457,7 @@
       }
       settings.holidayOff = document.getElementById('holidayOffToggle').checked;
       settings.soundOn = document.getElementById('soundSettingToggle').checked;
-      syncSettingsToDb();
+      saveSettingsLocal();
       modal.classList.remove('open');
       renderCalendar();
     });
@@ -1606,15 +1465,10 @@
     document.getElementById('resetMonthBtn').addEventListener('click', () => {
       if (!confirm(`${currentYear}年${currentMonth + 1}月のスタンプをすべて消しますか？`)) return;
       const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-`;
-      const keysToDelete = Object.keys(checkData).filter(k => k.startsWith(prefix));
-      keysToDelete.forEach(k => delete checkData[k]);
+      Object.keys(checkData).forEach(k => {
+        if (k.startsWith(prefix)) delete checkData[k];
+      });
       saveDataLocal();
-
-      if (isDbReady && db) {
-        const updates = {};
-        keysToDelete.forEach(k => { updates[`task_calendar_data/${k}`] = null; });
-        db.ref().update(updates).catch(() => {});
-      }
 
       lastAchievedKey = null;
       renderCalendar();
@@ -1624,9 +1478,8 @@
       if (e.target === modal) modal.classList.remove('open');
     });
 
-    // 初期描画＆Firebase接続
+    // 初期描画
     renderCalendar();
-    initFirebaseSync();
   </script>
 </body>
 </html>
