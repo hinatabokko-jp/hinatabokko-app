@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>理科トレーニング</title>
   
-<!-- confetti.js for celebration effects ---->
+<!-- confetti.js for celebration effects -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
 <style>
@@ -588,93 +588,6 @@ h1 {
   margin: 12px 0;
 }
 
-/* JSON管理画面用スタイル */
-.admin-container {
-  text-align: left;
-}
-.admin-toolbar {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-.admin-list {
-  max-height: 320px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 20px;
-  padding-right: 4px;
-}
-.admin-item {
-  background: #212836;
-  border: 1px solid #343e52;
-  border-radius: 12px;
-  padding: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-.admin-item-info {
-  flex: 1;
-  overflow: hidden;
-}
-.admin-item-q {
-  font-size: 14px;
-  font-weight: 700;
-  color: #f1f5f9;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.admin-item-a {
-  font-size: 12px;
-  color: #34d399;
-  margin-top: 4px;
-}
-.admin-actions {
-  display: flex;
-  gap: 6px;
-}
-.btn-small {
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  border: 0;
-  cursor: pointer;
-}
-.btn-edit { background: #3b82f6; color: #fff; }
-.btn-delete { background: #ef4444; color: #fff; }
-
-.form-group {
-  margin-bottom: 14px;
-}
-.form-label {
-  display: block;
-  font-size: 13px;
-  color: #9da6b6;
-  margin-bottom: 6px;
-  font-weight: 700;
-}
-.form-textarea {
-  width: 100%;
-  background: #222938;
-  border: 1px solid #343e52;
-  border-radius: 10px;
-  padding: 10px 12px;
-  color: #f2f4f8;
-  font-size: 15px;
-  font-family: inherit;
-  resize: vertical;
-  min-height: 80px;
-}
-.form-textarea:focus {
-  outline: none;
-  border-color: #10b981;
-}
-
 @media(max-width:480px) {
   body { padding: 10px; }
   .app { padding: 18px 14px; border-radius: 20px; }
@@ -792,13 +705,11 @@ let scratchpadInstance = null;
 
 async function loadQuestions() {
   try {
-    // 外部JSONファイルをフェッチ（同階層の questions.json を想定）
     const response = await fetch('science-questions.json');
     if (!response.ok) throw new Error('JSONの読み込みに失敗しました');
     rawQuestions = await response.json();
   } catch (err) {
     console.warn('外部JSONの取得に失敗したため、デフォルトデータを使用します', err);
-    // フォールバック用初期データ
     rawQuestions = [
       { mondai: "０℃よりも低い気温の言い表し方（３種類）", kotae: "マイナス\n零下(れいか)\n氷点下" },
       { mondai: "夏の大三角形は、以下の３つの１等星を結んでできる。\n・こと座の（   ）←織姫(おりひめ)星\n・わし座の（   ）←彦星(ひこぼし)\n・はくちょう座の（   ）", kotae: "ベガ\nアルタイル\nデネブ" }
@@ -824,7 +735,6 @@ function formatTextWithRuby(text) {
 
 function formatAnswer(kotaeText) {
   if (!kotaeText) return "";
-  // 改行またはカンマ区切りで展開して表示
   const lines = kotaeText.split(/\r?\n|,/).map(item => item.trim()).filter(Boolean);
   return lines.map(item => formatTextWithRuby(item)).join('<br>');
 }
@@ -1020,8 +930,6 @@ function showStart() {
       <div class="set-grid">
         ${setCardsHtml}
       </div>
-
-      <button id="btn-admin" class="btn-secondary" style="margin-top:12px; font-size=10px">⚙️ 問題JSONデータ管理・編集</button>
     </div>
   `;
 
@@ -1032,126 +940,6 @@ function showStart() {
       startGame(selectedSet);
     });
   });
-
-  document.getElementById("btn-admin").addEventListener("click", () => {
-    initAudio();
-    showAdminScreen();
-  });
-}
-
-/* JSONデータ管理・編集画面 */
-function showAdminScreen() {
-  renderAdminList();
-}
-
-function renderAdminList() {
-  let listHtml = "";
-  rawQuestions.forEach((q, idx) => {
-    listHtml += `
-      <div class="admin-item">
-        <div class="admin-item-info">
-          <div class="admin-item-q">#${idx + 1}: ${escapeHtml(q.mondai)}</div>
-          <div class="admin-item-a">答: ${escapeHtml(q.kotae).replace(/\n/g, ' / ')}</div>
-        </div>
-        <div class="admin-actions">
-          <button class="btn-small btn-edit" onclick="editQuestion(${idx})">編集</button>
-          <button class="btn-small btn-delete" onclick="deleteQuestion(${idx})">削除</button>
-        </div>
-      </div>
-    `;
-  });
-
-  document.getElementById("screen").innerHTML = `
-    <div class="admin-container">
-      <h1>問題JSONデータ管理</h1>
-      <p style="color:#9da6b6; font-size:14px; margin-bottom:14px;">問題の追加・編集・削除を行い、JSONファイルとして出力できます。</p>
-      
-      <div class="admin-toolbar">
-        <button class="btn-primary" onclick="openQuestionForm(-1)" style="flex:1; margin:0; font-size:15px; padding:12px;">➕ 新規問題を追加</button>
-        <button class="btn-secondary" onclick="exportJsonFile()" style="flex:1; margin:0; font-size:15px; padding:12px;">📥 JSON出力</button>
-      </div>
-
-      <div class="admin-list">
-        ${listHtml || '<div style="color:#9da6b6; text-align:center; padding:20px;">問題がありません</div>'}
-      </div>
-
-      <button class="btn-secondary" onclick="showStart()">⬅️ トレーニング選択へもどる</button>
-    </div>
-  `;
-}
-
-window.deleteQuestion = function(idx) {
-  if (confirm(`問題 #${idx + 1} を削除しますか？`)) {
-    rawQuestions.splice(idx, 1);
-    processQuestionData();
-    renderAdminList();
-  }
-};
-
-window.editQuestion = function(idx) {
-  openQuestionForm(idx);
-};
-
-function openQuestionForm(idx) {
-  const isEdit = idx >= 0;
-  const target = isEdit ? rawQuestions[idx] : { mondai: "", kotae: "" };
-
-  document.getElementById("screen").innerHTML = `
-    <div class="admin-container">
-      <h1>${isEdit ? '問題を編集' : '新規問題の追加'}</h1>
-      
-      <div class="form-group">
-        <label class="form-label">問題文 (mondai) ※Enterで改行可能</label>
-        <textarea id="input-mondai" class="form-textarea" placeholder="問題文を入力してください">${escapeHtml(target.mondai)}</textarea>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">答え (kotae) ※Enterで改行可能</label>
-        <textarea id="input-kotae" class="form-textarea" placeholder="答えを入力してください">${escapeHtml(target.kotae)}</textarea>
-      </div>
-
-      <div style="display:flex; gap:10px; margin-top:20px;">
-        <button class="btn-primary" id="btn-save-q" style="flex:1; margin:0; padding:14px;">保存する</button>
-        <button class="btn-secondary" id="btn-cancel-q" style="flex:1; margin:0; padding:14px;">キャンセル</button>
-      </div>
-    </div>
-  `;
-
-  document.getElementById("btn-save-q").addEventListener("click", () => {
-    const mondaiVal = document.getElementById("input-mondai").value;
-    const kotaeVal = document.getElementById("input-kotae").value;
-
-    if (!mondaiVal.trim() || !kotaeVal.trim()) {
-      alert("問題文と答えの両方を入力してください。");
-      return;
-    }
-
-    if (isEdit) {
-      rawQuestions[idx] = { mondai: mondaiVal, kotae: kotaeVal };
-    } else {
-      rawQuestions.push({ mondai: mondaiVal, kotae: kotaeVal });
-    }
-
-    processQuestionData();
-    renderAdminList();
-  });
-
-  document.getElementById("btn-cancel-q").addEventListener("click", () => {
-    renderAdminList();
-  });
-}
-
-function exportJsonFile() {
-  const jsonString = JSON.stringify(rawQuestions, null, 2);
-  const blob = new Blob([jsonString], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "science-questions.json";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
 }
 
 /* ゲーム開始 */
@@ -1364,7 +1152,6 @@ async function initApp() {
 }
 
 if (document.readyState === "loading") {
-  document.createElement("DOMContentLoaded");
   document.addEventListener("DOMContentLoaded", initApp);
 } else {
   initApp();
