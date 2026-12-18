@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>問題JSONデータ管理｜理科トレーニング</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Noto Sans JP", -apple-system, sans-serif;
+  background: #10131a;
+  color: #f2f4f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.app {
+  width: min(800px, 100%);
+  background: #191e27;
+  border: 1px solid #2d3442;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.4);
+  position: relative;
+  overflow: hidden;
+}
+
+h1 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: clamp(22px, 5vw, 28px);
+  letter-spacing: .04em;
+}
+
+.btn-primary, .btn-secondary {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter .15s, background .15s;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(16,185,129,0.3);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn-secondary {
+  background: #2e3646;
+  color: #d0d7e5;
+  border: 1px solid #414b5d;
+}
+
+.btn-secondary:hover {
+  background: #384255;
+}
+
+/* JSON管理画面用スタイル */
+.admin-container {
+  text-align: left;
+}
+.admin-desc {
+  color: #9da6b6;
+  font-size: 14px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.admin-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.admin-list {
+  max-height: 420px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-right: 4px;
+}
+.admin-item {
+  background: #212836;
+  border: 1px solid #343e52;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.admin-item-info {
+  flex: 1;
+  overflow: hidden;
+}
+.admin-item-q {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.admin-item-a {
+  font-size: 12px;
+  color: #34d399;
+  margin-top: 4px;
+}
+.admin-actions {
+  display: flex;
+  gap: 6px;
+}
+.btn-small {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+}
+.btn-edit { background: #3b82f6; color: #fff; }
+.btn-delete { background: #ef4444; color: #fff; }
+
+.form-group {
+  margin-bottom: 14px;
+}
+.form-label {
+  display: block;
+  font-size: 13px;
+  color: #9da6b6;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.form-textarea {
+  width: 100%;
+  background: #222938;
+  border: 1px solid #343e52;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #f2f4f8;
+  font-size: 15px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 100px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.form-textarea:focus {
+  outline: none;
+  border-color: #10b981;
+}
+
+@media(max-width:480px) {
+  body { padding: 10px; }
+  .app { padding: 18px 14px; border-radius: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <div id="screen"></div>
+</div>
+
+<script>
+let rawQuestions = [];
+
+async function loadQuestions() {
+  try {
+    const response = await fetch('science-questions.json');
+    if (!response.ok) throw new Error('JSONの読み込みに失敗しました');
+    rawQuestions = await response.json();
+  } catch (err) {
+    console.warn('外部JSONの取得に失敗したため、デフォルトデータを使用します', err);
+    rawQuestions = [
+      { mondai: "０℃よりも低い気温の言い表し方（３種類）", kotae: "マイナス\n零下(れいか)\n氷点下" },
+      { mondai: "夏の大三角形は、以下の３つの１等星を結んでできる。\n・こと座の（   ）←織姫(おりひめ)星\n・わし座の（   ）←彦星(ひこぼし)\n・はくちょう座の（   ）", kotae: "ベガ\nアルタイル\nデネブ" }
+    ];
+  }
+}
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function renderAdminList() {
+  let listHtml = "";
+  rawQuestions.forEach((q, idx) => {
+    listHtml += `
+      <div class="admin-item">
+        <div class="admin-item-info">
+          <div class="admin-item-q">#${idx + 1}: ${escapeHtml(q.mondai)}</div>
+          <div class="admin-item-a">答: ${escapeHtml(q.kotae).replace(/\n/g, ' / ')}</div>
+        </div>
+        <div class="admin-actions">
+          <button class="btn-small btn-edit" onclick="editQuestion(${idx})">編集</button>
+          <button class="btn-small btn-delete" onclick="deleteQuestion(${idx})">削除</button>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("screen").innerHTML = `
+    <div class="admin-container">
+      <h1>問題JSONデータ管理</h1>
+      <p class="admin-desc">問題の追加・編集・削除を行い、JSONファイルとして出力できます。</p>
+      
+      <div class="admin-toolbar">
+        <button class="btn-primary" onclick="openQuestionForm(-1)" style="flex:1; font-size:15px; padding:12px;">➕ 新規問題を追加</button>
+        <button class="btn-secondary" onclick="exportJsonFile()" style="flex:1; font-size:15px; padding:12px;">📥 JSON出力</button>
+      </div>
+
+      <div class="admin-list">
+        ${listHtml || '<div style="color:#9da6b6; text-align:center; padding:20px;">問題がありません</div>'}
+      </div>
+
+      <a href="rika.html" class="btn-secondary">⬅️ 理科トレーニングへもどる</a>
+    </div>
+  `;
+}
+
+window.deleteQuestion = function(idx) {
+  if (confirm(`問題 #${idx + 1} を削除しますか？`)) {
+    rawQuestions.splice(idx, 1);
+    renderAdminList();
+  }
+};
+
+window.editQuestion = function(idx) {
+  openQuestionForm(idx);
+};
+
+function openQuestionForm(idx) {
+  const isEdit = idx >= 0;
+  const target = isEdit ? rawQuestions[idx] : { mondai: "", kotae: "" };
+
+  document.getElementById("screen").innerHTML = `
+    <div class="admin-container">
+      <h1>${isEdit ? '問題を編集' : '新規問題の追加'}</h1>
+      
+      <div class="form-group">
+        <label class="form-label">問題文 (mondai) ※Enterで改行可能</label>
+        <textarea id="input-mondai" class="form-textarea" placeholder="問題文を入力してください">${escapeHtml(target.mondai)}</textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">答え (kotae) ※Enterで改行可能</label>
+        <textarea id="input-kotae" class="form-textarea" placeholder="答えを入力してください">${escapeHtml(target.kotae)}</textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:20px;">
+        <button class="btn-primary" id="btn-save-q" style="flex:1; padding:14px;">保存する</button>
+        <button class="btn-secondary" id="btn-cancel-q" style="flex:1; padding:14px;">キャンセル</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("btn-save-q").addEventListener("click", () => {
+    const mondaiVal = document.getElementById("input-mondai").value;
+    const kotaeVal = document.getElementById("input-kotae").value;
+
+    if (!mondaiVal.trim() || !kotaeVal.trim()) {
+      alert("問題文と答えの両方を入力してください。");
+      return;
+    }
+
+    if (isEdit) {
+      rawQuestions[idx] = { mondai: mondaiVal, kotae: kotaeVal };
+    } else {
+      rawQuestions.push({ mondai: mondaiVal, kotae: kotaeVal });
+    }
+
+    renderAdminList();
+  });
+
+  document.getElementById("btn-cancel-q").addEventListener("click", () => {
+    renderAdminList();
+  });
+}
+
+function exportJsonFile() {
+  const jsonString = JSON.stringify(rawQuestions, null, 2);
+  const blob = new Blob([jsonString], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "science-questions.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* 初期化実行 */
+async function initAdmin() {
+  await loadQuestions();
+  renderAdminList();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initAdmin);
+} else {
+  initAdmin();
+}
+</script>
+
+</body>
+</html>
