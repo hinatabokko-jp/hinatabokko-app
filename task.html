@@ -138,7 +138,28 @@
       gap: 8px;
     }
 
-    /* メイン領域（左ボタンパネル + カレンダー + 右端ゲージ） */
+    .sync-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.65);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .sync-pill.synced {
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+
+    .sync-pill.error {
+      border-color: rgba(251, 113, 133, 0.5);
+      color: #fda4af;
+    }
+
+    /* メイン領域 */
     .main-area {
       flex: 1;
       display: flex;
@@ -146,7 +167,6 @@
       min-height: 0;
     }
 
-    /* 左端のアプリリンクボタンパネル */
     .links-panel {
       width: clamp(92px, 9.5vw, 128px);
       flex-shrink: 0;
@@ -353,7 +373,6 @@
       animation: popIn 0.25s ease;
     }
 
-    /* 4項目 2x2 グリッド */
     .tasks-grid {
       flex: 1;
       display: grid;
@@ -706,7 +725,6 @@
       cursor: pointer;
     }
 
-    /* 紙吹雪キャンバス */
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -748,13 +766,13 @@
       <div class="legend" id="legend"></div>
 
       <div class="controls">
+        <span class="sync-pill" id="syncStatus">DB接続中...</span>
         <button class="icon-btn" id="soundToggleBtn" title="効果音のオン/オフ">🔊</button>
         <button class="icon-btn" id="settingsBtn">⚙ 設定</button>
       </div>
     </header>
 
     <div class="main-area">
-      <!-- 左端のアプリリンクボタン -->
       <nav class="links-panel" aria-label="学習・家族アプリリンク">
         <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/page2" target="_blank" rel="noopener noreferrer">計算<br>トレーニング</a>
         <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/" target="_blank" rel="noopener noreferrer">漢字テスト</a>
@@ -812,7 +830,7 @@
           <input type="file" id="imageFileInput" accept="image/*" />
           <div class="img-preview-row">
             <img id="imagePreview" class="img-preview" alt="プレビュー" />
-            <span style="font-size:12px; color:#94a3b8;">端末の画像を選ぶと、スタンプとして押せます</span>
+            <span style="font-size:12px; color:#94a3b8;">端末の画像を選ぶと、スタンプとして押せます（この端末のみ保存）</span>
           </div>
         </div>
       </div>
@@ -849,15 +867,32 @@
     </div>
   </div>
 
+  <!-- Firebase Compat SDK (GitHub Pages / ブラウザ直置き向け) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
   <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCR0rsl3c8LdY2t0F95qZXrr3fr_iMFg74",
+      authDomain: "family-chat-3e0d6.firebaseapp.com",
+      databaseURL: "https://family-chat-3e0d6-default-rtdb.firebaseio.com",
+      projectId: "family-chat-3e0d6",
+      storageBucket: "family-chat-3e0d6.firebasestorage.app",
+      messagingSenderId: "929536387295",
+      appId: "1:929536387295:web:84d62b03ef370f19f7a16a",
+      measurementId: "G-CT2HGLK75T"
+    };
+
     const STORAGE_KEY_DATA = 'kids_task_calendar_data_v1';
     const STORAGE_KEY_SETTINGS = 'kids_task_calendar_settings_v1';
+    const STORAGE_KEY_LOCAL_IMAGE = 'kids_task_calendar_stamp_image_v1';
 
     const STAMP_COLORS = ['#34d399', '#38bdf8', '#fb7185', '#fbbf24', '#c084fc'];
     const TASK_BADGE_COLORS = ['#38bdf8', '#a78bfa', '#fbbf24', '#fb7185'];
 
     const DEFAULT_SETTINGS = {
-      stampType: 'circle', // 'circle' | 'image'
+      stampType: 'circle',
       stampColor: '#34d399',
       stampImage: '',
       taskLabels: ['計算', '漢字', 'チャレンジ', '宿題'],
@@ -875,10 +910,22 @@
     let checkData = loadData();
     const today = new Date();
     let currentYear = today.getFullYear();
-    let currentMonth = today.getMonth(); // 0-11
+    let currentMonth = today.getMonth();
     let lastAchievedKey = null;
 
-    // 効果音（Web Audio API）
+    let db = null;
+    let auth = null;
+    let currentUid = null;
+    let isDbReady = false;
+
+    function setSyncStatus(text, state = '') {
+      const el = document.getElementById('syncStatus');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'sync-pill' + (state ? ` ${state}` : '');
+    }
+
+    // 効果音
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) {
@@ -936,7 +983,7 @@
       notes.forEach(([f, t, d]) => playTone(f, t, d, 'triangle', 0.16));
     }
 
-    // 紙吹雪アニメーション
+    // 紙吹雪
     const confettiCanvas = document.getElementById('confettiCanvas');
     const cCtx = confettiCanvas.getContext('2d');
     let confettiParticles = [];
@@ -988,7 +1035,7 @@
       }
     }
 
-    // 日本の祝日計算（春分・秋分・ハッピーマンデー・振替休日・国民の休日対応）
+    // 祝日計算
     function getNthWeekday(year, month, weekday, n) {
       const first = new Date(year, month, 1);
       const offset = (weekday - first.getDay() + 7) % 7;
@@ -1026,7 +1073,6 @@
       add(10, 3, '文化の日');
       add(10, 23, '勤労感謝の日');
 
-      // 振替休日
       const baseKeys = Object.keys(map).sort();
       for (const key of baseKeys) {
         const [y, m, d] = key.split('-').map(Number);
@@ -1040,7 +1086,6 @@
         }
       }
 
-      // 国民の休日（祝日に挟まれた平日）
       for (let m = 0; m < 12; m++) {
         const days = new Date(year, m + 1, 0).getDate();
         for (let d = 1; d <= days; d++) {
@@ -1055,7 +1100,6 @@
           }
         }
       }
-
       return map;
     }
 
@@ -1063,30 +1107,173 @@
       return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     }
 
+    function normalizeDayArray(val) {
+      if (Array.isArray(val)) {
+        return [0, 1, 2, 3].map(i => Boolean(val[i]));
+      }
+      if (val && typeof val === 'object') {
+        return [0, 1, 2, 3].map(i => Boolean(val[i] ?? val[String(i)]));
+      }
+      return [false, false, false, false];
+    }
+
     function loadSettings() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
-        return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
+        const localImg = localStorage.getItem(STORAGE_KEY_LOCAL_IMAGE) || '';
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          ...DEFAULT_SETTINGS,
+          ...parsed,
+          taskLabels: Array.isArray(parsed.taskLabels) && parsed.taskLabels.length === 4
+            ? parsed.taskLabels
+            : [...DEFAULT_SETTINGS.taskLabels],
+          stampImage: localImg || parsed.stampImage || ''
+        };
       } catch {
         return { ...DEFAULT_SETTINGS };
       }
     }
 
-    function saveSettings() {
-      localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+    function saveSettingsLocal() {
+      const toStore = {
+        stampType: settings.stampType,
+        stampColor: settings.stampColor,
+        taskLabels: settings.taskLabels,
+        holidayOff: settings.holidayOff,
+        soundOn: settings.soundOn
+      };
+      localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(toStore));
+      if (settings.stampImage) {
+        try {
+          localStorage.setItem(STORAGE_KEY_LOCAL_IMAGE, settings.stampImage);
+        } catch {}
+      }
     }
 
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_DATA);
-        return raw ? JSON.parse(raw) : {};
+        const parsed = raw ? JSON.parse(raw) : {};
+        const normalized = {};
+        Object.keys(parsed || {}).forEach(k => {
+          normalized[k] = normalizeDayArray(parsed[k]);
+        });
+        return normalized;
       } catch {
         return {};
       }
     }
 
-    function saveData() {
+    function saveDataLocal() {
       localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(checkData));
+    }
+
+    // Firebase 初期化＆匿名認証＆同期
+    function initFirebaseSync() {
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        auth = firebase.auth();
+        db = firebase.database();
+
+        auth.onAuthStateChanged((user) => {
+          if (user) {
+            currentUid = user.uid;
+            isDbReady = true;
+            setSyncStatus('同期済', 'synced');
+            attachDbListeners();
+          }
+        });
+
+        auth.signInAnonymously().catch((err) => {
+          console.error('匿名認証エラー:', err);
+          setSyncStatus('認証エラー', 'error');
+        });
+      } catch (err) {
+        console.error('Firebase初期化エラー:', err);
+        setSyncStatus('オフライン', 'error');
+      }
+    }
+
+    function attachDbListeners() {
+      if (!db || !currentUid) return;
+
+      // 〇チェック状況のリアルタイム購読
+      db.ref('task_calendar_data').on('value', (snap) => {
+        const val = snap.val() || {};
+        const nextData = {};
+        Object.keys(val).forEach(dateKey => {
+          nextData[dateKey] = normalizeDayArray(val[dateKey]);
+        });
+        checkData = nextData;
+        saveDataLocal();
+        renderCalendar();
+        updateGauge(false);
+        setSyncStatus('同期済', 'synced');
+      }, (err) => {
+        console.error('task_calendar_data 読込エラー:', err);
+        setSyncStatus('同期エラー', 'error');
+      });
+
+      // 設定のリアルタイム購読（stampImageは端末ローカル維持）
+      db.ref('task_calendar_settings').on('value', (snap) => {
+        const remote = snap.val();
+        if (!remote) return;
+        const localImg = localStorage.getItem(STORAGE_KEY_LOCAL_IMAGE) || settings.stampImage || '';
+        settings = {
+          ...DEFAULT_SETTINGS,
+          ...settings,
+          stampType: remote.stampType === 'image' && localImg ? 'image' : (remote.stampType || 'circle'),
+          stampColor: remote.stampColor || DEFAULT_SETTINGS.stampColor,
+          taskLabels: Array.isArray(remote.taskLabels) && remote.taskLabels.length === 4
+            ? remote.taskLabels
+            : settings.taskLabels,
+          holidayOff: typeof remote.holidayOff === 'boolean' ? remote.holidayOff : settings.holidayOff,
+          soundOn: typeof remote.soundOn === 'boolean' ? remote.soundOn : settings.soundOn,
+          stampImage: localImg
+        };
+        saveSettingsLocal();
+        renderCalendar();
+      });
+    }
+
+    function syncDayToDb(dateKey, arr) {
+      saveDataLocal();
+      if (!isDbReady || !db) return;
+      setSyncStatus('保存中...');
+      const hasAny = arr.some(Boolean);
+      const ref = db.ref(`task_calendar_data/${dateKey}`);
+      const req = hasAny
+        ? ref.set({
+            0: Boolean(arr[0]),
+            1: Boolean(arr[1]),
+            2: Boolean(arr[2]),
+            3: Boolean(arr[3]),
+            updatedAt: Date.now(),
+            updatedBy: currentUid || 'anon'
+          })
+        : ref.remove();
+
+      req.then(() => setSyncStatus('同期済', 'synced'))
+         .catch(() => setSyncStatus('保存失敗', 'error'));
+    }
+
+    function syncSettingsToDb() {
+      saveSettingsLocal();
+      if (!isDbReady || !db) return;
+      setSyncStatus('保存中...');
+      db.ref('task_calendar_settings').set({
+        stampType: settings.stampType === 'image' ? 'image' : 'circle',
+        stampColor: settings.stampColor,
+        taskLabels: settings.taskLabels,
+        holidayOff: settings.holidayOff,
+        soundOn: settings.soundOn,
+        updatedAt: Date.now(),
+        updatedBy: currentUid || 'anon'
+      }).then(() => setSyncStatus('同期済', 'synced'))
+        .catch(() => setSyncStatus('保存失敗', 'error'));
     }
 
     function renderLegend() {
@@ -1243,7 +1430,7 @@
           hn.title = holidayName;
           header.appendChild(hn);
         } else if (isTaskDay) {
-          const dayState = checkData[dateKey] || [false, false, false, false];
+          const dayState = normalizeDayArray(checkData[dateKey]);
           if (dayState.every(Boolean)) {
             cell.classList.add('completed');
             const badge = document.createElement('span');
@@ -1256,7 +1443,7 @@
         cell.appendChild(header);
 
         if (isTaskDay) {
-          const dayState = checkData[dateKey] || [false, false, false, false];
+          const dayState = normalizeDayArray(checkData[dateKey]);
           const tasksGrid = document.createElement('div');
           tasksGrid.className = 'tasks-grid';
 
@@ -1275,11 +1462,11 @@
             }
 
             box.addEventListener('click', () => {
-              const arr = checkData[dateKey] ? [...checkData[dateKey]] : [false, false, false, false];
+              const arr = normalizeDayArray(checkData[dateKey]);
               const wasComplete = arr.every(Boolean);
               arr[t] = !arr[t];
               checkData[dateKey] = arr;
-              saveData();
+              syncDayToDb(dateKey, arr);
 
               if (arr[t]) {
                 if (!wasComplete && arr.every(Boolean)) {
@@ -1332,7 +1519,7 @@
 
     document.getElementById('soundToggleBtn').addEventListener('click', () => {
       settings.soundOn = !settings.soundOn;
-      saveSettings();
+      syncSettingsToDb();
       document.getElementById('soundToggleBtn').textContent = settings.soundOn ? '🔊' : '🔇';
     });
 
@@ -1411,7 +1598,7 @@
       }
       settings.holidayOff = document.getElementById('holidayOffToggle').checked;
       settings.soundOn = document.getElementById('soundSettingToggle').checked;
-      saveSettings();
+      syncSettingsToDb();
       modal.classList.remove('open');
       renderCalendar();
     });
@@ -1419,10 +1606,16 @@
     document.getElementById('resetMonthBtn').addEventListener('click', () => {
       if (!confirm(`${currentYear}年${currentMonth + 1}月のスタンプをすべて消しますか？`)) return;
       const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-`;
-      Object.keys(checkData).forEach(k => {
-        if (k.startsWith(prefix)) delete checkData[k];
-      });
-      saveData();
+      const keysToDelete = Object.keys(checkData).filter(k => k.startsWith(prefix));
+      keysToDelete.forEach(k => delete checkData[k]);
+      saveDataLocal();
+
+      if (isDbReady && db) {
+        const updates = {};
+        keysToDelete.forEach(k => { updates[`task_calendar_data/${k}`] = null; });
+        db.ref().update(updates).catch(() => {});
+      }
+
       lastAchievedKey = null;
       renderCalendar();
     });
@@ -1431,8 +1624,9 @@
       if (e.target === modal) modal.classList.remove('open');
     });
 
-    // 初期描画
+    // 初期描画＆Firebase接続
     renderCalendar();
+    initFirebaseSync();
   </script>
 </body>
 </html>
