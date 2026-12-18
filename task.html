@@ -739,6 +739,193 @@
       0% { transform: translateY(0) scale(1); }
       100% { transform: translateY(-4px) scale(1.04); }
     }
+
+    /* 印刷用スタイル（白背景・黒線のインク節約仕様） */
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+
+    @media print {
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        background: #ffffff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: economy;
+        print-color-adjust: economy;
+      }
+
+      /* 不要なUIを非表示 */
+      #confettiCanvas,
+      .nav-btn,
+      .controls,
+      .links-panel,
+      .gauge-panel,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .app {
+        width: 100%;
+        height: 100vh;
+        padding: 0;
+        gap: 6px;
+        background: #ffffff !important;
+      }
+
+      .header {
+        background: #ffffff !important;
+        border: none !important;
+        border-bottom: 2px solid #000000 !important;
+        border-radius: 0 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        padding: 2px 4px 6px !important;
+      }
+
+      .month-title {
+        color: #000000 !important;
+        font-size: 20pt !important;
+        min-width: auto;
+        text-align: left;
+      }
+
+      .legend {
+        color: #000000 !important;
+        gap: 8px;
+      }
+
+      .legend-item {
+        background: #ffffff !important;
+        border: 1px solid #000000 !important;
+        color: #000000 !important;
+        padding: 2px 8px;
+      }
+
+      .legend-badge {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+      }
+
+      .main-area {
+        display: block;
+        height: calc(100% - 46px);
+      }
+
+      .calendar-wrap {
+        height: 100%;
+        background: #ffffff !important;
+        border: 1px solid #000000 !important;
+        border-radius: 0 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        padding: 4px;
+        gap: 4px;
+      }
+
+      .weekdays {
+        gap: 0;
+        border-bottom: 1px solid #000000;
+      }
+
+      .weekday {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #000000;
+        border-radius: 0;
+        font-size: 11pt;
+        padding: 3px 0;
+      }
+
+      .weekday.sun,
+      .weekday.sat {
+        color: #000000 !important;
+      }
+
+      .grid {
+        gap: 0;
+        height: 100%;
+      }
+
+      .day-cell {
+        background: #ffffff !important;
+        border: 1px solid #000000 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 3px;
+        color: #000000 !important;
+      }
+
+      .day-cell.other-month {
+        opacity: 0.35;
+      }
+
+      .day-cell.weekend,
+      .day-cell.holiday-off,
+      .day-cell.completed {
+        background: #ffffff !important;
+        border-color: #000000 !important;
+        box-shadow: none !important;
+      }
+
+      .day-num,
+      .day-cell.sun .day-num,
+      .day-cell.sat .day-num,
+      .day-cell.holiday .day-num,
+      .holiday-name,
+      .off-label {
+        color: #000000 !important;
+      }
+
+      .complete-badge {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+        animation: none !important;
+      }
+
+      .tasks-grid {
+        gap: 2px;
+      }
+
+      .task-box {
+        background: #ffffff !important;
+        border: 1px solid #000000 !important;
+        border-radius: 0 !important;
+      }
+
+      .task-box.checked,
+      .day-cell.completed .task-box.checked {
+        background: #ffffff !important;
+        border: 1px solid #000000 !important;
+      }
+
+      .task-label {
+        color: #000000 !important;
+        font-size: 8.5pt !important;
+      }
+
+      .task-box.checked .task-label {
+        opacity: 0.35;
+      }
+
+      .stamp-mark {
+        animation: none !important;
+      }
+
+      .stamp-circle {
+        border-color: #000000 !important;
+        border-width: 2.5px !important;
+        box-shadow: none !important;
+      }
+
+      .stamp-img {
+        filter: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -757,6 +944,7 @@
 
       <div class="controls">
         <span class="sync-pill" id="syncStatus">ブラウザ保存</span>
+        <button class="icon-btn" id="printBtn" title="カレンダーを印刷">🖨 印刷</button>
         <button class="icon-btn" id="soundToggleBtn" title="効果音のオン/オフ">🔊</button>
         <button class="icon-btn" id="settingsBtn">⚙ 設定</button>
       </div>
@@ -1374,6 +1562,10 @@
       currentYear = today.getFullYear();
       currentMonth = today.getMonth();
       renderCalendar();
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+      window.print();
     });
 
     document.getElementById('soundToggleBtn').addEventListener('click', () => {
