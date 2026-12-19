@@ -67,11 +67,7 @@
       gap: 10px;
     }
 
-    .nav-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-group { display: flex; align-items: center; gap: 10px; }
 
     .nav-btn, .icon-btn {
       background: rgba(51, 65, 85, 0.65);
@@ -85,13 +81,8 @@
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .nav-btn:hover, .icon-btn:hover {
-      background: rgba(71, 85, 105, 0.85);
-    }
-
-    .nav-btn:active, .icon-btn:active {
-      transform: scale(0.94);
-    }
+    .nav-btn:hover, .icon-btn:hover { background: rgba(71, 85, 105, 0.85); }
+    .nav-btn:active, .icon-btn:active { transform: scale(0.94); }
 
     .month-title {
       font-size: clamp(18px, 2.3vw, 26px);
@@ -132,11 +123,7 @@
       color: #0f172a;
     }
 
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .controls { display: flex; align-items: center; gap: 8px; }
 
     .sync-pill {
       font-size: 11px;
@@ -149,23 +136,11 @@
       white-space: nowrap;
     }
 
-    .sync-pill.syncing {
-      border-color: rgba(56, 189, 248, 0.6);
-      color: #7dd3fc;
-    }
-
-    .sync-pill.error {
-      border-color: rgba(251, 113, 133, 0.65);
-      color: #fda4af;
-    }
+    .sync-pill.syncing { border-color: rgba(56, 189, 248, 0.6); color: #7dd3fc; }
+    .sync-pill.error { border-color: rgba(251, 113, 133, 0.65); color: #fda4af; }
 
     /* メイン領域 */
-    .main-area {
-      flex: 1;
-      display: flex;
-      gap: 10px;
-      min-height: 0;
-    }
+    .main-area { flex: 1; display: flex; gap: 10px; min-height: 0; }
 
     .links-panel {
       width: clamp(92px, 9.5vw, 128px);
@@ -183,10 +158,7 @@
     }
 
     .links-panel::-webkit-scrollbar { width: 4px; }
-    .links-panel::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.35);
-      border-radius: 999px;
-    }
+    .links-panel::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
 
     .link-btn {
       flex: 1;
@@ -215,16 +187,8 @@
     }
 
     .link-btn:active { transform: scale(0.94); }
-
-    .link-btn.chat-btn {
-      background: rgba(52, 211, 153, 0.12);
-      border-color: rgba(52, 211, 153, 0.35);
-    }
-
-    .link-btn.life-btn {
-      background: rgba(251, 191, 36, 0.12);
-      border-color: rgba(251, 191, 36, 0.35);
-    }
+    .link-btn.chat-btn { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.35); }
+    .link-btn.life-btn { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.35); }
 
     .calendar-wrap {
       flex: 1;
@@ -241,12 +205,7 @@
       gap: 6px;
     }
 
-    .weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; flex-shrink: 0; }
 
     .weekday {
       text-align: center;
@@ -312,13 +271,7 @@
       min-height: 18px;
     }
 
-    .day-num {
-      font-size: clamp(13px, 1.4vw, 17px);
-      font-weight: 800;
-      line-height: 1;
-      color: var(--text-main);
-    }
-
+    .day-num { font-size: clamp(13px, 1.4vw, 17px); font-weight: 800; line-height: 1; color: var(--text-main); }
     .day-cell.sun .day-num, .day-cell.holiday .day-num { color: var(--sun-color); }
     .day-cell.sat .day-num { color: var(--sat-color); }
 
@@ -365,11 +318,7 @@
       transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
-    .task-box:hover {
-      border-color: rgba(148, 163, 184, 0.45);
-      background: rgba(51, 65, 85, 0.72);
-    }
-
+    .task-box:hover { border-color: rgba(148, 163, 184, 0.45); background: rgba(51, 65, 85, 0.72); }
     .task-box:active { transform: scale(0.92); }
 
     .task-label {
@@ -382,11 +331,7 @@
       pointer-events: none;
     }
 
-    .task-box.checked {
-      background: rgba(15, 23, 42, 0.8);
-      border-color: rgba(255, 255, 255, 0.24);
-    }
-
+    .task-box.checked { background: rgba(15, 23, 42, 0.8); border-color: rgba(255, 255, 255, 0.24); }
     .task-box.checked .task-label { opacity: 0.2; }
 
     .stamp-mark {
@@ -410,12 +355,7 @@
       box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
     }
 
-    .stamp-img {
-      width: 86%;
-      height: 86%;
-      object-fit: contain;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
-    }
+    .stamp-img { width: 86%; height: 86%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4)); }
 
     .off-label {
       flex: 1;
@@ -444,18 +384,8 @@
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .gauge-panel.achieved {
-      border-color: var(--gold);
-      box-shadow: 0 0 22px var(--gold-glow), inset 0 0 18px rgba(251, 191, 36, 0.14);
-    }
-
-    .gauge-title {
-      font-size: 11px;
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.3;
-      color: #e2e8f0;
-    }
+    .gauge-panel.achieved { border-color: var(--gold); box-shadow: 0 0 22px var(--gold-glow), inset 0 0 18px rgba(251, 191, 36, 0.14); }
+    .gauge-title { font-size: 11px; font-weight: 800; text-align: center; line-height: 1.3; color: #e2e8f0; }
 
     .gauge-goal {
       font-size: 11px;
@@ -499,7 +429,6 @@
       background: linear-gradient(180deg, #38bdf8 0%, #34d399 65%, #10b981 100%);
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
       transition: height 0.45s cubic-bezier(0.34, 1.36, 0.64, 1), background 0.35s ease;
-      position: relative;
     }
 
     .gauge-panel.achieved .gauge-fill {
@@ -507,22 +436,9 @@
       box-shadow: 0 0 18px rgba(251, 191, 36, 0.85);
     }
 
-    .gauge-percent {
-      font-size: clamp(20px, 2.2vw, 28px);
-      font-weight: 900;
-      color: #f8fafc;
-      line-height: 1;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-    }
-
+    .gauge-percent { font-size: clamp(20px, 2.2vw, 28px); font-weight: 900; color: #f8fafc; line-height: 1; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
     .gauge-panel.achieved .gauge-percent { color: var(--gold); }
-
-    .gauge-count {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-sub);
-      text-align: center;
-    }
+    .gauge-count { font-size: 11px; font-weight: 700; color: var(--text-sub); text-align: center; }
 
     /* モーダル */
     .modal-backdrop {
@@ -538,6 +454,7 @@
     }
 
     .modal-backdrop.open { display: flex; }
+    .modal-backdrop.confirm-backdrop { z-index: 60; }
 
     .modal {
       width: 100%;
@@ -551,6 +468,7 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
+    .modal.confirm-modal { max-width: 430px; }
     .modal h2 { margin: 0 0 14px; font-size: 18px; }
 
     .setting-section {
@@ -560,15 +478,7 @@
     }
 
     .setting-section:last-of-type { border-bottom: none; margin-bottom: 8px; }
-
-    .setting-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #cbd5e1;
-    }
-
+    .setting-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: #cbd5e1; }
     .stamp-type-row { display: flex; gap: 10px; margin-bottom: 10px; }
 
     .radio-pill {
@@ -583,35 +493,12 @@
       font-weight: 700;
     }
 
-    .radio-pill.active {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.18);
-      color: #e0f2fe;
-    }
-
+    .radio-pill.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.18); color: #e0f2fe; }
     .color-row { display: flex; gap: 10px; align-items: center; }
-
-    .color-swatch {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-    }
-
+    .color-swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
     .color-swatch.active { border-color: #ffffff; transform: scale(1.12); }
-
     .img-preview-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
-
-    .img-preview {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      object-fit: contain;
-    }
-
+    .img-preview { width: 48px; height: 48px; border-radius: 10px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.25); object-fit: contain; }
     .task-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .text-input {
@@ -624,15 +511,40 @@
       font-size: 13px;
     }
 
-    .toggle-row {
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; margin-top: 8px; }
+
+    .danger-actions {
       display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-top: 8px;
     }
 
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+    .btn-secondary {
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-cancel {
+      background: rgba(71, 85, 105, 0.55);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 
     .btn-primary {
       background: var(--accent);
@@ -650,53 +562,59 @@
       color: #fda4af;
       border: 1px solid rgba(244, 63, 94, 0.45);
       border-radius: 10px;
-      padding: 6px 12px;
+      padding: 7px 12px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 40;
+    .btn-danger-solid {
+      background: #e11d48;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
     }
+
+    .btn-danger-solid:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .confirm-desc {
+      margin: 0 0 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    .confirm-meta {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    #confettiCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 40; }
 
     @keyframes stampBounce {
       0% { transform: scale(0.2); opacity: 0; }
       70% { transform: scale(1.16); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
-
-    @keyframes popIn {
-      0% { transform: scale(0.5); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    @keyframes bounceCelebrate {
-      0% { transform: translateY(0) scale(1); }
-      100% { transform: translateY(-4px) scale(1.04); }
-    }
+    @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes bounceCelebrate { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(-4px) scale(1.04); } }
 
     @page { size: A4 landscape; margin: 8mm; }
 
     @media print {
-      html, body {
-        width: 100%; height: 100%; overflow: visible;
-        background: #ffffff !important; color: #000000 !important;
-        -webkit-print-color-adjust: economy; print-color-adjust: economy;
-      }
-      #confettiCanvas, .nav-btn, .controls, .links-panel, .gauge-panel, .modal-backdrop {
-        display: none !important;
-      }
+      html, body { width: 100%; height: 100%; overflow: visible; background: #ffffff !important; color: #000000 !important; -webkit-print-color-adjust: economy; print-color-adjust: economy; }
+      #confettiCanvas, .nav-btn, .controls, .links-panel, .gauge-panel, .modal-backdrop { display: none !important; }
       .app { width: 100%; height: 100vh; padding: 0; gap: 6px; background: #ffffff !important; }
-      .header {
-        background: #ffffff !important; border: none !important; border-bottom: 2px solid #000000 !important;
-        border-radius: 0 !important; backdrop-filter: none !important; padding: 2px 4px 6px !important;
-      }
+      .header { background: #ffffff !important; border: none !important; border-bottom: 2px solid #000000 !important; border-radius: 0 !important; backdrop-filter: none !important; padding: 2px 4px 6px !important; }
       .month-title { color: #000000 !important; font-size: 20pt !important; min-width: auto; text-align: left; }
       .legend { color: #000000 !important; gap: 8px; }
       .legend-item, .legend-badge { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; }
@@ -829,11 +747,33 @@
       </div>
 
       <div class="setting-section">
-        <button class="btn-danger" id="resetMonthBtn">今月のスタンプをすべてリセット</button>
+        <span class="setting-label">データ管理・リセット</span>
+        <div class="danger-actions">
+          <button class="btn-secondary" id="exportPastJsonBtn">JSON保存</button>
+          <button class="btn-danger" id="openDeletePastModalBtn">過去の〇状況を削除</button>
+          <button class="btn-danger" id="resetMonthBtn">今月のスタンプをすべてリセット</button>
+        </div>
       </div>
 
       <div class="modal-actions">
         <button class="btn-primary" id="closeSettingsBtn">保存して閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 過去の〇状況を削除 確認モーダル -->
+  <div class="modal-backdrop confirm-backdrop" id="deletePastModal">
+    <div class="modal confirm-modal">
+      <h2>過去の〇状況を削除</h2>
+      <p class="confirm-desc">
+        本当に削除しますか？<br>
+        念のため、先に「JSON保存」でバックアップしてから実行することをおすすめします。
+      </p>
+      <div class="confirm-meta" id="deletePastSummary">対象を計算中...</div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="modalExportJsonBtn">JSON保存</button>
+        <button class="btn-cancel" id="cancelDeletePastBtn">キャンセル</button>
+        <button class="btn-danger-solid" id="confirmDeletePastBtn">決定</button>
       </div>
     </div>
   </div>
@@ -865,6 +805,7 @@
     const STORAGE_KEY_DATA = 'kids_task_calendar_data_v1';
     const STORAGE_KEY_SETTINGS = 'kids_task_calendar_settings_v1';
     const STORAGE_KEY_LOCAL_IMAGE = 'kids_task_calendar_stamp_image_v1';
+    const STORAGE_KEY_BACKUP = 'kids_task_calendar_past_backup_v1';
 
     const STAMP_COLORS = ['#34d399', '#38bdf8', '#fb7185', '#fbbf24', '#c084fc'];
     const TASK_BADGE_COLORS = ['#38bdf8', '#a78bfa', '#fbbf24', '#fb7185'];
@@ -906,9 +847,7 @@
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (AudioContext) audioCtx = new AudioContext();
       }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       return audioCtx;
     }
 
@@ -929,10 +868,7 @@
       osc.stop(ctx.currentTime + startOffset + duration + 0.02);
     }
 
-    function playStampSound() {
-      playTone(660, 0, 0.09, 'triangle', 0.14);
-      playTone(880, 0.05, 0.12, 'sine', 0.12);
-    }
+    function playStampSound() { playTone(660, 0, 0.09, 'triangle', 0.14); playTone(880, 0.05, 0.12, 'sine', 0.12); }
     function playUncheckSound() { playTone(330, 0, 0.08, 'sine', 0.08); }
     function playDayCompleteSound() {
       playTone(523.25, 0, 0.12, 'triangle', 0.14);
@@ -953,10 +889,7 @@
     let confettiParticles = [];
     let confettiAnimId = null;
 
-    function resizeConfetti() {
-      confettiCanvas.width = window.innerWidth;
-      confettiCanvas.height = window.innerHeight;
-    }
+    function resizeConfetti() { confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
     window.addEventListener('resize', resizeConfetti);
     resizeConfetti();
 
@@ -966,12 +899,9 @@
         confettiParticles.push({
           x: Math.random() * confettiCanvas.width,
           y: -20 - Math.random() * confettiCanvas.height * 0.4,
-          w: 7 + Math.random() * 8,
-          h: 5 + Math.random() * 7,
-          vx: (Math.random() - 0.5) * 4.5,
-          vy: 2.8 + Math.random() * 4.2,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.22,
+          w: 7 + Math.random() * 8, h: 5 + Math.random() * 7,
+          vx: (Math.random() - 0.5) * 4.5, vy: 2.8 + Math.random() * 4.2,
+          rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.22,
           color: colors[Math.floor(Math.random() * colors.length)]
         });
       }
@@ -983,12 +913,8 @@
       confettiParticles = confettiParticles.filter(p => p.y < confettiCanvas.height + 30);
       for (const p of confettiParticles) {
         p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
-        cCtx.save();
-        cCtx.translate(p.x, p.y);
-        cCtx.rotate(p.rot);
-        cCtx.fillStyle = p.color;
-        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        cCtx.restore();
+        cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color; cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cCtx.restore();
       }
       confettiAnimId = confettiParticles.length > 0 ? requestAnimationFrame(animateConfetti) : null;
     }
@@ -998,43 +924,25 @@
       const first = new Date(year, month, 1);
       return 1 + ((weekday - first.getDay() + 7) % 7) + (n - 1) * 7;
     }
-    function getVernalEquinox(year) {
-      return Math.floor(20.8431 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
-    }
-    function getAutumnEquinox(year) {
-      return Math.floor(23.2488 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
-    }
-    function formatDateKey(y, m, d) {
-      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-    }
+    function getVernalEquinox(year) { return Math.floor(20.8431 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4)); }
+    function getAutumnEquinox(year) { return Math.floor(23.2488 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4)); }
+    function formatDateKey(y, m, d) { return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`; }
+    function getCutoffMonthPrefix() { return `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`; }
 
     function getJapaneseHolidays(year) {
       const map = {};
       const add = (m, d, name) => { map[formatDateKey(year, m, d)] = name; };
-      add(0, 1, '元日');
-      add(0, getNthWeekday(year, 0, 1, 2), '成人の日');
-      add(1, 11, '建国記念の日');
-      if (year >= 2020) add(1, 23, '天皇誕生日');
-      add(2, getVernalEquinox(year), '春分の日');
-      add(3, 29, '昭和の日');
-      add(4, 3, '憲法記念日');
-      add(4, 4, 'みどりの日');
-      add(4, 5, 'こどもの日');
-      add(6, getNthWeekday(year, 6, 1, 3), '海の日');
-      if (year >= 2016) add(7, 11, '山の日');
-      add(8, getNthWeekday(year, 8, 1, 3), '敬老の日');
-      add(8, getAutumnEquinox(year), '秋分の日');
-      add(9, getNthWeekday(year, 9, 1, 2), 'スポーツの日');
-      add(10, 3, '文化の日');
-      add(10, 23, '勤労感謝の日');
+      add(0, 1, '元日'); add(0, getNthWeekday(year, 0, 1, 2), '成人の日'); add(1, 11, '建国記念の日');
+      if (year >= 2020) add(1, 23, '天皇誕生日'); add(2, getVernalEquinox(year), '春分の日'); add(3, 29, '昭和の日');
+      add(4, 3, '憲法記念日'); add(4, 4, 'みどりの日'); add(4, 5, 'こどもの日'); add(6, getNthWeekday(year, 6, 1, 3), '海の日');
+      if (year >= 2016) add(7, 11, '山の日'); add(8, getNthWeekday(year, 8, 1, 3), '敬老の日'); add(8, getAutumnEquinox(year), '秋分の日');
+      add(9, getNthWeekday(year, 9, 1, 2), 'スポーツの日'); add(10, 3, '文化の日'); add(10, 23, '勤労感謝の日');
 
       for (const key of Object.keys(map).sort()) {
         const [y, m, d] = key.split('-').map(Number);
         if (new Date(y, m - 1, d).getDay() === 0) {
           let next = new Date(y, m - 1, d + 1);
-          while (map[formatDateKey(next.getFullYear(), next.getMonth(), next.getDate())]) {
-            next.setDate(next.getDate() + 1);
-          }
+          while (map[formatDateKey(next.getFullYear(), next.getMonth(), next.getDate())]) next.setDate(next.getDate() + 1);
           map[formatDateKey(next.getFullYear(), next.getMonth(), next.getDate())] = '振替休日';
         }
       }
@@ -1043,8 +951,7 @@
         for (let d = 1; d <= days; d++) {
           const k = formatDateKey(year, m, d);
           if (map[k]) continue;
-          const prev = new Date(year, m, d - 1);
-          const next = new Date(year, m, d + 1);
+          const prev = new Date(year, m, d - 1), next = new Date(year, m, d + 1);
           if (map[formatDateKey(prev.getFullYear(), prev.getMonth(), prev.getDate())] &&
               map[formatDateKey(next.getFullYear(), next.getMonth(), next.getDate())] &&
               new Date(year, m, d).getDay() !== 0) {
@@ -1067,29 +974,17 @@
         const localImg = localStorage.getItem(STORAGE_KEY_LOCAL_IMAGE) || '';
         const parsed = raw ? JSON.parse(raw) : {};
         return {
-          ...DEFAULT_SETTINGS,
-          ...parsed,
-          taskLabels: Array.isArray(parsed.taskLabels) && parsed.taskLabels.length === 4
-            ? parsed.taskLabels : [...DEFAULT_SETTINGS.taskLabels],
+          ...DEFAULT_SETTINGS, ...parsed,
+          taskLabels: Array.isArray(parsed.taskLabels) && parsed.taskLabels.length === 4 ? parsed.taskLabels : [...DEFAULT_SETTINGS.taskLabels],
           stampImage: localImg || parsed.stampImage || ''
         };
-      } catch {
-        return { ...DEFAULT_SETTINGS };
-      }
+      } catch { return { ...DEFAULT_SETTINGS }; }
     }
 
     function saveSettingsLocal() {
-      const toStore = {
-        stampType: settings.stampType,
-        stampColor: settings.stampColor,
-        taskLabels: settings.taskLabels,
-        holidayOff: settings.holidayOff,
-        soundOn: settings.soundOn
-      };
+      const toStore = { stampType: settings.stampType, stampColor: settings.stampColor, taskLabels: settings.taskLabels, holidayOff: settings.holidayOff, soundOn: settings.soundOn };
       localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(toStore));
-      if (settings.stampImage) {
-        try { localStorage.setItem(STORAGE_KEY_LOCAL_IMAGE, settings.stampImage); } catch {}
-      }
+      if (settings.stampImage) { try { localStorage.setItem(STORAGE_KEY_LOCAL_IMAGE, settings.stampImage); } catch {} }
     }
 
     function loadData() {
@@ -1099,14 +994,10 @@
         const normalized = {};
         Object.keys(parsed || {}).forEach(k => { normalized[k] = normalizeDayArray(parsed[k]); });
         return normalized;
-      } catch {
-        return {};
-      }
+      } catch { return {}; }
     }
 
-    function saveDataLocal() {
-      localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(checkData));
-    }
+    function saveDataLocal() { localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(checkData)); }
 
     async function saveToFirestore() {
       saveDataLocal();
@@ -1117,19 +1008,68 @@
         await setDoc(currentUserDocRef, {
           days: checkData,
           settings: {
-            stampType: settings.stampType,
-            stampColor: settings.stampColor,
-            taskLabels: settings.taskLabels,
-            holidayOff: settings.holidayOff,
-            soundOn: settings.soundOn
+            stampType: settings.stampType, stampColor: settings.stampColor,
+            taskLabels: settings.taskLabels, holidayOff: settings.holidayOff, soundOn: settings.soundOn
           },
           updatedAt: serverTimestamp()
-        }, { merge: true });
+        });
         setSyncStatus('DB同期済み', 'ok');
       } catch (err) {
         console.error('Firestore save error:', err);
         setSyncStatus('保存エラー', 'error');
       }
+    }
+
+    // 過去データの集計・JSON保存・削除
+    function getPastEntries() {
+      const cutoff = getCutoffMonthPrefix();
+      const entries = Object.keys(checkData)
+        .filter(dateKey => dateKey.slice(0, 7) < cutoff)
+        .sort()
+        .map(dateKey => [dateKey, normalizeDayArray(checkData[dateKey])]);
+      return { cutoff, entries };
+    }
+
+    function exportPastJson() {
+      const { cutoff, entries } = getPastEntries();
+      if (entries.length === 0) {
+        alert(`${cutoff} より前の〇状況データはありません。`);
+        return;
+      }
+      const daysObj = {};
+      entries.forEach(([k, v]) => { daysObj[k] = v; });
+
+      const payload = {
+        app: 'kids_task_calendar',
+        exportedAt: new Date().toISOString(),
+        beforeMonth: cutoff,
+        dayCount: entries.length,
+        taskLabels: settings.taskLabels,
+        days: daysObj
+      };
+
+      try { localStorage.setItem(STORAGE_KEY_BACKUP, JSON.stringify(payload)); } catch {}
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `task-calendar-history-before-${cutoff}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function syncDeletePastButtons() {
+      const { cutoff, entries } = getPastEntries();
+      const hasPast = entries.length > 0;
+      document.getElementById('exportPastJsonBtn').disabled = !hasPast;
+      document.getElementById('modalExportJsonBtn').disabled = !hasPast;
+      document.getElementById('confirmDeletePastBtn').disabled = !hasPast;
+      document.getElementById('deletePastSummary').textContent = hasPast
+        ? `対象: ${cutoff} より前の ${entries.length} 日分の〇状況`
+        : `対象: ${cutoff} より前の〇状況データはありません`;
     }
 
     function renderLegend() {
@@ -1144,9 +1084,7 @@
         badge.textContent = idx + 1;
         const text = document.createElement('span');
         text.textContent = label;
-        item.appendChild(badge);
-        item.appendChild(text);
-        legend.appendChild(item);
+        item.appendChild(badge); item.appendChild(text); legend.appendChild(item);
       });
     }
 
@@ -1155,14 +1093,11 @@
       wrap.className = 'stamp-mark';
       if (settings.stampType === 'image' && settings.stampImage) {
         const img = document.createElement('img');
-        img.className = 'stamp-img';
-        img.src = settings.stampImage;
-        img.alt = 'スタンプ';
+        img.className = 'stamp-img'; img.src = settings.stampImage; img.alt = 'スタンプ';
         wrap.appendChild(img);
       } else {
         const circle = document.createElement('div');
-        circle.className = 'stamp-circle';
-        circle.style.borderColor = settings.stampColor;
+        circle.className = 'stamp-circle'; circle.style.borderColor = settings.stampColor;
         wrap.appendChild(circle);
       }
       return wrap;
@@ -1196,11 +1131,7 @@
       if (isAchieved) {
         panel.classList.add('achieved');
         goalEl.innerHTML = '🎉<br>おこづかい<br>ゲット！';
-        if (triggerCelebrate && lastAchievedKey !== monthKey) {
-          lastAchievedKey = monthKey;
-          playFanfare();
-          launchConfetti();
-        }
+        if (triggerCelebrate && lastAchievedKey !== monthKey) { lastAchievedKey = monthKey; playFanfare(); launchConfetti(); }
       } else {
         panel.classList.remove('achieved');
         goalEl.innerHTML = '100%で<br>おこづかい<br>ゲット！';
@@ -1230,19 +1161,9 @@
         cell.className = 'day-cell';
         let y = currentYear, m = currentMonth, d, isOther = false;
 
-        if (i < startDow) {
-          d = prevMonthDays - startDow + i + 1;
-          m = currentMonth - 1;
-          if (m < 0) { m = 11; y--; }
-          isOther = true;
-        } else if (i >= startDow + daysInMonth) {
-          d = i - startDow - daysInMonth + 1;
-          m = currentMonth + 1;
-          if (m > 11) { m = 0; y++; }
-          isOther = true;
-        } else {
-          d = i - startDow + 1;
-        }
+        if (i < startDow) { d = prevMonthDays - startDow + i + 1; m--; if (m < 0) { m = 11; y--; } isOther = true; }
+        else if (i >= startDow + daysInMonth) { d = i - startDow - daysInMonth + 1; m++; if (m > 11) { m = 0; y++; } isOther = true; }
+        else { d = i - startDow + 1; }
 
         const dow = i % 7;
         const dateKey = formatDateKey(y, m, d);
@@ -1261,24 +1182,17 @@
         const header = document.createElement('div');
         header.className = 'day-header';
         const num = document.createElement('span');
-        num.className = 'day-num';
-        num.textContent = d;
-        header.appendChild(num);
+        num.className = 'day-num'; num.textContent = d; header.appendChild(num);
 
         if (holidayName) {
           const hn = document.createElement('span');
-          hn.className = 'holiday-name';
-          hn.textContent = holidayName;
-          hn.title = holidayName;
-          header.appendChild(hn);
+          hn.className = 'holiday-name'; hn.textContent = holidayName; hn.title = holidayName; header.appendChild(hn);
         } else if (isTaskDay) {
           const dayState = normalizeDayArray(checkData[dateKey]);
           if (dayState.every(Boolean)) {
             cell.classList.add('completed');
             const badge = document.createElement('span');
-            badge.className = 'complete-badge';
-            badge.textContent = 'コンプ!';
-            header.appendChild(badge);
+            badge.className = 'complete-badge'; badge.textContent = 'コンプ!'; header.appendChild(badge);
           }
         }
         cell.appendChild(header);
@@ -1294,10 +1208,7 @@
             box.title = settings.taskLabels[t];
 
             const label = document.createElement('span');
-            label.className = 'task-label';
-            label.textContent = settings.taskLabels[t];
-            box.appendChild(label);
-
+            label.className = 'task-label'; label.textContent = settings.taskLabels[t]; box.appendChild(label);
             if (dayState[t]) box.appendChild(createStampElement());
 
             box.addEventListener('click', async () => {
@@ -1307,12 +1218,8 @@
               if (arr.some(Boolean)) checkData[dateKey] = arr;
               else delete checkData[dateKey];
 
-              if (arr[t]) {
-                if (!wasComplete && arr.every(Boolean)) playDayCompleteSound();
-                else playStampSound();
-              } else {
-                playUncheckSound();
-              }
+              if (arr[t]) { if (!wasComplete && arr.every(Boolean)) playDayCompleteSound(); else playStampSound(); }
+              else playUncheckSound();
 
               renderCalendar();
               updateGauge(true);
@@ -1324,9 +1231,7 @@
           cell.appendChild(tasksGrid);
         } else if (!isOther && (holidayName && settings.holidayOff)) {
           const off = document.createElement('div');
-          off.className = 'off-label';
-          off.textContent = 'おやすみ';
-          cell.appendChild(off);
+          off.className = 'off-label'; off.textContent = 'おやすみ'; cell.appendChild(off);
         }
         grid.appendChild(cell);
       }
@@ -1334,21 +1239,9 @@
     }
 
     // ナビゲーション
-    document.getElementById('prevBtn').addEventListener('click', () => {
-      currentMonth--;
-      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
-      renderCalendar();
-    });
-    document.getElementById('nextBtn').addEventListener('click', () => {
-      currentMonth++;
-      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
-      renderCalendar();
-    });
-    document.getElementById('todayBtn').addEventListener('click', () => {
-      currentYear = today.getFullYear();
-      currentMonth = today.getMonth();
-      renderCalendar();
-    });
+    document.getElementById('prevBtn').addEventListener('click', () => { currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } renderCalendar(); });
+    document.getElementById('nextBtn').addEventListener('click', () => { currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } renderCalendar(); });
+    document.getElementById('todayBtn').addEventListener('click', () => { currentYear = today.getFullYear(); currentMonth = today.getMonth(); renderCalendar(); });
     document.getElementById('printBtn').addEventListener('click', () => window.print());
     document.getElementById('soundToggleBtn').addEventListener('click', async () => {
       settings.soundOn = !settings.soundOn;
@@ -1356,8 +1249,9 @@
       await saveToFirestore();
     });
 
-    // 設定モーダル
+    // 設定モーダル＆確認モーダル
     const modal = document.getElementById('settingsModal');
+    const deletePastModal = document.getElementById('deletePastModal');
     const typeCircle = document.getElementById('typeCircle');
     const typeImage = document.getElementById('typeImage');
     const circleOptions = document.getElementById('circleOptions');
@@ -1380,17 +1274,12 @@
         colorSwatches.appendChild(sw);
       });
 
-      if (settings.stampImage) {
-        imagePreview.src = settings.stampImage;
-        imagePreview.style.display = 'block';
-      } else {
-        imagePreview.style.display = 'none';
-      }
-      for (let i = 0; i < 4; i++) {
-        document.getElementById(`taskName${i}`).value = settings.taskLabels[i] || '';
-      }
+      if (settings.stampImage) { imagePreview.src = settings.stampImage; imagePreview.style.display = 'block'; }
+      else { imagePreview.style.display = 'none'; }
+      for (let i = 0; i < 4; i++) document.getElementById(`taskName${i}`).value = settings.taskLabels[i] || '';
       document.getElementById('holidayOffToggle').checked = settings.holidayOff;
       document.getElementById('soundSettingToggle').checked = settings.soundOn;
+      syncDeletePastButtons();
     }
 
     typeCircle.addEventListener('click', () => { settings.stampType = 'circle'; syncSettingsUI(); });
@@ -1400,18 +1289,11 @@
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        settings.stampImage = reader.result;
-        settings.stampType = 'image';
-        syncSettingsUI();
-      };
+      reader.onload = () => { settings.stampImage = reader.result; settings.stampType = 'image'; syncSettingsUI(); };
       reader.readAsDataURL(file);
     });
 
-    document.getElementById('settingsBtn').addEventListener('click', () => {
-      syncSettingsUI();
-      modal.classList.add('open');
-    });
+    document.getElementById('settingsBtn').addEventListener('click', () => { syncSettingsUI(); modal.classList.add('open'); });
 
     document.getElementById('closeSettingsBtn').addEventListener('click', async () => {
       for (let i = 0; i < 4; i++) {
@@ -1425,36 +1307,53 @@
       await saveToFirestore();
     });
 
+    document.getElementById('exportPastJsonBtn').addEventListener('click', exportPastJson);
+    document.getElementById('modalExportJsonBtn').addEventListener('click', exportPastJson);
+
+    document.getElementById('openDeletePastModalBtn').addEventListener('click', () => {
+      syncDeletePastButtons();
+      deletePastModal.classList.add('open');
+    });
+
+    document.getElementById('cancelDeletePastBtn').addEventListener('click', () => {
+      deletePastModal.classList.remove('open');
+    });
+
+    document.getElementById('confirmDeletePastBtn').addEventListener('click', async () => {
+      const { cutoff, entries } = getPastEntries();
+      if (entries.length === 0) return;
+
+      entries.forEach(([dateKey]) => { delete checkData[dateKey]; });
+      deletePastModal.classList.remove('open');
+      syncDeletePastButtons();
+      renderCalendar();
+      await saveToFirestore();
+      alert(`${cutoff} より前の ${entries.length} 日分の〇状況を削除しました。`);
+    });
+
     document.getElementById('resetMonthBtn').addEventListener('click', async () => {
       if (!confirm(`${currentYear}年${currentMonth + 1}月のスタンプをすべて消しますか？`)) return;
       const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-`;
       Object.keys(checkData).forEach(k => { if (k.startsWith(prefix)) delete checkData[k]; });
       lastAchievedKey = null;
+      syncDeletePastButtons();
       renderCalendar();
       await saveToFirestore();
     });
 
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('open');
-    });
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    deletePastModal.addEventListener('click', (e) => { if (e.target === deletePastModal) deletePastModal.classList.remove('open'); });
 
-    // 初期描画（ローカルキャッシュで即表示）
+    // 初期描画
     renderCalendar();
 
     // 匿名認証 → Firestore 購読開始
     onAuthStateChanged(auth, async (user) => {
-      if (unsubscribeDoc) {
-        unsubscribeDoc();
-        unsubscribeDoc = null;
-      }
+      if (unsubscribeDoc) { unsubscribeDoc(); unsubscribeDoc = null; }
       if (!user) {
         setSyncStatus('認証中...', 'syncing');
-        try {
-          await signInAnonymously(auth);
-        } catch (err) {
-          console.error('Anonymous sign-in error:', err);
-          setSyncStatus('認証エラー（ローカル保存）', 'error');
-        }
+        try { await signInAnonymously(auth); }
+        catch (err) { console.error('Anonymous sign-in error:', err); setSyncStatus('認証エラー（ローカル保存）', 'error'); }
         return;
       }
 
@@ -1463,18 +1362,11 @@
 
       try {
         const snap = await getDoc(currentUserDocRef);
-        if (!snap.exists() && (Object.keys(checkData).length > 0)) {
-          await saveToFirestore();
-        }
-      } catch (err) {
-        console.error('Initial getDoc error:', err);
-      }
+        if (!snap.exists() && Object.keys(checkData).length > 0) await saveToFirestore();
+      } catch (err) { console.error('Initial getDoc error:', err); }
 
       unsubscribeDoc = onSnapshot(currentUserDocRef, (snap) => {
-        if (!snap.exists()) {
-          setSyncStatus('DB同期済み', 'ok');
-          return;
-        }
+        if (!snap.exists()) { setSyncStatus('DB同期済み', 'ok'); return; }
         const docData = snap.data() || {};
         if (docData.days && typeof docData.days === 'object') {
           const normalized = {};
@@ -1485,10 +1377,8 @@
         if (docData.settings && typeof docData.settings === 'object') {
           const localImg = settings.stampImage;
           settings = {
-            ...settings,
-            ...docData.settings,
-            taskLabels: Array.isArray(docData.settings.taskLabels) && docData.settings.taskLabels.length === 4
-              ? docData.settings.taskLabels : settings.taskLabels,
+            ...settings, ...docData.settings,
+            taskLabels: Array.isArray(docData.settings.taskLabels) && docData.settings.taskLabels.length === 4 ? docData.settings.taskLabels : settings.taskLabels,
             stampImage: localImg || settings.stampImage
           };
           saveSettingsLocal();
@@ -1496,6 +1386,7 @@
         if (!isRemoteUpdating) {
           isRemoteUpdating = true;
           renderCalendar();
+          syncDeletePastButtons();
           isRemoteUpdating = false;
         }
         setSyncStatus('DB同期済み', 'ok');
