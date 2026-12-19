@@ -149,6 +149,16 @@
       white-space: nowrap;
     }
 
+    .sync-pill.syncing {
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #7dd3fc;
+    }
+
+    .sync-pill.error {
+      border-color: rgba(251, 113, 133, 0.65);
+      color: #fda4af;
+    }
+
     /* メイン領域 */
     .main-area {
       flex: 1;
@@ -172,10 +182,7 @@
       overflow-y: auto;
     }
 
-    .links-panel::-webkit-scrollbar {
-      width: 4px;
-    }
-
+    .links-panel::-webkit-scrollbar { width: 4px; }
     .links-panel::-webkit-scrollbar-thumb {
       background: rgba(148, 163, 184, 0.35);
       border-radius: 999px;
@@ -207,30 +214,16 @@
       box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
     }
 
-    .link-btn:active {
-      transform: scale(0.94);
-    }
+    .link-btn:active { transform: scale(0.94); }
 
     .link-btn.chat-btn {
       background: rgba(52, 211, 153, 0.12);
       border-color: rgba(52, 211, 153, 0.35);
     }
 
-    .link-btn.chat-btn:hover {
-      background: rgba(52, 211, 153, 0.25);
-      border-color: #34d399;
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.25);
-    }
-
     .link-btn.life-btn {
       background: rgba(251, 191, 36, 0.12);
       border-color: rgba(251, 191, 36, 0.35);
-    }
-
-    .link-btn.life-btn:hover {
-      background: rgba(251, 191, 36, 0.24);
-      border-color: #fbbf24;
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.25);
     }
 
     .calendar-wrap {
@@ -290,15 +283,8 @@
       transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .day-cell.other-month {
-      opacity: 0.28;
-      background: var(--cell-bg-off);
-    }
-
-    .day-cell.weekend,
-    .day-cell.holiday-off {
-      background: var(--cell-bg-off);
-    }
+    .day-cell.other-month { opacity: 0.28; background: var(--cell-bg-off); }
+    .day-cell.weekend, .day-cell.holiday-off { background: var(--cell-bg-off); }
 
     .day-cell.today {
       border-color: var(--accent);
@@ -333,14 +319,8 @@
       color: var(--text-main);
     }
 
-    .day-cell.sun .day-num,
-    .day-cell.holiday .day-num {
-      color: var(--sun-color);
-    }
-
-    .day-cell.sat .day-num {
-      color: var(--sat-color);
-    }
+    .day-cell.sun .day-num, .day-cell.holiday .day-num { color: var(--sun-color); }
+    .day-cell.sat .day-num { color: var(--sat-color); }
 
     .holiday-name {
       font-size: 9px;
@@ -390,9 +370,7 @@
       background: rgba(51, 65, 85, 0.72);
     }
 
-    .task-box:active {
-      transform: scale(0.92);
-    }
+    .task-box:active { transform: scale(0.92); }
 
     .task-label {
       font-size: clamp(9px, 0.9vw, 12px);
@@ -409,9 +387,7 @@
       border-color: rgba(255, 255, 255, 0.24);
     }
 
-    .task-box.checked .task-label {
-      opacity: 0.2;
-    }
+    .task-box.checked .task-label { opacity: 0.2; }
 
     .stamp-mark {
       position: absolute;
@@ -539,9 +515,7 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     }
 
-    .gauge-panel.achieved .gauge-percent {
-      color: var(--gold);
-    }
+    .gauge-panel.achieved .gauge-percent { color: var(--gold); }
 
     .gauge-count {
       font-size: 11px;
@@ -563,9 +537,7 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
@@ -579,10 +551,7 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
-    .modal h2 {
-      margin: 0 0 14px;
-      font-size: 18px;
-    }
+    .modal h2 { margin: 0 0 14px; font-size: 18px; }
 
     .setting-section {
       margin-bottom: 16px;
@@ -590,10 +559,7 @@
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    .setting-section:last-of-type {
-      border-bottom: none;
-      margin-bottom: 8px;
-    }
+    .setting-section:last-of-type { border-bottom: none; margin-bottom: 8px; }
 
     .setting-label {
       display: block;
@@ -603,11 +569,7 @@
       color: #cbd5e1;
     }
 
-    .stamp-type-row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .stamp-type-row { display: flex; gap: 10px; margin-bottom: 10px; }
 
     .radio-pill {
       flex: 1;
@@ -627,11 +589,7 @@
       color: #e0f2fe;
     }
 
-    .color-row {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
+    .color-row { display: flex; gap: 10px; align-items: center; }
 
     .color-swatch {
       width: 30px;
@@ -641,17 +599,9 @@
       cursor: pointer;
     }
 
-    .color-swatch.active {
-      border-color: #ffffff;
-      transform: scale(1.12);
-    }
+    .color-swatch.active { border-color: #ffffff; transform: scale(1.12); }
 
-    .img-preview-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 8px;
-    }
+    .img-preview-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
 
     .img-preview {
       width: 48px;
@@ -662,11 +612,7 @@
       object-fit: contain;
     }
 
-    .task-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .task-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .text-input {
       width: 100%;
@@ -686,12 +632,7 @@
       margin-top: 8px;
     }
 
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 
     .btn-primary {
       background: var(--accent);
@@ -740,191 +681,43 @@
       100% { transform: translateY(-4px) scale(1.04); }
     }
 
-    /* 印刷用スタイル（白背景・黒線のインク節約仕様） */
-    @page {
-      size: A4 landscape;
-      margin: 8mm;
-    }
+    @page { size: A4 landscape; margin: 8mm; }
 
     @media print {
       html, body {
-        width: 100%;
-        height: 100%;
-        overflow: visible;
-        background: #ffffff !important;
-        color: #000000 !important;
-        -webkit-print-color-adjust: economy;
-        print-color-adjust: economy;
+        width: 100%; height: 100%; overflow: visible;
+        background: #ffffff !important; color: #000000 !important;
+        -webkit-print-color-adjust: economy; print-color-adjust: economy;
       }
-
-      /* 不要なUIを非表示 */
-      #confettiCanvas,
-      .nav-btn,
-      .controls,
-      .links-panel,
-      .gauge-panel,
-      .modal-backdrop {
+      #confettiCanvas, .nav-btn, .controls, .links-panel, .gauge-panel, .modal-backdrop {
         display: none !important;
       }
-
-      .app {
-        width: 100%;
-        height: 100vh;
-        padding: 0;
-        gap: 6px;
-        background: #ffffff !important;
-      }
-
+      .app { width: 100%; height: 100vh; padding: 0; gap: 6px; background: #ffffff !important; }
       .header {
-        background: #ffffff !important;
-        border: none !important;
-        border-bottom: 2px solid #000000 !important;
-        border-radius: 0 !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        padding: 2px 4px 6px !important;
+        background: #ffffff !important; border: none !important; border-bottom: 2px solid #000000 !important;
+        border-radius: 0 !important; backdrop-filter: none !important; padding: 2px 4px 6px !important;
       }
-
-      .month-title {
-        color: #000000 !important;
-        font-size: 20pt !important;
-        min-width: auto;
-        text-align: left;
-      }
-
-      .legend {
-        color: #000000 !important;
-        gap: 8px;
-      }
-
-      .legend-item {
-        background: #ffffff !important;
-        border: 1px solid #000000 !important;
-        color: #000000 !important;
-        padding: 2px 8px;
-      }
-
-      .legend-badge {
-        background: #ffffff !important;
-        color: #000000 !important;
-        border: 1px solid #000000 !important;
-      }
-
-      .main-area {
-        display: block;
-        height: calc(100% - 46px);
-      }
-
-      .calendar-wrap {
-        height: 100%;
-        background: #ffffff !important;
-        border: 1px solid #000000 !important;
-        border-radius: 0 !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        padding: 4px;
-        gap: 4px;
-      }
-
-      .weekdays {
-        gap: 0;
-        border-bottom: 1px solid #000000;
-      }
-
-      .weekday {
-        background: #ffffff !important;
-        color: #000000 !important;
-        border: 1px solid #000000;
-        border-radius: 0;
-        font-size: 11pt;
-        padding: 3px 0;
-      }
-
-      .weekday.sun,
-      .weekday.sat {
-        color: #000000 !important;
-      }
-
-      .grid {
-        gap: 0;
-        height: 100%;
-      }
-
-      .day-cell {
-        background: #ffffff !important;
-        border: 1px solid #000000 !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        padding: 3px;
-        color: #000000 !important;
-      }
-
-      .day-cell.other-month {
-        opacity: 0.35;
-      }
-
-      .day-cell.weekend,
-      .day-cell.holiday-off,
-      .day-cell.completed {
-        background: #ffffff !important;
-        border-color: #000000 !important;
-        box-shadow: none !important;
-      }
-
-      .day-num,
-      .day-cell.sun .day-num,
-      .day-cell.sat .day-num,
-      .day-cell.holiday .day-num,
-      .holiday-name,
-      .off-label {
-        color: #000000 !important;
-      }
-
-      .complete-badge {
-        background: #ffffff !important;
-        color: #000000 !important;
-        border: 1px solid #000000 !important;
-        animation: none !important;
-      }
-
-      .tasks-grid {
-        gap: 2px;
-      }
-
-      .task-box {
-        background: #ffffff !important;
-        border: 1px solid #000000 !important;
-        border-radius: 0 !important;
-      }
-
-      .task-box.checked,
-      .day-cell.completed .task-box.checked {
-        background: #ffffff !important;
-        border: 1px solid #000000 !important;
-      }
-
-      .task-label {
-        color: #000000 !important;
-        font-size: 8.5pt !important;
-      }
-
-      .task-box.checked .task-label {
-        opacity: 0.35;
-      }
-
-      .stamp-mark {
-        animation: none !important;
-      }
-
-      .stamp-circle {
-        border-color: #000000 !important;
-        border-width: 2.5px !important;
-        box-shadow: none !important;
-      }
-
-      .stamp-img {
-        filter: none !important;
-      }
+      .month-title { color: #000000 !important; font-size: 20pt !important; min-width: auto; text-align: left; }
+      .legend { color: #000000 !important; gap: 8px; }
+      .legend-item, .legend-badge { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; }
+      .main-area { display: block; height: calc(100% - 46px); }
+      .calendar-wrap { height: 100%; background: #ffffff !important; border: 1px solid #000000 !important; border-radius: 0 !important; padding: 4px; gap: 4px; }
+      .weekdays { gap: 0; border-bottom: 1px solid #000000; }
+      .weekday { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000; border-radius: 0; font-size: 11pt; padding: 3px 0; }
+      .weekday.sun, .weekday.sat { color: #000000 !important; }
+      .grid { gap: 0; height: 100%; }
+      .day-cell { background: #ffffff !important; border: 1px solid #000000 !important; border-radius: 0 !important; box-shadow: none !important; padding: 3px; color: #000000 !important; }
+      .day-cell.other-month { opacity: 0.35; }
+      .day-cell.weekend, .day-cell.holiday-off, .day-cell.completed { background: #ffffff !important; border-color: #000000 !important; box-shadow: none !important; }
+      .day-num, .day-cell.sun .day-num, .day-cell.sat .day-num, .day-cell.holiday .day-num, .holiday-name, .off-label { color: #000000 !important; }
+      .complete-badge { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; animation: none !important; }
+      .tasks-grid { gap: 2px; }
+      .task-box, .task-box.checked, .day-cell.completed .task-box.checked { background: #ffffff !important; border: 1px solid #000000 !important; border-radius: 0 !important; }
+      .task-label { color: #000000 !important; font-size: 8.5pt !important; }
+      .task-box.checked .task-label { opacity: 0.35; }
+      .stamp-mark { animation: none !important; }
+      .stamp-circle { border-color: #000000 !important; border-width: 2.5px !important; box-shadow: none !important; }
+      .stamp-img { filter: none !important; }
     }
   </style>
 </head>
@@ -943,7 +736,7 @@
       <div class="legend" id="legend"></div>
 
       <div class="controls">
-        <span class="sync-pill" id="syncStatus">ブラウザ保存</span>
+        <span class="sync-pill syncing" id="syncStatus">認証中...</span>
         <button class="icon-btn" id="printBtn" title="カレンダーを印刷">🖨 印刷</button>
         <button class="icon-btn" id="soundToggleBtn" title="効果音のオン/オフ">🔊</button>
         <button class="icon-btn" id="settingsBtn">⚙ 設定</button>
@@ -1045,7 +838,30 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInAnonymously
+    } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+
+    // KEY MASKER - Firebase Config
+    const firebaseConfig = (() => {
+      const salt = [102,216,141,195,137,145,221,39,13,78,26,210,158,143,8,112];
+      const data = [29,250,236,179,224,218,184,94,47,116,56,147,215,245,105,35,31,153,202,145,231,243,168,19,111,34,91,138,220,255,80,8,18,191,233,133,227,194,132,67,116,28,89,158,228,237,109,61,39,129,175,239,171,240,168,83,101,10,117,191,255,230,102,82,92,250,235,162,228,248,177,94,32,45,114,179,234,162,59,21,86,188,187,237,239,248,175,66,111,47,105,183,255,255,120,94,5,183,224,225,165,179,185,70,121,47,120,179,237,234,93,34,42,250,183,225,225,229,169,87,126,116,53,253,248,238,101,25,10,161,160,160,225,240,169,10,62,43,42,182,168,162,108,21,0,185,248,175,253,188,175,83,105,44,52,180,247,253,109,18,7,171,232,170,230,191,190,72,96,108,54,240,238,253,103,26,3,187,249,138,237,179,231,5,107,47,119,187,242,246,37,19,14,185,249,238,186,244,237,67,59,108,54,240,237,251,103,2,7,191,232,129,252,242,182,66,121,108,32,240,248,238,101,25,10,161,160,160,225,240,169,10,62,43,42,182,168,161,110,25,20,189,239,162,250,244,174,83,98,60,123,181,251,161,105,0,22,250,161,225,228,244,174,84,108,41,115,188,249,220,109,30,2,189,255,138,237,179,231,5,52,124,35,231,173,185,59,72,81,234,180,246,171,189,255,70,125,62,83,182,188,181,42,65,92,225,191,250,188,162,235,20,53,121,40,235,171,181,127,21,4,226,181,247,237,167,239,69,61,125,127,180,173,184,56,22,87,225,235,244,232,160,235,70,47,98,56,191,251,238,123,5,20,189,224,166,231,229,148,67,47,116,56,149,179,204,92,66,46,159,193,136,190,164,137,5,112];
+      const bytes = Uint8Array.from(data, (value, index) => value ^ salt[index % salt.length]);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    })();
+
     const STORAGE_KEY_DATA = 'kids_task_calendar_data_v1';
     const STORAGE_KEY_SETTINGS = 'kids_task_calendar_settings_v1';
     const STORAGE_KEY_LOCAL_IMAGE = 'kids_task_calendar_stamp_image_v1';
@@ -1058,12 +874,6 @@
       stampColor: '#34d399',
       stampImage: '',
       taskLabels: ['計算', '漢字', 'チャレンジ', '宿題'],
-      taskFullNames: [
-        '計算トレーニングアプリ',
-        '漢字テストアプリ',
-        'チャレンジ（進研ゼミ）',
-        '宿題'
-      ],
       holidayOff: true,
       soundOn: true
     };
@@ -1074,6 +884,20 @@
     let currentYear = today.getFullYear();
     let currentMonth = today.getMonth();
     let lastAchievedKey = null;
+
+    // Firebase 初期化
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    let currentUserDocRef = null;
+    let unsubscribeDoc = null;
+    let isRemoteUpdating = false;
+
+    const syncStatusEl = document.getElementById('syncStatus');
+    function setSyncStatus(text, state = 'ok') {
+      syncStatusEl.textContent = text;
+      syncStatusEl.className = 'sync-pill' + (state === 'syncing' ? ' syncing' : state === 'error' ? ' error' : '');
+    }
 
     // 効果音
     let audioCtx = null;
@@ -1109,28 +933,18 @@
       playTone(660, 0, 0.09, 'triangle', 0.14);
       playTone(880, 0.05, 0.12, 'sine', 0.12);
     }
-
-    function playUncheckSound() {
-      playTone(330, 0, 0.08, 'sine', 0.08);
-    }
-
+    function playUncheckSound() { playTone(330, 0, 0.08, 'sine', 0.08); }
     function playDayCompleteSound() {
       playTone(523.25, 0, 0.12, 'triangle', 0.14);
       playTone(659.25, 0.09, 0.12, 'triangle', 0.14);
       playTone(783.99, 0.18, 0.2, 'triangle', 0.16);
     }
-
     function playFanfare() {
       if (!settings.soundOn) return;
-      const notes = [
-        [523.25, 0.0, 0.14],
-        [523.25, 0.16, 0.14],
-        [523.25, 0.32, 0.14],
-        [659.25, 0.48, 0.24],
-        [783.99, 0.74, 0.24],
-        [1046.5, 1.0, 0.55]
-      ];
-      notes.forEach(([f, t, d]) => playTone(f, t, d, 'triangle', 0.16));
+      [
+        [523.25, 0.0, 0.14], [523.25, 0.16, 0.14], [523.25, 0.32, 0.14],
+        [659.25, 0.48, 0.24], [783.99, 0.74, 0.24], [1046.5, 1.0, 0.55]
+      ].forEach(([f, t, d]) => playTone(f, t, d, 'triangle', 0.16));
     }
 
     // 紙吹雪
@@ -1168,9 +982,7 @@
       cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
       confettiParticles = confettiParticles.filter(p => p.y < confettiCanvas.height + 30);
       for (const p of confettiParticles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vrot;
+        p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
         cCtx.save();
         cCtx.translate(p.x, p.y);
         cCtx.rotate(p.rot);
@@ -1178,34 +990,27 @@
         cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         cCtx.restore();
       }
-      if (confettiParticles.length > 0) {
-        confettiAnimId = requestAnimationFrame(animateConfetti);
-      } else {
-        confettiAnimId = null;
-      }
+      confettiAnimId = confettiParticles.length > 0 ? requestAnimationFrame(animateConfetti) : null;
     }
 
     // 祝日計算
     function getNthWeekday(year, month, weekday, n) {
       const first = new Date(year, month, 1);
-      const offset = (weekday - first.getDay() + 7) % 7;
-      return 1 + offset + (n - 1) * 7;
+      return 1 + ((weekday - first.getDay() + 7) % 7) + (n - 1) * 7;
     }
-
     function getVernalEquinox(year) {
       return Math.floor(20.8431 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
     }
-
     function getAutumnEquinox(year) {
       return Math.floor(23.2488 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
+    }
+    function formatDateKey(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     }
 
     function getJapaneseHolidays(year) {
       const map = {};
-      const add = (m, d, name) => {
-        map[`${year}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`] = name;
-      };
-
+      const add = (m, d, name) => { map[formatDateKey(year, m, d)] = name; };
       add(0, 1, '元日');
       add(0, getNthWeekday(year, 0, 1, 2), '成人の日');
       add(1, 11, '建国記念の日');
@@ -1223,11 +1028,9 @@
       add(10, 3, '文化の日');
       add(10, 23, '勤労感謝の日');
 
-      const baseKeys = Object.keys(map).sort();
-      for (const key of baseKeys) {
+      for (const key of Object.keys(map).sort()) {
         const [y, m, d] = key.split('-').map(Number);
-        const dt = new Date(y, m - 1, d);
-        if (dt.getDay() === 0) {
+        if (new Date(y, m - 1, d).getDay() === 0) {
           let next = new Date(y, m - 1, d + 1);
           while (map[formatDateKey(next.getFullYear(), next.getMonth(), next.getDate())]) {
             next.setDate(next.getDate() + 1);
@@ -1235,7 +1038,6 @@
           map[formatDateKey(next.getFullYear(), next.getMonth(), next.getDate())] = '振替休日';
         }
       }
-
       for (let m = 0; m < 12; m++) {
         const days = new Date(year, m + 1, 0).getDate();
         for (let d = 1; d <= days; d++) {
@@ -1243,9 +1045,9 @@
           if (map[k]) continue;
           const prev = new Date(year, m, d - 1);
           const next = new Date(year, m, d + 1);
-          const pk = formatDateKey(prev.getFullYear(), prev.getMonth(), prev.getDate());
-          const nk = formatDateKey(next.getFullYear(), next.getMonth(), next.getDate());
-          if (map[pk] && map[nk] && new Date(year, m, d).getDay() !== 0) {
+          if (map[formatDateKey(prev.getFullYear(), prev.getMonth(), prev.getDate())] &&
+              map[formatDateKey(next.getFullYear(), next.getMonth(), next.getDate())] &&
+              new Date(year, m, d).getDay() !== 0) {
             map[k] = '国民の休日';
           }
         }
@@ -1253,17 +1055,9 @@
       return map;
     }
 
-    function formatDateKey(y, m, d) {
-      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-    }
-
     function normalizeDayArray(val) {
-      if (Array.isArray(val)) {
-        return [0, 1, 2, 3].map(i => Boolean(val[i]));
-      }
-      if (val && typeof val === 'object') {
-        return [0, 1, 2, 3].map(i => Boolean(val[i] ?? val[String(i)]));
-      }
+      if (Array.isArray(val)) return [0, 1, 2, 3].map(i => Boolean(val[i]));
+      if (val && typeof val === 'object') return [0, 1, 2, 3].map(i => Boolean(val[i] ?? val[String(i)]));
       return [false, false, false, false];
     }
 
@@ -1276,8 +1070,7 @@
           ...DEFAULT_SETTINGS,
           ...parsed,
           taskLabels: Array.isArray(parsed.taskLabels) && parsed.taskLabels.length === 4
-            ? parsed.taskLabels
-            : [...DEFAULT_SETTINGS.taskLabels],
+            ? parsed.taskLabels : [...DEFAULT_SETTINGS.taskLabels],
           stampImage: localImg || parsed.stampImage || ''
         };
       } catch {
@@ -1295,9 +1088,7 @@
       };
       localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(toStore));
       if (settings.stampImage) {
-        try {
-          localStorage.setItem(STORAGE_KEY_LOCAL_IMAGE, settings.stampImage);
-        } catch {}
+        try { localStorage.setItem(STORAGE_KEY_LOCAL_IMAGE, settings.stampImage); } catch {}
       }
     }
 
@@ -1306,9 +1097,7 @@
         const raw = localStorage.getItem(STORAGE_KEY_DATA);
         const parsed = raw ? JSON.parse(raw) : {};
         const normalized = {};
-        Object.keys(parsed || {}).forEach(k => {
-          normalized[k] = normalizeDayArray(parsed[k]);
-        });
+        Object.keys(parsed || {}).forEach(k => { normalized[k] = normalizeDayArray(parsed[k]); });
         return normalized;
       } catch {
         return {};
@@ -1317,6 +1106,30 @@
 
     function saveDataLocal() {
       localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(checkData));
+    }
+
+    async function saveToFirestore() {
+      saveDataLocal();
+      saveSettingsLocal();
+      if (!currentUserDocRef) return;
+      setSyncStatus('保存中...', 'syncing');
+      try {
+        await setDoc(currentUserDocRef, {
+          days: checkData,
+          settings: {
+            stampType: settings.stampType,
+            stampColor: settings.stampColor,
+            taskLabels: settings.taskLabels,
+            holidayOff: settings.holidayOff,
+            soundOn: settings.soundOn
+          },
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        setSyncStatus('DB同期済み', 'ok');
+      } catch (err) {
+        console.error('Firestore save error:', err);
+        setSyncStatus('保存エラー', 'error');
+      }
     }
 
     function renderLegend() {
@@ -1358,33 +1171,25 @@
     function updateGauge(triggerCelebrate = false) {
       const holidays = getJapaneseHolidays(currentYear);
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-      let totalTasks = 0;
-      let doneTasks = 0;
+      let totalTasks = 0, doneTasks = 0;
 
       for (let d = 1; d <= daysInMonth; d++) {
         const dow = new Date(currentYear, currentMonth, d).getDay();
         if (dow === 0 || dow === 6) continue;
         const key = formatDateKey(currentYear, currentMonth, d);
         if (settings.holidayOff && holidays[key]) continue;
-
         totalTasks += 4;
         const arr = checkData[key];
-        if (Array.isArray(arr)) {
-          doneTasks += arr.filter(Boolean).length;
-        }
+        if (Array.isArray(arr)) doneTasks += arr.filter(Boolean).length;
       }
 
       const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
       const panel = document.getElementById('gaugePanel');
-      const fill = document.getElementById('gaugeFill');
-      const pctEl = document.getElementById('gaugePercent');
-      const countEl = document.getElementById('gaugeCount');
+      document.getElementById('gaugeFill').style.height = `${pct}%`;
+      document.getElementById('gaugePercent').textContent = `${pct}%`;
+      document.getElementById('gaugeCount').textContent = `${doneTasks} / ${totalTasks}`;
+
       const goalEl = document.getElementById('gaugeGoal');
-
-      fill.style.height = `${pct}%`;
-      pctEl.textContent = `${pct}%`;
-      countEl.textContent = `${doneTasks} / ${totalTasks}`;
-
       const monthKey = `${currentYear}-${currentMonth + 1}`;
       const isAchieved = totalTasks > 0 && pct === 100;
 
@@ -1417,18 +1222,13 @@
       const startDow = firstDay.getDay();
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
       const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
-
       const totalCells = Math.ceil((startDow + daysInMonth) / 7) * 7;
       const todayKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
 
       for (let i = 0; i < totalCells; i++) {
         const cell = document.createElement('div');
         cell.className = 'day-cell';
-
-        let y = currentYear;
-        let m = currentMonth;
-        let d;
-        let isOther = false;
+        let y = currentYear, m = currentMonth, d, isOther = false;
 
         if (i < startDow) {
           d = prevMonthDays - startDow + i + 1;
@@ -1460,7 +1260,6 @@
 
         const header = document.createElement('div');
         header.className = 'day-header';
-
         const num = document.createElement('span');
         num.className = 'day-num';
         num.textContent = d;
@@ -1482,7 +1281,6 @@
             header.appendChild(badge);
           }
         }
-
         cell.appendChild(header);
 
         if (isTaskDay) {
@@ -1500,33 +1298,25 @@
             label.textContent = settings.taskLabels[t];
             box.appendChild(label);
 
-            if (dayState[t]) {
-              box.appendChild(createStampElement());
-            }
+            if (dayState[t]) box.appendChild(createStampElement());
 
-            box.addEventListener('click', () => {
+            box.addEventListener('click', async () => {
               const arr = normalizeDayArray(checkData[dateKey]);
               const wasComplete = arr.every(Boolean);
               arr[t] = !arr[t];
-              if (arr.some(Boolean)) {
-                checkData[dateKey] = arr;
-              } else {
-                delete checkData[dateKey];
-              }
-              saveDataLocal();
+              if (arr.some(Boolean)) checkData[dateKey] = arr;
+              else delete checkData[dateKey];
 
               if (arr[t]) {
-                if (!wasComplete && arr.every(Boolean)) {
-                  playDayCompleteSound();
-                } else {
-                  playStampSound();
-                }
+                if (!wasComplete && arr.every(Boolean)) playDayCompleteSound();
+                else playStampSound();
               } else {
                 playUncheckSound();
               }
 
               renderCalendar();
               updateGauge(true);
+              await saveToFirestore();
             });
 
             tasksGrid.appendChild(box);
@@ -1538,10 +1328,8 @@
           off.textContent = 'おやすみ';
           cell.appendChild(off);
         }
-
         grid.appendChild(cell);
       }
-
       updateGauge(false);
     }
 
@@ -1551,30 +1339,24 @@
       if (currentMonth < 0) { currentMonth = 11; currentYear--; }
       renderCalendar();
     });
-
     document.getElementById('nextBtn').addEventListener('click', () => {
       currentMonth++;
       if (currentMonth > 11) { currentMonth = 0; currentYear++; }
       renderCalendar();
     });
-
     document.getElementById('todayBtn').addEventListener('click', () => {
       currentYear = today.getFullYear();
       currentMonth = today.getMonth();
       renderCalendar();
     });
-
-    document.getElementById('printBtn').addEventListener('click', () => {
-      window.print();
-    });
-
-    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('soundToggleBtn').addEventListener('click', async () => {
       settings.soundOn = !settings.soundOn;
-      saveSettingsLocal();
       document.getElementById('soundToggleBtn').textContent = settings.soundOn ? '🔊' : '🔇';
+      await saveToFirestore();
     });
 
-    // 設定モーダル制御
+    // 設定モーダル
     const modal = document.getElementById('settingsModal');
     const typeCircle = document.getElementById('typeCircle');
     const typeImage = document.getElementById('typeImage');
@@ -1594,10 +1376,7 @@
         const sw = document.createElement('div');
         sw.className = 'color-swatch' + (settings.stampColor === c ? ' active' : '');
         sw.style.background = c;
-        sw.addEventListener('click', () => {
-          settings.stampColor = c;
-          syncSettingsUI();
-        });
+        sw.addEventListener('click', () => { settings.stampColor = c; syncSettingsUI(); });
         colorSwatches.appendChild(sw);
       });
 
@@ -1607,7 +1386,6 @@
       } else {
         imagePreview.style.display = 'none';
       }
-
       for (let i = 0; i < 4; i++) {
         document.getElementById(`taskName${i}`).value = settings.taskLabels[i] || '';
       }
@@ -1615,15 +1393,8 @@
       document.getElementById('soundSettingToggle').checked = settings.soundOn;
     }
 
-    typeCircle.addEventListener('click', () => {
-      settings.stampType = 'circle';
-      syncSettingsUI();
-    });
-
-    typeImage.addEventListener('click', () => {
-      settings.stampType = 'image';
-      syncSettingsUI();
-    });
+    typeCircle.addEventListener('click', () => { settings.stampType = 'circle'; syncSettingsUI(); });
+    typeImage.addEventListener('click', () => { settings.stampType = 'image'; syncSettingsUI(); });
 
     document.getElementById('imageFileInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -1642,36 +1413,97 @@
       modal.classList.add('open');
     });
 
-    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+    document.getElementById('closeSettingsBtn').addEventListener('click', async () => {
       for (let i = 0; i < 4; i++) {
         const val = document.getElementById(`taskName${i}`).value.trim();
         if (val) settings.taskLabels[i] = val;
       }
       settings.holidayOff = document.getElementById('holidayOffToggle').checked;
       settings.soundOn = document.getElementById('soundSettingToggle').checked;
-      saveSettingsLocal();
       modal.classList.remove('open');
       renderCalendar();
+      await saveToFirestore();
     });
 
-    document.getElementById('resetMonthBtn').addEventListener('click', () => {
+    document.getElementById('resetMonthBtn').addEventListener('click', async () => {
       if (!confirm(`${currentYear}年${currentMonth + 1}月のスタンプをすべて消しますか？`)) return;
       const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-`;
-      Object.keys(checkData).forEach(k => {
-        if (k.startsWith(prefix)) delete checkData[k];
-      });
-      saveDataLocal();
-
+      Object.keys(checkData).forEach(k => { if (k.startsWith(prefix)) delete checkData[k]; });
       lastAchievedKey = null;
       renderCalendar();
+      await saveToFirestore();
     });
 
     modal.addEventListener('click', (e) => {
       if (e.target === modal) modal.classList.remove('open');
     });
 
-    // 初期描画
+    // 初期描画（ローカルキャッシュで即表示）
     renderCalendar();
+
+    // 匿名認証 → Firestore 購読開始
+    onAuthStateChanged(auth, async (user) => {
+      if (unsubscribeDoc) {
+        unsubscribeDoc();
+        unsubscribeDoc = null;
+      }
+      if (!user) {
+        setSyncStatus('認証中...', 'syncing');
+        try {
+          await signInAnonymously(auth);
+        } catch (err) {
+          console.error('Anonymous sign-in error:', err);
+          setSyncStatus('認証エラー（ローカル保存）', 'error');
+        }
+        return;
+      }
+
+      currentUserDocRef = doc(db, 'taskCalendars', user.uid);
+      setSyncStatus('DB接続中...', 'syncing');
+
+      try {
+        const snap = await getDoc(currentUserDocRef);
+        if (!snap.exists() && (Object.keys(checkData).length > 0)) {
+          await saveToFirestore();
+        }
+      } catch (err) {
+        console.error('Initial getDoc error:', err);
+      }
+
+      unsubscribeDoc = onSnapshot(currentUserDocRef, (snap) => {
+        if (!snap.exists()) {
+          setSyncStatus('DB同期済み', 'ok');
+          return;
+        }
+        const docData = snap.data() || {};
+        if (docData.days && typeof docData.days === 'object') {
+          const normalized = {};
+          Object.keys(docData.days).forEach(k => { normalized[k] = normalizeDayArray(docData.days[k]); });
+          checkData = normalized;
+          saveDataLocal();
+        }
+        if (docData.settings && typeof docData.settings === 'object') {
+          const localImg = settings.stampImage;
+          settings = {
+            ...settings,
+            ...docData.settings,
+            taskLabels: Array.isArray(docData.settings.taskLabels) && docData.settings.taskLabels.length === 4
+              ? docData.settings.taskLabels : settings.taskLabels,
+            stampImage: localImg || settings.stampImage
+          };
+          saveSettingsLocal();
+        }
+        if (!isRemoteUpdating) {
+          isRemoteUpdating = true;
+          renderCalendar();
+          isRemoteUpdating = false;
+        }
+        setSyncStatus('DB同期済み', 'ok');
+      }, (err) => {
+        console.error('Firestore onSnapshot error:', err);
+        setSyncStatus('DB権限/通信エラー', 'error');
+      });
+    });
   </script>
 </body>
 </html>
