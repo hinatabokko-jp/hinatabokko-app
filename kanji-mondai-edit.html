@@ -41,7 +41,7 @@
                         <h1 class="text-xl font-bold bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
                             漢字問題マネージャー
                         </h1>
-                        <p class="text-xs text-slate-400">mondai.json 編集・管理システム</p>
+                        <p class="text-xs text-slate-400">mondai.json 編集・管理システム（学年対応）</p>
                     </div>
                 </div>
 
@@ -83,6 +83,20 @@
                     </h2>
 
                     <form id="add-question-form" onsubmit="handleAddQuestion(event)" class="space-y-4">
+                        <!-- Grade Select -->
+                        <div>
+                            <label for="add-grade" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+                                学年
+                            </label>
+                            <select id="add-grade" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500">
+                                <option value="小5">小5</option>
+                                <option value="小6">小6</option>
+                                <option value="中1">中1</option>
+                                <option value="中2">中2</option>
+                                <option value="中3">中3</option>
+                            </select>
+                        </div>
+
                         <!-- Kanji Input Grid (4 Textboxes) -->
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
@@ -128,17 +142,23 @@
                 </div>
             </div>
 
-            <!-- Right Column: Search & Questions List -->
+            <!-- Right Column: Search, Grade Filter & Questions List -->
             <div class="lg:col-span-7">
-                <!-- Search & Filters -->
-                <div class="bg-slate-800/60 rounded-2xl border border-slate-700/60 p-4 mb-6 flex flex-col sm:flex-row gap-3 items-center">
-                    <div class="relative w-full">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                        <input type="text" id="search-input" oninput="renderQuestions()" placeholder="漢字、問題文、読み方で検索..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-4 py-2 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                <!-- Search & Grade Filters -->
+                <div class="bg-slate-800/60 rounded-2xl border border-slate-700/60 p-4 mb-6 space-y-3">
+                    <div class="flex flex-col sm:flex-row gap-3 items-center">
+                        <div class="relative w-full">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="text" id="search-input" oninput="renderQuestions()" placeholder="漢字、学年、問題文、読み方で検索..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-4 py-2 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                        </div>
+                        <button type="button" onclick="clearSearch()" class="text-xs text-slate-400 hover:text-slate-200 whitespace-nowrap px-2 py-1">
+                            クリア
+                        </button>
                     </div>
-                    <button type="button" onclick="clearSearch()" class="text-xs text-slate-400 hover:text-slate-200 whitespace-nowrap px-2 py-1">
-                        クリア
-                    </button>
+
+                    <div id="grade-filter-bar" class="flex flex-wrap items-center gap-1.5">
+                        <!-- Grade filter buttons injected via JS -->
+                    </div>
                 </div>
 
                 <!-- Questions List Container -->
@@ -165,6 +185,17 @@
 
             <form id="edit-question-form" onsubmit="handleSaveEdit(event)" class="space-y-4">
                 <input type="hidden" id="edit-index">
+
+                <div>
+                    <label for="edit-grade" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">学年</label>
+                    <select id="edit-grade" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 focus:outline-none focus:border-sky-500">
+                        <option value="小5">小5</option>
+                        <option value="小6">小6</option>
+                        <option value="中1">中1</option>
+                        <option value="中2">中2</option>
+                        <option value="中3">中3</option>
+                    </select>
+                </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
@@ -239,20 +270,42 @@
     <script>
         const JSON_URL = 'https://hinatabokko-jp.github.io/hinatabokko-app/mondai.json';
         const STORAGE_KEY = 'mondai_json_data';
+        const GRADES = ['小5', '小6', '中1', '中2', '中3'];
 
         // Initial Dataset as fallback if fetch fails
         const INITIAL_DATA = [
-            { "kanji": ["許", "可"], "mondai": "（きょ）（か）を 得る。", "yomikata": "きょかをえる" },
-            { "kanji": ["貿", "易"], "mondai": "（ぼう）（えき）が 盛んだ。", "yomikata": "ぼうえきがさかんだ" },
-            { "kanji": ["技", "術"], "mondai": "（ぎ）（じゅつ）を 身につける。", "yomikata": "ぎじゅつをみにつける" }
+            { "grade": "小5", "kanji": ["許", "可"], "mondai": "（きょ）（か）を 得る。", "yomikata": "きょかをえる" },
+            { "grade": "小5", "kanji": ["貿", "易"], "mondai": "（ぼう）（えき）が 盛んだ。", "yomikata": "ぼうえきがさかんだ" },
+            { "grade": "小5", "kanji": ["技", "術"], "mondai": "（ぎ）（じゅつ）を 身につける。", "yomikata": "ぎじゅつをみにつける" }
         ];
 
         // State
         let questionsData = [];
+        let selectedGradeFilter = 'ALL';
         let toastTimer = null;
+
+        function normalizeGrade(rawGrade) {
+            const s = String(rawGrade || '').trim();
+            if (s === '小学5年生' || s === '小5') return '小5';
+            if (s === '小学6年生' || s === '小6') return '小6';
+            if (s === '中学1年生' || s === '中1') return '中1';
+            if (s === '中学2年生' || s === '中2') return '中2';
+            if (s === '中学3年生' || s === '中3') return '中3';
+            return GRADES.includes(s) ? s : '小5';
+        }
+
+        function sanitizeItems(list) {
+            return list.map(item => ({
+                grade: normalizeGrade(item?.grade),
+                kanji: Array.isArray(item?.kanji) ? item.kanji.map(k => String(k).trim()).filter(Boolean) : [],
+                mondai: String(item?.mondai || '').trim(),
+                yomikata: String(item?.yomikata || '').trim()
+            }));
+        }
 
         // Load data on page load (Fetch from URL)
         window.addEventListener('DOMContentLoaded', async () => {
+            renderGradeFilterBar();
             await loadMondaiData();
         });
 
@@ -263,7 +316,7 @@
                 if (!response.ok) throw new Error('ネットワークエラー');
                 const data = await response.json();
                 if (Array.isArray(data)) {
-                    questionsData = data;
+                    questionsData = sanitizeItems(data);
                     saveDataToLocal(false);
                     showToast("外部JSONからデータを読み込みました！");
                 } else {
@@ -275,15 +328,16 @@
                 if (savedData) {
                     try {
                         const parsed = JSON.parse(savedData);
-                        questionsData = Array.isArray(parsed) ? parsed : [...INITIAL_DATA];
+                        questionsData = Array.isArray(parsed) ? sanitizeItems(parsed) : sanitizeItems(INITIAL_DATA);
                         showToast("保存済みのローカルデータを読み込みました");
                     } catch (e) {
-                        questionsData = [...INITIAL_DATA];
+                        questionsData = sanitizeItems(INITIAL_DATA);
                     }
                 } else {
-                    questionsData = [...INITIAL_DATA];
+                    questionsData = sanitizeItems(INITIAL_DATA);
                 }
             }
+            renderGradeFilterBar();
             renderQuestions();
         }
 
@@ -293,7 +347,9 @@
         }
 
         function saveDataToLocal(showNotification = true) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(questionsData));
+            const cleanData = sanitizeItems(questionsData);
+            questionsData = cleanData;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanData));
             updateTotalCount();
             if (showNotification) {
                 showToast("変更を保存しました");
@@ -302,6 +358,38 @@
 
         function updateTotalCount() {
             document.getElementById('total-count').textContent = questionsData.length;
+        }
+
+        function renderGradeFilterBar() {
+            const bar = document.getElementById('grade-filter-bar');
+            if (!bar) return;
+
+            const presentGrades = Array.from(new Set([
+                ...GRADES,
+                ...questionsData.map(q => normalizeGrade(q.grade))
+            ]));
+
+            const buttons = [
+                { value: 'ALL', label: `すべて (${questionsData.length})` },
+                ...presentGrades.map(g => ({
+                    value: g,
+                    label: `${g} (${questionsData.filter(q => normalizeGrade(q.grade) === g).length})`
+                }))
+            ];
+
+            bar.innerHTML = buttons.map(btn => {
+                const active = selectedGradeFilter === btn.value;
+                const cls = active
+                    ? 'bg-sky-600 text-white border-sky-500'
+                    : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-sky-500/60';
+                return `<button type="button" onclick="setGradeFilter('${btn.value}')" class="px-2.5 py-1 rounded-full text-xs font-semibold border transition ${cls}">${escapeHtml(btn.label)}</button>`;
+            }).join('');
+        }
+
+        function setGradeFilter(grade) {
+            selectedGradeFilter = grade;
+            renderGradeFilterBar();
+            renderQuestions();
         }
 
         // Helper: Collect non-empty kanji inputs from 4 fields
@@ -327,6 +415,7 @@
         // Handle Add Question Form Submission
         function handleAddQuestion(e) {
             e.preventDefault();
+            const grade = normalizeGrade(document.getElementById('add-grade').value);
             const kanji = extractKanjiArray('add');
             const mondai = document.getElementById('add-mondai').value.trim();
             const yomikata = document.getElementById('add-yomikata').value.trim();
@@ -337,22 +426,26 @@
                 return;
             }
 
-            const newItem = { kanji, mondai, yomikata };
+            const newItem = { grade, kanji, mondai, yomikata };
             questionsData.unshift(newItem);
             saveData();
+            renderGradeFilterBar();
             renderQuestions();
 
-            // Reset form and focus Kanji 1
-            document.getElementById('add-question-form').reset();
+            // Reset kanji/text fields while keeping selected grade
+            setKanjiFields('add', []);
+            document.getElementById('add-mondai').value = '';
+            document.getElementById('add-yomikata').value = '';
             requestAnimationFrame(() => {
                 document.getElementById('add-kanji-1')?.focus();
             });
-            showToast("新しい問題を追加しました！");
+            showToast(`新しい問題（${grade}）を追加しました！`);
         }
 
         // Render Questions List
         function renderQuestions() {
             updateTotalCount();
+            renderGradeFilterBar();
             const listEl = document.getElementById('questions-list');
             const emptyEl = document.getElementById('empty-state');
             const searchVal = document.getElementById('search-input').value.trim().toLowerCase();
@@ -361,12 +454,15 @@
 
             const indexed = questionsData.map((q, index) => ({ q, originalIndex: index }));
             const filtered = indexed.filter(({ q }) => {
+                const grade = normalizeGrade(q.grade);
+                if (selectedGradeFilter !== 'ALL' && grade !== selectedGradeFilter) return false;
                 if (!searchVal) return true;
                 const kanjiArr = Array.isArray(q.kanji) ? q.kanji : [];
+                const matchGrade = grade.toLowerCase().includes(searchVal);
                 const matchKanji = kanjiArr.some(k => String(k).toLowerCase().includes(searchVal));
                 const matchMondai = String(q.mondai || '').toLowerCase().includes(searchVal);
                 const matchYomi = String(q.yomikata || '').toLowerCase().includes(searchVal);
-                return matchKanji || matchMondai || matchYomi;
+                return matchGrade || matchKanji || matchMondai || matchYomi;
             });
 
             if (filtered.length === 0) {
@@ -376,6 +472,7 @@
             emptyEl.classList.add('hidden');
 
             filtered.forEach(({ q, originalIndex }) => {
+                const grade = normalizeGrade(q.grade);
                 const card = document.createElement('div');
                 card.className = "bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 rounded-2xl p-4 transition shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4";
 
@@ -387,6 +484,7 @@
                 card.innerHTML = `
                     <div class="space-y-1.5 flex-1">
                         <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                            <span class="inline-flex items-center justify-center bg-indigo-950/90 text-indigo-300 border border-indigo-500/40 font-bold px-2.5 py-1 rounded-lg text-xs">${escapeHtml(grade)}</span>
                             ${kanjiBadges}
                         </div>
                         <div class="text-slate-100 font-medium text-base tracking-wide">
@@ -412,6 +510,8 @@
 
         function clearSearch() {
             document.getElementById('search-input').value = '';
+            selectedGradeFilter = 'ALL';
+            renderGradeFilterBar();
             renderQuestions();
         }
 
@@ -420,6 +520,7 @@
             if (confirm("この問題を削除してもよろしいですか？")) {
                 questionsData.splice(index, 1);
                 saveData();
+                renderGradeFilterBar();
                 renderQuestions();
                 showToast("問題を削除しました");
             }
@@ -430,6 +531,7 @@
             const q = questionsData[index];
             if (!q) return;
             document.getElementById('edit-index').value = index;
+            document.getElementById('edit-grade').value = normalizeGrade(q.grade);
             setKanjiFields('edit', q.kanji || []);
             document.getElementById('edit-mondai').value = q.mondai || '';
             document.getElementById('edit-yomikata').value = q.yomikata || '';
@@ -443,6 +545,7 @@
         function handleSaveEdit(e) {
             e.preventDefault();
             const index = parseInt(document.getElementById('edit-index').value, 10);
+            const grade = normalizeGrade(document.getElementById('edit-grade').value);
             const kanji = extractKanjiArray('edit');
             const mondai = document.getElementById('edit-mondai').value.trim();
             const yomikata = document.getElementById('edit-yomikata').value.trim();
@@ -452,16 +555,26 @@
                 return;
             }
 
-            questionsData[index] = { kanji, mondai, yomikata };
+            questionsData[index] = { grade, kanji, mondai, yomikata };
             saveData();
+            renderGradeFilterBar();
             renderQuestions();
             closeEditModal();
             showToast("変更を保存しました");
         }
 
         // JSON Modal Operations
+        function getCleanJsonData() {
+            return sanitizeItems(questionsData).map(({ grade, kanji, mondai, yomikata }) => ({
+                grade,
+                kanji,
+                mondai,
+                yomikata
+            }));
+        }
+
         function openJsonModal() {
-            const cleanData = questionsData.map(({ kanji, mondai, yomikata }) => ({ kanji, mondai, yomikata }));
+            const cleanData = getCleanJsonData();
             document.getElementById('json-textarea').value = JSON.stringify(cleanData, null, 2);
             document.getElementById('json-modal').classList.remove('hidden');
         }
@@ -488,7 +601,7 @@
         }
 
         function downloadJsonFile() {
-            const cleanData = questionsData.map(({ kanji, mondai, yomikata }) => ({ kanji, mondai, yomikata }));
+            const cleanData = getCleanJsonData();
             const jsonStr = JSON.stringify(cleanData, null, 2);
             const blob = new Blob([jsonStr], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -524,8 +637,9 @@
                         showToast("JSONフォーマットが正しくありません (kanji, mondai, yomikata が必要です)");
                         return;
                     }
-                    questionsData = parsed.map(({ kanji, mondai, yomikata }) => ({ kanji, mondai, yomikata }));
+                    questionsData = sanitizeItems(parsed);
                     saveData();
+                    renderGradeFilterBar();
                     renderQuestions();
                     showToast(`${questionsData.length} 件のデータをインポートしました！`);
                 } catch (err) {
@@ -550,8 +664,9 @@
         // Reset Data
         function confirmResetData() {
             if (confirm("データを変更前の初期状態に戻しますか？")) {
-                questionsData = INITIAL_DATA.map(item => ({ ...item, kanji: [...item.kanji] }));
+                questionsData = sanitizeItems(INITIAL_DATA);
                 saveData();
+                renderGradeFilterBar();
                 renderQuestions();
                 showToast("初期データにリセットしました");
             }
@@ -592,6 +707,7 @@
             confirmResetData,
             handleAddQuestion,
             renderQuestions,
+            setGradeFilter,
             clearSearch,
             openEditModal,
             closeEditModal,
