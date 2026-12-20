@@ -339,10 +339,12 @@
             saveData();
             renderQuestions();
 
-            // Reset form
+// Reset form and focus Kanji 1
             document.getElementById('add-question-form').reset();
+            requestAnimationFrame(() => {
+                document.getElementById('add-kanji-1')?.focus();
+            });
             showToast("新しい問題を追加しました！");
-        }
 
         // Render Questions List
         function renderQuestions() {
