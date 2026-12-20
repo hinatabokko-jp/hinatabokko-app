@@ -50,21 +50,21 @@
                     <div class="bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-700/80 text-slate-300 font-medium">
                         総問題数: <span id="total-count" class="text-sky-400 font-bold text-base">0</span> 件
                     </div>
-                    
-                    <button onclick="openJsonModal()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-lg text-sm font-medium transition flex items-center gap-1.5">
+
+                    <button type="button" onclick="openJsonModal()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-lg text-sm font-medium transition flex items-center gap-1.5">
                         <i class="fa-solid fa-code text-xs"></i> JSON閲覧/出力
                     </button>
-                    
+
                     <label class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-lg text-sm font-medium transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-file-import text-xs"></i> インポート
-                        <input type="file" id="json-file-input" accept=".json" class="hidden" onchange="importJsonFile(event)">
+                        <input type="file" id="json-file-input" accept=".json,application/json" class="hidden" onchange="importJsonFile(event)">
                     </label>
 
-                <button onclick="loadMondaiData()" class="px-3 py-1.5 bg-sky-900/60 hover:bg-sky-800/80 text-sky-200 border border-sky-700/50 rounded-lg text-sm font-medium transition flex items-center gap-1.5" title="外部JSONから再読み込み">
-    <i class="fa-solid fa-cloud-arrow-down text-xs"></i> サーバーから再取得
-</button>
+                    <button type="button" onclick="reloadExternalJson()" class="px-3 py-1.5 bg-sky-900/60 hover:bg-sky-800/80 text-sky-200 border border-sky-700/50 rounded-lg text-sm font-medium transition flex items-center gap-1.5" title="外部JSONから再読み込み">
+                        <i class="fa-solid fa-cloud-arrow-down text-xs"></i> サーバーから再取得
+                    </button>
 
-                    <button onclick="confirmResetData()" class="px-3 py-1.5 bg-red-950/60 hover:bg-red-900/80 text-red-300 border border-red-800/50 rounded-lg text-sm font-medium transition flex items-center gap-1.5" title="初期データに戻す">
+                    <button type="button" onclick="confirmResetData()" class="px-3 py-1.5 bg-red-950/60 hover:bg-red-900/80 text-red-300 border border-red-800/50 rounded-lg text-sm font-medium transition flex items-center gap-1.5" title="初期データに戻す">
                         <i class="fa-solid fa-rotate-left text-xs"></i> リセット
                     </button>
                 </div>
@@ -74,14 +74,14 @@
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            
+
             <!-- Left Column: Add Question Form -->
             <div class="lg:col-span-5">
                 <div class="bg-slate-800/60 rounded-2xl border border-slate-700/60 p-6 shadow-xl sticky top-24">
                     <h2 class="text-lg font-semibold text-slate-100 mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-circle-plus text-sky-400"></i> 新しい問題の追加
                     </h2>
-                    
+
                     <form id="add-question-form" onsubmit="handleAddQuestion(event)" class="space-y-4">
                         <!-- Kanji Input Grid (4 Textboxes) -->
                         <div>
@@ -136,7 +136,7 @@
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
                         <input type="text" id="search-input" oninput="renderQuestions()" placeholder="漢字、問題文、読み方で検索..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-4 py-2 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500">
                     </div>
-                    <button onclick="clearSearch()" class="text-xs text-slate-400 hover:text-slate-200 whitespace-nowrap px-2 py-1">
+                    <button type="button" onclick="clearSearch()" class="text-xs text-slate-400 hover:text-slate-200 whitespace-nowrap px-2 py-1">
                         クリア
                     </button>
                 </div>
@@ -162,10 +162,10 @@
             <h3 class="text-lg font-bold text-slate-100 mb-4 flex items-center gap-2">
                 <i class="fa-solid fa-pen-to-square text-sky-400"></i> 問題の編集
             </h3>
-            
+
             <form id="edit-question-form" onsubmit="handleSaveEdit(event)" class="space-y-4">
                 <input type="hidden" id="edit-index">
-                
+
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
                         対象漢字 (最大4つ)
@@ -207,7 +207,7 @@
                 <h3 class="text-lg font-bold text-slate-100 flex items-center gap-2">
                     <i class="fa-solid fa-code text-sky-400"></i> JSON プレビュー / 出力
                 </h3>
-                <button onclick="closeJsonModal()" class="text-slate-400 hover:text-slate-200">
+                <button type="button" onclick="closeJsonModal()" class="text-slate-400 hover:text-slate-200">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
@@ -215,14 +215,14 @@
             <textarea id="json-textarea" readonly class="w-full flex-grow bg-slate-950 text-emerald-400 font-mono text-xs rounded-xl p-4 border border-slate-800 resize-none focus:outline-none mb-4"></textarea>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <button onclick="copyJsonToClipboard()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-100 rounded-xl text-sm transition flex items-center gap-2">
+                <button type="button" onclick="copyJsonToClipboard()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-100 rounded-xl text-sm transition flex items-center gap-2">
                     <i class="fa-regular fa-copy"></i> クリップボードにコピー
                 </button>
                 <div class="flex gap-2">
-                    <button onclick="closeJsonModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-xl text-sm transition">
+                    <button type="button" onclick="closeJsonModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-xl text-sm transition">
                         閉じる
                     </button>
-                    <button onclick="downloadJsonFile()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-medium rounded-xl text-sm transition flex items-center gap-2">
+                    <button type="button" onclick="downloadJsonFile()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-medium rounded-xl text-sm transition flex items-center gap-2">
                         <i class="fa-solid fa-download"></i> mondai.json をダウンロード
                     </button>
                 </div>
@@ -238,17 +238,18 @@
 
     <script>
         const JSON_URL = 'https://hinatabokko-jp.github.io/hinatabokko-app/mondai.json';
+        const STORAGE_KEY = 'mondai_json_data';
 
         // Initial Dataset as fallback if fetch fails
         const INITIAL_DATA = [
-          {"kanji":["許","可"],"mondai":"（きょ）（か）を 得る。","yomikata":"きょかをえる"},
-          {"kanji":["貿","易"],"mondai":"（ぼう）（えき）が 盛んだ。","yomikata":"ぼうえきがさかんだ"},
-          {"kanji":["技","術"],"mondai":"（ぎ）（じゅつ）を 身につける。","yomikata":"ぎじゅつをみにつける"}
-          // ※長すぎるため省略せず、もとのINITIAL_DATAがそのまま入ります
+            { "kanji": ["許", "可"], "mondai": "（きょ）（か）を 得る。", "yomikata": "きょかをえる" },
+            { "kanji": ["貿", "易"], "mondai": "（ぼう）（えき）が 盛んだ。", "yomikata": "ぼうえきがさかんだ" },
+            { "kanji": ["技", "術"], "mondai": "（ぎ）（じゅつ）を 身につける。", "yomikata": "ぎじゅつをみにつける" }
         ];
 
         // State
         let questionsData = [];
+        let toastTimer = null;
 
         // Load data on page load (Fetch from URL)
         window.addEventListener('DOMContentLoaded', async () => {
@@ -258,24 +259,25 @@
         async function loadMondaiData() {
             showToast("外部JSONデータを読み込んでいます...");
             try {
-                const response = await fetch(JSON_URL + '?t=' + new Date().getTime()); // キャッシュ回避
+                const response = await fetch(`${JSON_URL}?t=${Date.now()}`);
                 if (!response.ok) throw new Error('ネットワークエラー');
                 const data = await response.json();
                 if (Array.isArray(data)) {
                     questionsData = data;
-                    saveDataToLocal(false); // ローカルストレージにも同期
+                    saveDataToLocal(false);
                     showToast("外部JSONからデータを読み込みました！");
                 } else {
                     throw new Error('フォーマット不正');
                 }
             } catch (error) {
                 console.warn("外部JSONの取得に失敗しました。ローカルストレージまたはフォールバックを使用します。", error);
-                const savedData = localStorage.getItem('mondai_json_data');
+                const savedData = localStorage.getItem(STORAGE_KEY);
                 if (savedData) {
                     try {
-                        questionsData = JSON.parse(savedData);
+                        const parsed = JSON.parse(savedData);
+                        questionsData = Array.isArray(parsed) ? parsed : [...INITIAL_DATA];
                         showToast("保存済みのローカルデータを読み込みました");
-                    } catch(e) {
+                    } catch (e) {
                         questionsData = [...INITIAL_DATA];
                     }
                 } else {
@@ -291,7 +293,7 @@
         }
 
         function saveDataToLocal(showNotification = true) {
-            localStorage.setItem('mondai_json_data', JSON.stringify(questionsData));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(questionsData));
             updateTotalCount();
             if (showNotification) {
                 showToast("変更を保存しました");
@@ -331,20 +333,22 @@
 
             if (kanji.length === 0) {
                 showToast("漢字を少なくとも1つ入力してください");
+                document.getElementById('add-kanji-1')?.focus();
                 return;
             }
 
             const newItem = { kanji, mondai, yomikata };
-            questionsData.unshift(newItem); // Add to beginning
+            questionsData.unshift(newItem);
             saveData();
             renderQuestions();
 
-// Reset form and focus Kanji 1
+            // Reset form and focus Kanji 1
             document.getElementById('add-question-form').reset();
             requestAnimationFrame(() => {
                 document.getElementById('add-kanji-1')?.focus();
             });
             showToast("新しい問題を追加しました！");
+        }
 
         // Render Questions List
         function renderQuestions() {
@@ -355,29 +359,29 @@
 
             listEl.innerHTML = '';
 
-            const filtered = questionsData.filter((q, index) => {
-                q._originalIndex = index; // Store original reference
+            const indexed = questionsData.map((q, index) => ({ q, originalIndex: index }));
+            const filtered = indexed.filter(({ q }) => {
                 if (!searchVal) return true;
-                const matchKanji = q.kanji.some(k => k.toLowerCase().includes(searchVal));
-                const matchMondai = q.mondai.toLowerCase().includes(searchVal);
-                const matchYomi = q.yomikata.toLowerCase().includes(searchVal);
+                const kanjiArr = Array.isArray(q.kanji) ? q.kanji : [];
+                const matchKanji = kanjiArr.some(k => String(k).toLowerCase().includes(searchVal));
+                const matchMondai = String(q.mondai || '').toLowerCase().includes(searchVal);
+                const matchYomi = String(q.yomikata || '').toLowerCase().includes(searchVal);
                 return matchKanji || matchMondai || matchYomi;
             });
 
             if (filtered.length === 0) {
                 emptyEl.classList.remove('hidden');
                 return;
-            } else {
-                emptyEl.classList.add('hidden');
             }
+            emptyEl.classList.add('hidden');
 
-            filtered.forEach((q) => {
+            filtered.forEach(({ q, originalIndex }) => {
                 const card = document.createElement('div');
                 card.className = "bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 rounded-2xl p-4 transition shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4";
-                
-                // Kanji Badges
-                const kanjiBadges = q.kanji.map(k => 
-                    `<span class="inline-flex items-center justify-center bg-sky-950 text-sky-300 border border-sky-600/40 font-bold px-2.5 py-1 rounded-lg text-sm">${escapeHtml(k)}</span>`
+
+                const kanjiArr = Array.isArray(q.kanji) ? q.kanji : [];
+                const kanjiBadges = kanjiArr.map(k =>
+                    `<span class="inline-flex items-center justify-center bg-sky-950 text-sky-300 border border-sky-600/40 font-bold px-2.5 py-1 rounded-lg text-sm">${escapeHtml(String(k))}</span>`
                 ).join(' ');
 
                 card.innerHTML = `
@@ -394,10 +398,10 @@
                     </div>
 
                     <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
-                        <button onclick="openEditModal(${q._originalIndex})" class="px-3 py-1.5 bg-slate-700/80 hover:bg-sky-600/30 hover:text-sky-300 text-slate-300 border border-slate-600/50 hover:border-sky-500/50 rounded-xl text-xs font-medium transition flex items-center gap-1">
+                        <button type="button" onclick="openEditModal(${originalIndex})" class="px-3 py-1.5 bg-slate-700/80 hover:bg-sky-600/30 hover:text-sky-300 text-slate-300 border border-slate-600/50 hover:border-sky-500/50 rounded-xl text-xs font-medium transition flex items-center gap-1">
                             <i class="fa-solid fa-pen-to-square"></i> 編集
                         </button>
-                        <button onclick="deleteQuestion(${q._originalIndex})" class="px-3 py-1.5 bg-slate-700/80 hover:bg-rose-950/80 hover:text-rose-300 text-slate-300 border border-slate-600/50 hover:border-rose-800/50 rounded-xl text-xs font-medium transition flex items-center gap-1">
+                        <button type="button" onclick="deleteQuestion(${originalIndex})" class="px-3 py-1.5 bg-slate-700/80 hover:bg-rose-950/80 hover:text-rose-300 text-slate-300 border border-slate-600/50 hover:border-rose-800/50 rounded-xl text-xs font-medium transition flex items-center gap-1">
                             <i class="fa-solid fa-trash-can"></i> 削除
                         </button>
                     </div>
@@ -424,11 +428,11 @@
         // Edit Modal Operations
         function openEditModal(index) {
             const q = questionsData[index];
+            if (!q) return;
             document.getElementById('edit-index').value = index;
-            setKanjiFields('edit', q.kanji);
-            document.getElementById('edit-mondai').value = q.mondai;
-            document.getElementById('edit-yomikata').value = q.yomikata;
-
+            setKanjiFields('edit', q.kanji || []);
+            document.getElementById('edit-mondai').value = q.mondai || '';
+            document.getElementById('edit-yomikata').value = q.yomikata || '';
             document.getElementById('edit-modal').classList.remove('hidden');
         }
 
@@ -466,11 +470,21 @@
             document.getElementById('json-modal').classList.add('hidden');
         }
 
-        function copyJsonToClipboard() {
+        async function copyJsonToClipboard() {
             const textarea = document.getElementById('json-textarea');
-            textarea.select();
-            document.execCommand('copy');
-            showToast("JSONをクリップボードにコピーしました");
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(textarea.value);
+                } else {
+                    textarea.select();
+                    document.execCommand('copy');
+                }
+                showToast("JSONをクリップボードにコピーしました");
+            } catch (err) {
+                textarea.select();
+                document.execCommand('copy');
+                showToast("JSONをクリップボードにコピーしました");
+            }
         }
 
         function downloadJsonFile() {
@@ -488,29 +502,39 @@
 
         // File Import
         function importJsonFile(event) {
-            const file = event.target.files[0];
+            const file = event.target?.files?.[0];
             if (!file) return;
 
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (e) {
                 try {
                     const parsed = JSON.parse(e.target.result);
-                    if (Array.isArray(parsed)) {
-                        const isValid = parsed.every(item => item.kanji && Array.isArray(item.kanji) && item.mondai && item.yomikata);
-                        if (!isValid) {
-                            showToast("JSONフォーマットが正しくありません (kanji, mondai, yomikata が必要です)");
-                            return;
-                        }
-                        questionsData = parsed;
-                        saveData();
-                        renderQuestions();
-                        showToast(`${parsed.length} 件のデータをインポートしました！`);
-                    } else {
+                    if (!Array.isArray(parsed)) {
                         showToast("JSONのルートエレメントは配列である必要があります");
+                        return;
                     }
+                    const isValid = parsed.every(item =>
+                        item &&
+                        Array.isArray(item.kanji) &&
+                        item.kanji.length > 0 &&
+                        typeof item.mondai === 'string' &&
+                        typeof item.yomikata === 'string'
+                    );
+                    if (!isValid) {
+                        showToast("JSONフォーマットが正しくありません (kanji, mondai, yomikata が必要です)");
+                        return;
+                    }
+                    questionsData = parsed.map(({ kanji, mondai, yomikata }) => ({ kanji, mondai, yomikata }));
+                    saveData();
+                    renderQuestions();
+                    showToast(`${questionsData.length} 件のデータをインポートしました！`);
                 } catch (err) {
+                    console.error(err);
                     showToast("JSONの読み込み中にエラーが発生しました");
                 }
+            };
+            reader.onerror = function () {
+                showToast("ファイルの読み込みに失敗しました");
             };
             reader.readAsText(file);
             event.target.value = '';
@@ -526,7 +550,7 @@
         // Reset Data
         function confirmResetData() {
             if (confirm("データを変更前の初期状態に戻しますか？")) {
-                questionsData = [...INITIAL_DATA];
+                questionsData = INITIAL_DATA.map(item => ({ ...item, kanji: [...item.kanji] }));
                 saveData();
                 renderQuestions();
                 showToast("初期データにリセットしました");
@@ -538,8 +562,9 @@
             const toast = document.getElementById('toast');
             document.getElementById('toast-message').textContent = message;
             toast.classList.remove('translate-y-20', 'opacity-0');
-            
-            setTimeout(() => {
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
                 toast.classList.add('translate-y-20', 'opacity-0');
             }, 3000);
         }
@@ -547,7 +572,7 @@
         // HTML Escape helper
         function escapeHtml(str) {
             if (!str) return '';
-            return str.replace(/[&<>"']/g, function(m) {
+            return String(str).replace(/[&<>"']/g, function (m) {
                 return {
                     '&': '&amp;',
                     '<': '&lt;',
@@ -557,6 +582,24 @@
                 }[m];
             });
         }
+
+        // Expose inline event handlers explicitly
+        Object.assign(window, {
+            openJsonModal,
+            closeJsonModal,
+            importJsonFile,
+            reloadExternalJson,
+            confirmResetData,
+            handleAddQuestion,
+            renderQuestions,
+            clearSearch,
+            openEditModal,
+            closeEditModal,
+            handleSaveEdit,
+            deleteQuestion,
+            copyJsonToClipboard,
+            downloadJsonFile
+        });
     </script>
 </body>
 </html>
