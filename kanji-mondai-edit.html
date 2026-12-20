@@ -60,9 +60,9 @@
                         <input type="file" id="json-file-input" accept=".json" class="hidden" onchange="importJsonFile(event)">
                     </label>
 
-                    <button onclick="reloadExternalJson()" class="px-3 py-1.5 bg-sky-900/60 hover:bg-sky-800/80 text-sky-200 border border-sky-700/50 rounded-lg text-sm font-medium transition flex items-center gap-1.5" title="外部JSONから再読み込み">
-                        <i class="fa-solid fa-cloud-arrow-down text-xs"></i> サーバーから再取得
-                    </button>
+                <button onclick="loadMondaiData()" class="px-3 py-1.5 bg-sky-900/60 hover:bg-sky-800/80 text-sky-200 border border-sky-700/50 rounded-lg text-sm font-medium transition flex items-center gap-1.5" title="外部JSONから再読み込み">
+    <i class="fa-solid fa-cloud-arrow-down text-xs"></i> サーバーから再取得
+</button>
 
                     <button onclick="confirmResetData()" class="px-3 py-1.5 bg-red-950/60 hover:bg-red-900/80 text-red-300 border border-red-800/50 rounded-lg text-sm font-medium transition flex items-center gap-1.5" title="初期データに戻す">
                         <i class="fa-solid fa-rotate-left text-xs"></i> リセット
