@@ -513,23 +513,21 @@ h1 {
   font-size: 11px;
   font-weight: 600;
   color: #7d8799;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
   text-align: left;
   letter-spacing: .02em;
 }
 
 .grade-filter-wrap {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 3px;
-  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
   width: 100%;
-  max-width: 260px;
+  margin-bottom: 16px;
 }
 
 .grade-filter-btn {
-  flex: 1 1 0;
+  width: 100%;
   min-width: 0;
   height: 18px;
   padding: 0 2px;
@@ -537,11 +535,14 @@ h1 {
   border: 1px solid #2e3543;
   color: #9aa4b5;
   border-radius: 4px;
-  font-size: 9px;
+  font-size: 8px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
   white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
@@ -683,13 +684,12 @@ h1 {
   .menu-button { top: 12px; left: 12px; }
   .set-grid { grid-template-columns: 1fr; }
   .grade-filter-wrap {
-    max-width: 220px;
-    gap: 2px;
+    gap: 3px;
   }
   .grade-filter-btn {
-    height: 16px;
+    height: 17px;
     padding: 0 1px;
-    font-size: 8.5px;
+    font-size: 7.5px;
   }
 }
 </style>
