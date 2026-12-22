@@ -529,20 +529,21 @@ h1 {
 .grade-filter-btn {
   width: 100%;
   min-width: 0;
-  height: 18px;
+  height: 16px;
   padding: 0 2px;
   background: #1c212b;
   border: 1px solid #2e3543;
   color: #9aa4b5;
   border-radius: 4px;
-  font-size: 8px;
+  font-size: 6.5px;      /* ← さらに縮小 */
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   cursor: pointer;
   transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
@@ -686,10 +687,10 @@ h1 {
   .grade-filter-wrap {
     gap: 3px;
   }
-  .grade-filter-btn {
-    height: 17px;
+.grade-filter-btn {
+    height: 15px;
     padding: 0 1px;
-    font-size: 7.5px;
+    font-size: 6px;      /* ← スマホでもはみ出さないサイズ */
   }
 }
 </style>
