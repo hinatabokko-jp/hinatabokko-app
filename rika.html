@@ -510,39 +510,37 @@ h1 {
 }
 
 .grade-filter-label {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  color: #8b95a7;
-  margin-bottom: 6px;
+  color: #7d8799;
+  margin-bottom: 4px;
   text-align: left;
   letter-spacing: .02em;
 }
 
 .grade-filter-wrap {
-  display: flex;
+  display: inline-flex;
   flex-wrap: nowrap;
-  gap: 6px;
-  margin-bottom: 18px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-  scrollbar-width: none;
-}
-
-.grade-filter-wrap::-webkit-scrollbar {
-  display: none;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 16px;
+  width: 100%;
+  max-width: 260px;
 }
 
 .grade-filter-btn {
-  flex: 0 0 auto;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 18px;
+  padding: 0 2px;
   background: #1c212b;
   border: 1px solid #2e3543;
   color: #9aa4b5;
-  padding: 3px 4px;       /* 縦・横の余白を縮小 */
-  min-width: 28px;        /* 押しやすさの下限を確保 */
-  border-radius: 6px;     /* 丸みも控えめに */
-  font-size: 9.5px;       /* 1/3幅でも折り返しにくいサイズ */
+  border-radius: 4px;
+  font-size: 9px;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1;
+  letter-spacing: -0.04em;
   white-space: nowrap;
   cursor: pointer;
   transition: background .15s ease, border-color .15s ease, color .15s ease;
@@ -684,10 +682,14 @@ h1 {
   .modal { padding: 24px 18px; }
   .menu-button { top: 12px; left: 12px; }
   .set-grid { grid-template-columns: 1fr; }
- .grade-filter-btn {
-    padding: 3px 3px;
-    min-width: 24px;
-    font-size: 9px;
+  .grade-filter-wrap {
+    max-width: 220px;
+    gap: 2px;
+  }
+  .grade-filter-btn {
+    height: 16px;
+    padding: 0 1px;
+    font-size: 8.5px;
   }
 }
 </style>
