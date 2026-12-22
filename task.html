@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>タスクカレンダー</title>
   <style>
     :root {
@@ -21,6 +21,7 @@
       --complete-bg: rgba(16, 185, 129, 0.24);
       --complete-border: #34d399;
       --stamp-color: #34d399;
+      --viewport-h: 100dvh;
     }
 
     * {
@@ -44,8 +45,7 @@
       display: flex;
       flex-direction: column;
       width: 100vw;
-      height: 100vh;
-      height: 100dvh;
+      height: var(--viewport-h);
       padding: 10px 12px 12px;
       gap: 8px;
       position: relative;
@@ -67,7 +67,7 @@
       gap: 10px;
     }
 
-    .nav-group { display: flex; align-items: center; gap: 10px; }
+    .nav-group { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
     .nav-btn, .icon-btn {
       background: rgba(51, 65, 85, 0.65);
@@ -79,6 +79,7 @@
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.12s ease, background 0.15s ease;
+      white-space: nowrap;
     }
 
     .nav-btn:hover, .icon-btn:hover { background: rgba(71, 85, 105, 0.85); }
@@ -90,6 +91,7 @@
       letter-spacing: 0.04em;
       min-width: 145px;
       text-align: center;
+      white-space: nowrap;
     }
 
     .legend {
@@ -109,6 +111,7 @@
       padding: 4px 9px;
       border-radius: 999px;
       border: 1px solid rgba(148, 163, 184, 0.16);
+      white-space: nowrap;
     }
 
     .legend-badge {
@@ -123,7 +126,7 @@
       color: #0f172a;
     }
 
-    .controls { display: flex; align-items: center; gap: 8px; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .sync-pill {
       font-size: 11px;
@@ -139,8 +142,24 @@
     .sync-pill.syncing { border-color: rgba(56, 189, 248, 0.6); color: #7dd3fc; }
     .sync-pill.error { border-color: rgba(251, 113, 133, 0.65); color: #fda4af; }
 
-    /* メイン領域 */
-    .main-area { flex: 1; display: flex; gap: 10px; min-height: 0; }
+    /* メイン領域（PCはそのまま、スマホは横スワイプ領域） */
+    .main-area {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      min-width: 0;
+      position: relative;
+    }
+
+    .board-stage {
+      flex: 1;
+      display: flex;
+      gap: 10px;
+      min-height: 0;
+      min-width: 0;
+      width: 100%;
+      height: 100%;
+    }
 
     .links-panel {
       width: clamp(92px, 9.5vw, 128px);
@@ -440,6 +459,51 @@
     .gauge-panel.achieved .gauge-percent { color: var(--gold); }
     .gauge-count { font-size: 11px; font-weight: 700; color: var(--text-sub); text-align: center; }
 
+    /* スマホ表示：横幅は縮めず縦横比を維持したまま有効縦幅に合わせ、横スワイプで移動 */
+    @media (max-width: 820px) {
+      .app {
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+        gap: 6px;
+      }
+
+      .header {
+        padding: 6px 10px;
+        gap: 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        justify-content: flex-start;
+      }
+
+      .header::-webkit-scrollbar { display: none; }
+
+      .nav-group { gap: 6px; }
+      .nav-btn, .icon-btn { padding: 5px 10px; font-size: 12px; }
+      .month-title { font-size: 17px; min-width: 112px; }
+      .legend { flex-wrap: nowrap; gap: 6px; }
+      .controls { gap: 6px; }
+
+      .main-area {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        touch-action: pan-x;
+        display: block;
+      }
+
+      .board-stage {
+        flex: none;
+        width: max-content;
+        height: 100%;
+        gap: 8px;
+      }
+
+      .links-panel { width: 104px; }
+      .gauge-panel { width: 104px; }
+    }
+
     /* モーダル */
     .modal-backdrop {
       position: fixed;
@@ -624,7 +688,8 @@
       .month-title { color: #000000 !important; font-size: 20pt !important; min-width: auto; text-align: left; }
       .legend { color: #000000 !important; gap: 8px; }
       .legend-item, .legend-badge { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; }
-      .main-area { display: block; height: calc(100% - 46px); }
+      .main-area { display: block; height: calc(100% - 46px); overflow: visible !important; }
+      .board-stage { display: block !important; width: 100% !important; height: 100% !important; }
       .calendar-wrap { height: 100%; background: #ffffff !important; border: 1px solid #000000 !important; border-radius: 0 !important; padding: 4px; gap: 4px; }
       .weekdays { gap: 0; border-bottom: 1px solid #000000; }
       .weekday { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000; border-radius: 0; font-size: 11pt; padding: 3px 0; }
@@ -667,41 +732,43 @@
       </div>
     </header>
 
-    <div class="main-area">
-      <nav class="links-panel" aria-label="学習・家族アプリリンク">
-        <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/page2" target="_blank" rel="noopener noreferrer">計算<br>トレーニング</a>
-        <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/" target="_blank" rel="noopener noreferrer">漢字テスト</a>
-        <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/page3.html" target="_blank" rel="noopener noreferrer">理科<br>トレーニング</a>
-        <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/page1" target="_blank" rel="noopener noreferrer">社会科<br>トレーニング</a>
-        <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/page4" target="_blank" rel="noopener noreferrer">百人一首</a>
-        <a class="link-btn" href="https://hinatabokko-jp.github.io/sos-jp/zasekihyou/zasekihyou.html" target="_blank" rel="noopener noreferrer">座席表</a>
-        <a class="link-btn life-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app2/asagohan.html" target="_blank" rel="noopener noreferrer">朝ごはん</a>
-        <a class="link-btn chat-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app2/page28.html" target="_blank" rel="noopener noreferrer">FamilyChat<br>おとうさん</a>
-        <a class="link-btn chat-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app2/page26.html" target="_blank" rel="noopener noreferrer">FamilyChat<br>おかあさん</a>
-      </nav>
+    <div class="main-area" id="mainArea">
+      <div class="board-stage" id="boardStage">
+        <nav class="links-panel" aria-label="学習・家族アプリリンク">
+          <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/page2" target="_blank" rel="noopener noreferrer">計算<br>トレーニング</a>
+          <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/" target="_blank" rel="noopener noreferrer">漢字テスト</a>
+          <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/page3.html" target="_blank" rel="noopener noreferrer">理科<br>トレーニング</a>
+          <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/page1" target="_blank" rel="noopener noreferrer">社会科<br>トレーニング</a>
+          <a class="link-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app/page4" target="_blank" rel="noopener noreferrer">百人一首</a>
+          <a class="link-btn" href="https://hinatabokko-jp.github.io/sos-jp/zasekihyou/zasekihyou.html" target="_blank" rel="noopener noreferrer">座席表</a>
+          <a class="link-btn life-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app2/asagohan.html" target="_blank" rel="noopener noreferrer">朝ごはん</a>
+          <a class="link-btn chat-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app2/page28.html" target="_blank" rel="noopener noreferrer">FamilyChat<br>おとうさん</a>
+          <a class="link-btn chat-btn" href="https://hinatabokko-jp.github.io/hinatabokko-app2/page26.html" target="_blank" rel="noopener noreferrer">FamilyChat<br>おかあさん</a>
+        </nav>
 
-      <div class="calendar-wrap">
-        <div class="weekdays">
-          <div class="weekday sun">日</div>
-          <div class="weekday">月</div>
-          <div class="weekday">火</div>
-          <div class="weekday">水</div>
-          <div class="weekday">木</div>
-          <div class="weekday">金</div>
-          <div class="weekday sat">土</div>
+        <div class="calendar-wrap">
+          <div class="weekdays">
+            <div class="weekday sun">日</div>
+            <div class="weekday">月</div>
+            <div class="weekday">火</div>
+            <div class="weekday">水</div>
+            <div class="weekday">木</div>
+            <div class="weekday">金</div>
+            <div class="weekday sat">土</div>
+          </div>
+          <div class="grid" id="calendarGrid"></div>
         </div>
-        <div class="grid" id="calendarGrid"></div>
+
+        <aside class="gauge-panel" id="gaugePanel">
+          <div class="gauge-title">今月の<br>たっせいゲージ</div>
+          <div class="gauge-goal" id="gaugeGoal">100%で<br>おこづかい<br>ゲット！</div>
+          <div class="gauge-track">
+            <div class="gauge-fill" id="gaugeFill"></div>
+          </div>
+          <div class="gauge-percent" id="gaugePercent">0%</div>
+          <div class="gauge-count" id="gaugeCount">0 / 0</div>
+        </aside>
       </div>
-
-      <aside class="gauge-panel" id="gaugePanel">
-        <div class="gauge-title">今月の<br>たっせいゲージ</div>
-        <div class="gauge-goal" id="gaugeGoal">100%で<br>おこづかい<br>ゲット！</div>
-        <div class="gauge-track">
-          <div class="gauge-fill" id="gaugeFill"></div>
-        </div>
-        <div class="gauge-percent" id="gaugePercent">0%</div>
-        <div class="gauge-count" id="gaugeCount">0 / 0</div>
-      </aside>
     </div>
   </div>
 
@@ -801,6 +868,43 @@
       onSnapshot,
       serverTimestamp
     } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+
+    // 有効縦幅の反映と、スマホ時の縦横比維持（縮小なし・横スワイプ）
+    const mainAreaEl = document.getElementById('mainArea');
+    const boardStageEl = document.getElementById('boardStage');
+    const BASE_ASPECT_RATIO = 1240 / 720;
+
+    function syncViewportMetrics() {
+      const vv = window.visualViewport;
+      const effectiveHeight = vv ? vv.height : window.innerHeight;
+      document.documentElement.style.setProperty('--viewport-h', `${Math.round(effectiveHeight)}px`);
+
+      const isMobileSwipe = window.matchMedia('(max-width: 820px)').matches;
+      if (!isMobileSwipe) {
+        boardStageEl.style.width = '100%';
+        boardStageEl.style.height = '100%';
+        return;
+      }
+
+      const stageHeight = mainAreaEl.clientHeight;
+      if (stageHeight > 0) {
+        const minWidth = mainAreaEl.clientWidth;
+        const aspectWidth = Math.round(stageHeight * BASE_ASPECT_RATIO);
+        const targetWidth = Math.max(minWidth, aspectWidth);
+        boardStageEl.style.width = `${targetWidth}px`;
+        boardStageEl.style.height = `${stageHeight}px`;
+      }
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncViewportMetrics);
+      window.visualViewport.addEventListener('scroll', syncViewportMetrics);
+    }
+    window.addEventListener('resize', syncViewportMetrics);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(syncViewportMetrics).observe(mainAreaEl);
+    }
+    syncViewportMetrics();
 
     // KEY MASKER - Firebase Config
     const firebaseConfig = (() => {
@@ -1289,6 +1393,7 @@
         grid.appendChild(cell);
       }
       updateGauge(false);
+      syncViewportMetrics();
     }
 
     // ナビゲーション
