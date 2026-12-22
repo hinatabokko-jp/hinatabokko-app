@@ -250,11 +250,11 @@ h1 {
   display: inline-block;
   padding: 6px 12px;
   border-radius: 999px;
-  background: #1e2d4a;
-  color: #93c5fd;
+  background: #222834;
+  color: #cbd5e1;
   font-size: 13px;
-  font-weight: 800;
-  border: 1px solid rgba(147,197,253,0.3);
+  font-weight: 700;
+  border: 1px solid #394254;
 }
 
 .category {
@@ -509,38 +509,58 @@ h1 {
   margin-bottom: 20px;
 }
 
+.grade-filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8b95a7;
+  margin-bottom: 6px;
+  text-align: left;
+  letter-spacing: .02em;
+}
+
 .grade-filter-wrap {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.grade-filter-wrap::-webkit-scrollbar {
+  display: none;
 }
 
 .grade-filter-btn {
-  background: #212836;
-  border: 1px solid #343e52;
-  color: #cbd5e1;
-  padding: 8px 14px;
+  flex: 0 0 auto;
+  background: #1c212b;
+  border: 1px solid #2e3543;
+  color: #9aa4b5;
+  padding: 5px 10px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
-  transition: all .15s ease;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
 
 .grade-filter-btn:hover:not(:disabled) {
-  background: #2a3345;
-  border-color: #60a5fa;
+  background: #262d3b;
+  border-color: #424c5f;
+  color: #cbd5e1;
 }
 
 .grade-filter-btn.active {
-  background: #2563eb;
-  border-color: #93c5fd;
-  color: #fff;
+  background: #343c4b;
+  border-color: #5b667a;
+  color: #e2e8f0;
 }
 
 .grade-filter-btn:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
   cursor: not-allowed;
 }
 
@@ -589,10 +609,10 @@ h1 {
   font-size: 12px;
   padding: 3px 8px;
   border-radius: 999px;
-  background: #1e2d4a;
-  color: #93c5fd;
-  border: 1px solid rgba(147,197,253,0.3);
-  font-weight: 800;
+  background: #252c39;
+  color: #cbd5e1;
+  border: 1px solid #3a4354;
+  font-weight: 700;
 }
 
 .set-card-badge {
@@ -663,6 +683,7 @@ h1 {
   .modal { padding: 24px 18px; }
   .menu-button { top: 12px; left: 12px; }
   .set-grid { grid-template-columns: 1fr; }
+  .grade-filter-btn { padding: 5px 8px; font-size: 10.5px; }
 }
 </style>
 </head>
@@ -762,13 +783,13 @@ function playCorrectSound() {
 
 /* 外部JSONファイル読み込み＆状態管理 */
 const QUESTIONS_PER_SET = 10;
-const GRADE_ORDER = ["小5", "小6", "中1", "中2", "中3"];
+const GRADE_ORDER = ["小５", "小６", "中１", "中２", "中３"];
 const GRADE_LABELS = {
-  "小5": "小学5年生",
-  "小6": "小学6年生",
-  "中1": "中学1年生",
-  "中2": "中学2年生",
-  "中3": "中学3年生"
+  "小５": "小学5年生",
+  "小６": "小学6年生",
+  "中１": "中学1年生",
+  "中２": "中学2年生",
+  "中３": "中学3年生"
 };
 
 let rawQuestions = [];
@@ -784,14 +805,19 @@ let score = 0;
 let scratchpadInstance = null;
 
 function normalizeGrade(grade) {
-  if (!grade) return "小5";
+  if (!grade) return "小５";
   const g = String(grade).trim();
   const map = {
-    "小学5年生": "小5",
-    "小学6年生": "小6",
-    "中学1年生": "中1",
-    "中学2年生": "中2",
-    "中学3年生": "中3"
+    "小5": "小５",
+    "小6": "小６",
+    "中1": "中１",
+    "中2": "中２",
+    "中3": "中３",
+    "小学5年生": "小５",
+    "小学6年生": "小６",
+    "中学1年生": "中１",
+    "中学2年生": "中２",
+    "中学3年生": "中３"
   };
   return map[g] || g;
 }
@@ -804,8 +830,8 @@ async function loadQuestions() {
   } catch (err) {
     console.warn('外部JSONの取得に失敗したため、デフォルトデータを使用します', err);
     rawQuestions = [
-      { grade: "小5", mondai: "０℃よりも低い気温の言い表し方（３種類）", kotae: "マイナス\n零下(れいか)\n氷点下" },
-      { grade: "小5", mondai: "夏の大三角形は、以下の３つの１等星を結んでできる。\n・こと座の（   ）←織姫(おりひめ)星\n・わし座の（   ）←彦星(ひこぼし)\n・はくちょう座の（   ）", kotae: "ベガ\nアルタイル\nデネブ" }
+      { grade: "小５", mondai: "０℃よりも低い気温の言い表し方（３種類）", kotae: "マイナス\n零下(れいか)\n氷点下" },
+      { grade: "小５", mondai: "夏の大三角形は、以下の３つの１等星を結んでできる。\n・こと座の（   ）←織姫(おりひめ)星\n・わし座の（   ）←彦星(ひこぼし)\n・はくちょう座の（   ）", kotae: "ベガ\nアルタイル\nデネブ" }
     ];
   }
   processQuestionData();
@@ -1024,12 +1050,12 @@ function showStart() {
   }, {});
 
   const filterButtonsHtml = [
-    `<button type="button" class="grade-filter-btn ${selectedGradeFilter === "ALL" ? "active" : ""}" data-grade="ALL">すべて（${questionData.length}）</button>`,
+    `<button type="button" class="grade-filter-btn ${selectedGradeFilter === "ALL" ? "active" : ""}" data-grade="ALL">すべて</button>`,
     ...GRADE_ORDER.map(g => {
       const count = gradeCounts[g] || 0;
       const activeClass = selectedGradeFilter === g ? "active" : "";
       const disabledAttr = count === 0 ? "disabled" : "";
-      return `<button type="button" class="grade-filter-btn ${activeClass}" data-grade="${g}" ${disabledAttr}>${g}（${count}）</button>`;
+      return `<button type="button" class="grade-filter-btn ${activeClass}" data-grade="${g}" ${disabledAttr}>${g}</button>`;
     })
   ].join("");
 
@@ -1057,8 +1083,8 @@ function showStart() {
         「答えを見る」ボタンを押して自分で答え合わせができます。
       </p>
 
-      <div class="set-selection-title">学年で絞り込み：</div>
-      <div class="grade-filter-wrap">
+      <div class="grade-filter-label">学年で絞り込み：</div>
+      <div class="grade-filter-wrap" role="group" aria-label="学年で絞り込み">
         ${filterButtonsHtml}
       </div>
 
