@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>理科トレーニング</title>
-  
+
 <!-- confetti.js for celebration effects -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
@@ -29,33 +29,25 @@ body {
   touch-action: manipulation;
 }
 
-/* ========================================
-   ハンバーガーメニュー
-======================================== */
-
+/* ハンバーガーメニュー */
 .menu-button {
   position: fixed;
   top: 18px;
   left: 18px;
   z-index: 1200;
-
   width: 48px;
   height: 48px;
-
   border: 1px solid #394252;
   border-radius: 14px;
   background: #191e27;
   color: #f2f4f8;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 5px;
-
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(0,0,0,.35);
-
   transition: background .15s ease, transform .15s ease;
 }
 
@@ -93,18 +85,13 @@ body {
   top: 0;
   left: 0;
   z-index: 1100;
-
   width: min(320px, 85vw);
   height: 100vh;
-
   background: #191e27;
   border-right: 1px solid #2d3442;
-
   padding: 84px 18px 24px;
-
   transform: translateX(-100%);
   transition: transform .25s ease;
-
   box-shadow: 18px 0 50px rgba(0,0,0,.45);
 }
 
@@ -127,23 +114,15 @@ body {
 
 .sidebar-link {
   display: block;
-
   padding: 14px 16px;
-
   border: 1px solid #303847;
   border-radius: 12px;
-
   background: #252c37;
   color: #e8ebf2;
-
   text-decoration: none;
   font-size: 15px;
   font-weight: 700;
-
-  transition:
-    background .15s ease,
-    border-color .15s ease,
-    transform .15s ease;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
 }
 
 .sidebar-link:hover {
@@ -165,13 +144,10 @@ body {
   position: fixed;
   inset: 0;
   z-index: 1050;
-
   background: rgba(0,0,0,.55);
   backdrop-filter: blur(2px);
-
   opacity: 0;
   visibility: hidden;
-
   transition: opacity .25s ease, visibility .25s ease;
 }
 
@@ -180,10 +156,7 @@ body {
   visibility: visible;
 }
 
-/* ========================================
-   メインアプリ
-======================================== */
-
+/* メインアプリ */
 .app {
   width: min(800px, 100%);
   background: #191e27;
@@ -238,23 +211,13 @@ h1 {
 }
 
 .category-wrap {
+  text-align: center;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
   margin-bottom: 14px;
-}
-
-.grade-badge {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: #222834;
-  color: #cbd5e1;
-  font-size: 13px;
-  font-weight: 700;
-  border: 1px solid #394254;
 }
 
 .category {
@@ -266,6 +229,17 @@ h1 {
   font-size: 13px;
   font-weight: 700;
   border: 1px solid rgba(110,231,183,0.25);
+}
+
+.q-no-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #1f2937;
+  color: #fbbf24;
+  font-size: 13px;
+  font-weight: 800;
+  border: 1px solid rgba(251,191,36,0.3);
 }
 
 .problem-box {
@@ -300,6 +274,8 @@ h1 {
   align-items: center;
   justify-content: space-between;
   padding: 0 4px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .scratchpad-title {
@@ -422,13 +398,6 @@ h1 {
   font-weight: 800;
 }
 
-.modal-meta {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
 .modal-problem {
   font-size: 15px;
   color: #c0c7d3;
@@ -509,62 +478,6 @@ h1 {
   margin-bottom: 20px;
 }
 
-.grade-filter-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: #7d8799;
-  margin-bottom: 5px;
-  text-align: left;
-  letter-spacing: .02em;
-}
-
-.grade-filter-wrap {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 4px;
-  width: 100%;
-  margin-bottom: 16px;
-}
-
-.grade-filter-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 2px 5px;
-  min-height: 20px;
-  height: 20px;
-  box-sizing: border-box;
-
-  font-size: 11px !important;
-  font-weight: 400 !important;
-  line-height: normal;
-
-  color: #9aa4b5;
-  background: #1c212b;
-  border: 1px solid #2e3543;
-  border-radius: 4px;
-
-  cursor: pointer;
-}
-
-.grade-filter-btn:hover:not(:disabled) {
-  background: #262d3b;
-  border-color: #424c5f;
-  color: #cbd5e1;
-}
-
-.grade-filter-btn.active {
-  background: #343c4b;
-  border-color: #5b667a;
-  color: #e2e8f0;
-}
-
-.grade-filter-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
 .set-selection-title {
   font-size: 16px;
   font-weight: 700;
@@ -603,17 +516,6 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 6px;
-}
-
-.set-card-grade {
-  font-size: 12px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: #252c39;
-  color: #cbd5e1;
-  border: 1px solid #3a4354;
-  font-weight: 700;
 }
 
 .set-card-badge {
@@ -684,14 +586,6 @@ h1 {
   .modal { padding: 24px 18px; }
   .menu-button { top: 12px; left: 12px; }
   .set-grid { grid-template-columns: 1fr; }
-  .grade-filter-wrap {
-    gap: 3px;
-  }
-.grade-filter-btn {
-    height: 15px;
-    padding: 0px;
-    font-size: 6px;      /* ← スマホでもはみ出さないサイズ */
-  }
 }
 </style>
 </head>
@@ -707,8 +601,8 @@ h1 {
   <div class="sidebar-menu">
     <a class="sidebar-link" href="https://hinatabokko-jp.github.io/hinatabokko-app/">漢字テスト</a>
     <a class="sidebar-link" href="https://hinatabokko-jp.github.io/hinatabokko-app/page2">計算トレーニング</a>
-    <a class="sidebar-link" href="https://hinatabokko-jp.github.io/hinatabokko-app/page1">社会科トレーニング</a>
-    <a class="sidebar-link current" href="https://hinatabokko-jp.github.io/hinatabokko-app/rika.html">理科トレーニング</a>
+    <a class="sidebar-link" href="https://hinatabokko-jp.github.io/hinatabokko-app/shakai.html">社会科トレーニング</a>
+    <a class="sidebar-link current" href="#">理科トレーニング</a>
     <a class="sidebar-link" href="https://hinatabokko-jp.github.io/hinatabokko-app/page4">百人一首</a>
   </div>
 </nav>
@@ -720,6 +614,9 @@ h1 {
 </div>
 
 <script>
+const DATA_URL = "./data/rika.json";
+const QUESTIONS_PER_SET = 10;
+
 let audioCtx = null;
 
 const menuButton = document.getElementById("menu-button");
@@ -789,69 +686,47 @@ function playCorrectSound() {
   } catch (e) {}
 }
 
-/* 外部JSONファイル読み込み＆状態管理 */
-const QUESTIONS_PER_SET = 10;
-const GRADE_ORDER = ["小５", "小６", "中１", "中２", "中３"];
-const GRADE_LABELS = {
-  "小５": "小学5年生",
-  "小６": "小学6年生",
-  "中１": "中学1年生",
-  "中２": "中学2年生",
-  "中３": "中学3年生"
-};
-
 let rawQuestions = [];
 let questionData = [];
-let selectedGradeFilter = "ALL";
-let currentSetQuestions = [];
 let currentSetIndex = 1;
-let currentSetGradeLabel = "全学年";
 let questions = [];
 let TOTAL = 10;
 let current = 0;
 let score = 0;
 let scratchpadInstance = null;
 
-function normalizeGrade(grade) {
-  if (!grade) return "小５";
-  const g = String(grade).trim();
-  const map = {
-    "小5": "小５",
-    "小6": "小６",
-    "中1": "中１",
-    "中2": "中２",
-    "中3": "中３",
-    "小学5年生": "小５",
-    "小学6年生": "小６",
-    "中学1年生": "中１",
-    "中学2年生": "中２",
-    "中学3年生": "中３"
-  };
-  return map[g] || g;
-}
-
 async function loadQuestions() {
+  const screen = document.getElementById("screen");
+  screen.innerHTML = `<div class="start"><p>問題を読み込んでいます...</p></div>`;
+
   try {
-    const response = await fetch('data/rika.json');
-    if (!response.ok) throw new Error('JSONの読み込みに失敗しました');
+    const response = await fetch(DATA_URL, { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
     rawQuestions = await response.json();
+    processQuestionData();
+    showStart();
   } catch (err) {
-    console.warn('外部JSONの取得に失敗したため、デフォルトデータを使用します', err);
-    rawQuestions = [
-      { grade: "小５", mondai: "０℃よりも低い気温の言い表し方（３種類）", kotae: "マイナス\n零下(れいか)\n氷点下" },
-      { grade: "小５", mondai: "夏の大三角形は、以下の３つの１等星を結んでできる。\n・こと座の（   ）←織姫(おりひめ)星\n・わし座の（   ）←彦星(ひこぼし)\n・はくちょう座の（   ）", kotae: "ベガ\nアルタイル\nデネブ" }
-    ];
+    console.error("問題データの取得に失敗しました:", err);
+    screen.innerHTML = `
+      <div class="start">
+        <h1>エラー</h1>
+        <p>問題データ (data/rika.json) の読み込みに失敗しました。<br>data フォルダ内に rika.json が配置されているか確認してください。</p>
+      </div>
+    `;
   }
-  processQuestionData();
 }
 
 function processQuestionData() {
-  questionData = rawQuestions.map((q, idx) => ({
-    id: idx + 1,
-    grade: normalizeGrade(q.grade),
-    mondai: q.mondai,
-    kotae: q.kotae
-  }));
+  questionData = rawQuestions.map((q, idx) => {
+    const no = Number.isInteger(q.no) ? q.no : (Number.isInteger(q.id) ? q.id : idx + 1);
+    return {
+      no,
+      grade: q.grade || "理科",
+      set: Math.floor(idx / QUESTIONS_PER_SET) + 1,
+      mondai: q.mondai,
+      kotae: q.kotae
+    };
+  });
 }
 
 function formatTextWithRuby(text) {
@@ -867,7 +742,7 @@ function formatAnswer(kotaeText) {
 }
 
 function escapeHtml(str) {
-  return str
+  return String(str)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -902,7 +777,7 @@ class Scratchpad {
     const parent = this.canvas.parentElement;
     if (!parent) return;
     const rect = parent.getBoundingClientRect();
-    this.dpr = window.devicePixelRatio || 1;
+    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     let tempCanvas = null;
     if (this.canvas.width > 0 && this.canvas.height > 0) {
@@ -913,11 +788,10 @@ class Scratchpad {
       tempCtx.drawImage(this.canvas, 0, 0);
     }
 
-    this.canvas.width = Math.floor(rect.width * this.dpr);
-    this.canvas.height = Math.floor(rect.height * this.dpr);
+    this.canvas.width = Math.max(1, Math.floor(rect.width * this.dpr));
+    this.canvas.height = Math.max(1, Math.floor(rect.height * this.dpr));
 
-    this.ctx.resetTransform();
-    this.ctx.scale(this.dpr, this.dpr);
+    this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     this.ctx.lineCap = "round";
     this.ctx.lineJoin = "round";
 
@@ -1023,28 +897,6 @@ class Scratchpad {
   }
 }
 
-function getFilteredQuestions() {
-  if (selectedGradeFilter === "ALL") return questionData;
-  return questionData.filter(q => q.grade === selectedGradeFilter);
-}
-
-function buildSets(sourceQuestions) {
-  const sets = [];
-  for (let i = 0; i < sourceQuestions.length; i += QUESTIONS_PER_SET) {
-    const slice = sourceQuestions.slice(i, i + QUESTIONS_PER_SET);
-    const gradesInSlice = [...new Set(slice.map(q => q.grade))];
-    const gradeLabel = gradesInSlice.length === 1 ? gradesInSlice[0] : "混合";
-    sets.push({
-      setIndex: sets.length + 1,
-      gradeLabel,
-      startNum: i + 1,
-      endNum: i + slice.length,
-      items: slice
-    });
-  }
-  return sets;
-}
-
 /* スタート画面 */
 function showStart() {
   if (scratchpadInstance) {
@@ -1052,36 +904,22 @@ function showStart() {
     scratchpadInstance = null;
   }
 
-  const gradeCounts = GRADE_ORDER.reduce((acc, g) => {
-    acc[g] = questionData.filter(q => q.grade === g).length;
-    return acc;
-  }, {});
-
-  const filterButtonsHtml = [
-    `<button type="button" class="grade-filter-btn ${selectedGradeFilter === "ALL" ? "active" : ""}" data-grade="ALL">すべて</button>`,
-    ...GRADE_ORDER.map(g => {
-      const count = gradeCounts[g] || 0;
-      const activeClass = selectedGradeFilter === g ? "active" : "";
-      const disabledAttr = count === 0 ? "disabled" : "";
-      return `<button type="button" class="grade-filter-btn ${activeClass}" data-grade="${g}" ${disabledAttr}>${g}</button>`;
-    })
-  ].join("");
-
-  const filtered = getFilteredQuestions();
-  const sets = buildSets(filtered);
-
-  const setCardsHtml = sets.length
-    ? sets.map(s => `
-        <div class="set-card" data-set="${s.setIndex}">
-          <div class="set-card-header">
-            <span class="set-card-grade">${escapeHtml(s.gradeLabel)}</span>
-            <span class="set-card-badge">全 ${s.items.length} 問</span>
-          </div>
-          <div class="set-card-name">🧪 セット ${s.setIndex}</div>
-          <div class="set-card-desc">第 ${s.startNum} 問 〜 第 ${s.endNum} 問のトレーニング</div>
+  const totalSets = Math.ceil(questionData.length / QUESTIONS_PER_SET) || 1;
+  let setCardsHtml = "";
+  for (let s = 1; s <= totalSets; s++) {
+    const setQuestions = questionData.filter(q => q.set === s);
+    const startNo = setQuestions[0]?.no ?? ((s - 1) * QUESTIONS_PER_SET + 1);
+    const endNo = setQuestions[setQuestions.length - 1]?.no ?? Math.min(s * QUESTIONS_PER_SET, questionData.length);
+    setCardsHtml += `
+      <div class="set-card" data-set="${s}">
+        <div class="set-card-header">
+          <span class="set-card-badge">全 ${setQuestions.length} 問</span>
         </div>
-      `).join("")
-    : `<p style="grid-column: 1 / -1;">この学年の問題はまだ登録されていません。</p>`;
+        <div class="set-card-name">🧪 セット ${s}</div>
+        <div class="set-card-desc">No.${startNo} 〜 No.${endNo} のトレーニング</div>
+      </div>
+    `;
+  }
 
   document.getElementById("screen").innerHTML = `
     <div class="start">
@@ -1091,42 +929,27 @@ function showStart() {
         「答えを見る」ボタンを押して自分で答え合わせができます。
       </p>
 
-      <div class="grade-filter-label">学年で絞り込み：</div>
-      <div class="grade-filter-wrap" role="group" aria-label="学年で絞り込み">
-        ${filterButtonsHtml}
-      </div>
-
-      <div class="set-selection-title">学習するセットを選択してください：</div>
+      <div class="set-selection-title">学習するセットを選択してください（全 ${questionData.length} 問）：</div>
       <div class="set-grid">
         ${setCardsHtml}
       </div>
     </div>
   `;
 
-  document.querySelectorAll(".grade-filter-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      selectedGradeFilter = btn.getAttribute("data-grade");
-      showStart();
-    });
-  });
-
   document.querySelectorAll(".set-card").forEach(card => {
     card.addEventListener("click", () => {
       const selectedSet = parseInt(card.getAttribute("data-set"), 10);
-      const targetSet = sets.find(s => s.setIndex === selectedSet);
-      if (!targetSet) return;
       initAudio();
-      startGame(targetSet);
+      startGame(selectedSet);
     });
   });
 }
 
 /* ゲーム開始 */
-function startGame(setObj) {
-  currentSetIndex = setObj.setIndex;
-  currentSetGradeLabel = setObj.gradeLabel;
-  currentSetQuestions = setObj.items;
-  questions = shuffle(currentSetQuestions);
+function startGame(setNum = 1) {
+  currentSetIndex = setNum;
+  const filteredQuestions = questionData.filter(q => q.set === setNum);
+  questions = shuffle(filteredQuestions);
   TOTAL = questions.length;
   current = 0;
   score = 0;
@@ -1141,12 +964,11 @@ function renderQuestion() {
 
   const q = questions[current];
   const formattedMondai = formatTextWithRuby(q.mondai);
-  const gradeFullLabel = GRADE_LABELS[q.grade] || q.grade;
 
   document.getElementById("screen").innerHTML = `
     <div class="progress-wrap">
       <div class="progress-info">
-        <span>【${escapeHtml(currentSetGradeLabel)}・セット ${currentSetIndex}】第 ${current + 1} 問 / ${TOTAL} 問</span>
+        <span>【セット ${currentSetIndex}】${current + 1} / ${TOTAL} 問</span>
         <span>正解 ${score} 問</span>
       </div>
       <div class="bar">
@@ -1155,8 +977,8 @@ function renderQuestion() {
     </div>
 
     <div class="category-wrap">
-      <span class="grade-badge">${escapeHtml(q.grade)}（${escapeHtml(gradeFullLabel)}）</span>
-      <span class="category">理科用語・知識</span>
+      <span class="q-no-badge">No.${q.no}</span>
+      <span class="category">${escapeHtml(q.grade)}・理科用語</span>
     </div>
 
     <div class="problem-box">${formattedMondai}</div>
@@ -1165,9 +987,9 @@ function renderQuestion() {
       <div class="scratchpad-header">
         <div class="scratchpad-title">✍️ ここに手書きで答えを書こう</div>
         <div class="scratchpad-tools">
-          <button class="tool-btn active" id="tool-pen">ペン</button>
-          <button class="tool-btn" id="tool-eraser">消しゴム</button>
-          <button class="tool-btn" id="tool-clear">全消去</button>
+          <button class="tool-btn active" id="tool-pen" type="button">ペン</button>
+          <button class="tool-btn" id="tool-eraser" type="button">消しゴム</button>
+          <button class="tool-btn" id="tool-clear" type="button">全消去</button>
         </div>
       </div>
       <div class="scratchpad-container">
@@ -1175,7 +997,7 @@ function renderQuestion() {
       </div>
     </div>
 
-    <button id="btn-show-answer" class="show-answer-btn">答えを見る</button>
+    <button id="btn-show-answer" class="show-answer-btn" type="button">答えを見る</button>
   `;
 
   const canvasEl = document.getElementById("scratch-canvas");
@@ -1216,7 +1038,7 @@ function celebrate(isLarge = false) {
       setTimeout(() => {
         confetti({ particleCount: Math.round(count * 0.7), spread: 120, startVelocity: 28, origin: { x: .85, y: .7 } });
       }, 220);
-    } catch(e) {}
+    } catch (e) {}
   }
 }
 
@@ -1229,19 +1051,16 @@ function showAnswerModal() {
   overlay.className = "modal-overlay";
   overlay.innerHTML = `
     <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-title">正解の確認</div>
-      <div class="modal-meta">
-        <span class="grade-badge">${escapeHtml(q.grade)}</span>
-      </div>
+      <div class="modal-title">正解の確認（No.${q.no}）</div>
       <div class="modal-problem">${formattedMondai}</div>
       <div class="modal-label">正しい答え</div>
       <div class="modal-answer">${formattedKotae}</div>
-      
+
       <div style="font-size:14px; color:#adb5c4; margin-bottom:14px;">書いた答えは合っていましたか？</div>
 
       <div class="modal-choices">
-        <button class="modal-button btn-wrong" id="btn-self-wrong">❌ 違っていた</button>
-        <button class="modal-button btn-correct" id="btn-self-correct">⭕ 合っていた！</button>
+        <button class="modal-button btn-wrong" id="btn-self-wrong" type="button">❌ 違っていた</button>
+        <button class="modal-button btn-correct" id="btn-self-correct" type="button">⭕ 合っていた！</button>
       </div>
     </div>
   `;
@@ -1268,12 +1087,12 @@ function showCompletionModal() {
   overlay.innerHTML = `
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-title celebrate">🎉 おつかれさまでした！</div>
-      <div style="font-size:20px; font-weight:800; color:#f2f4f8; margin:14px 0 8px;">${escapeHtml(currentSetGradeLabel)}・セット ${currentSetIndex} 完了！</div>
+      <div style="font-size:20px; font-weight:800; color:#f2f4f8; margin:14px 0 8px;">セット ${currentSetIndex} 完了！</div>
       <div style="color:#adb5c4; font-size:15px; line-height:1.6; margin-bottom:20px;">
         トレーニングを完走しました！<br>
         最終結果: <strong style="color:#34d399; font-size:26px;">${score} / ${TOTAL}</strong> 問正解
       </div>
-      <button class="modal-button btn-primary" id="modal-result-btn" style="width:100%;">結果画面へ</button>
+      <button class="modal-button btn-primary" id="modal-result-btn" type="button" style="width:100%;">結果画面へ</button>
     </div>
   `;
 
@@ -1310,22 +1129,18 @@ function showResult() {
 
   document.getElementById("screen").innerHTML = `
     <div class="result">
-      <h1>${escapeHtml(currentSetGradeLabel)}・セット ${currentSetIndex} 終了！</h1>
+      <h1>セット ${currentSetIndex} 終了！</h1>
       <div class="score">${score} / ${TOTAL}</div>
       <div class="subtitle">正解率 ${percent}%</div>
       <p>${message}</p>
-      <button id="btn-restart" class="btn-primary">もう一度同じセットを挑戦</button>
-      <button id="btn-end" class="btn-secondary">セット選択にもどる</button>
+      <button id="btn-restart" class="btn-primary" type="button">もう一度同じセットを挑戦</button>
+      <button id="btn-end" class="btn-secondary" type="button">セット選択にもどる</button>
     </div>
   `;
 
   document.getElementById("btn-restart").addEventListener("click", () => {
     initAudio();
-    startGame({
-      setIndex: currentSetIndex,
-      gradeLabel: currentSetGradeLabel,
-      items: currentSetQuestions
-    });
+    startGame(currentSetIndex);
   });
 
   document.getElementById("btn-end").addEventListener("click", () => {
@@ -1334,10 +1149,8 @@ function showResult() {
   });
 }
 
-/* 初期化実行 */
 async function initApp() {
   await loadQuestions();
-  showStart();
 }
 
 if (document.readyState === "loading") {
