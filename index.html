@@ -31,7 +31,6 @@ body{min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50%
 button{font:inherit;outline:none}
 .app{width:min(860px,100%);padding:12px 16px;position:relative}
 
-/* テスト実行画面：1画面（100dvh）に収める */
 body.in-test-mode{
   height:100dvh;
   overflow:hidden;
@@ -65,7 +64,6 @@ body.in-test-mode #testArea{
   gap:4px;
 }
 
-/* ハンバーガーボタン & サイドバー用スタイル */
 .hamburger-btn {
   position: fixed;
   top: 12px;
@@ -102,7 +100,6 @@ body.in-test-mode .hamburger-btn{
   transition: all 0.3s ease;
 }
 
-/* サイドバー オーバーレイ */
 .sidebar-overlay {
   position: fixed;
   top: 0; left: 0;
@@ -116,7 +113,6 @@ body.in-test-mode .hamburger-btn{
 }
 .sidebar-overlay.active { opacity: 1; visibility: visible; }
 
-/* サイドバー本体 */
 .sidebar {
   position: fixed;
   top: 0; left: 0;
@@ -187,7 +183,6 @@ header{text-align:center;margin-bottom:12px;margin-top:8px;display:flex;align-it
 .title{margin:0;font-size:clamp(16px,3.5vw,20px);font-weight:900;letter-spacing:.04em;background:linear-gradient(135deg,#fff,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .subtitle{margin:0;color:var(--sub);font-size:12px}
 
-/* オフライン / JSON操作バー */
 .data-toolbar{
   display:flex;
   flex-wrap:wrap;
@@ -218,7 +213,6 @@ header{text-align:center;margin-bottom:12px;margin-top:8px;display:flex;align-it
 .data-btn.primary{background:rgba(101,125,255,.22);border-color:var(--accent);color:#e0e7ff}
 .data-status{font-size:11px;color:var(--sub)}
 
-/* 学年フィルター */
 .grade-filter{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
 .grade-btn{
   background:var(--panel-light);
@@ -425,7 +419,6 @@ header{text-align:center;margin-bottom:12px;margin-top:8px;display:flex;align-it
 .reading{color:#a5b4fc;font-weight:700;white-space:nowrap}
 .question-note{text-align:center;color:var(--sub);font-size:10px;margin:0;line-height:1.2}
 
-/* 手描きエリア：四角枠のサイズを維持し、上下の余白を最小限に詰める */
 .writing-container {
   display: flex;
   gap: 8px;
@@ -471,7 +464,6 @@ header{text-align:center;margin-bottom:12px;margin-top:8px;display:flex;align-it
 }
 .scroll-sidebar span { margin: 2px 0; opacity: 0.7; }
 
-/* 手描きエリアのサイズはそのまま保持 */
 .writing-box {
   position: relative;
   width: min(28vw, 180px);
@@ -565,7 +557,6 @@ canvas {
 .result-message{margin-top:8px;color:var(--sub);line-height:1.6;font-size:13px}
 .footer{text-align:center;color:#525b69;font-size:10px;margin-top:12px}
 
-/* 縦幅が狭い画面（横向きタブレット・ノートPC等）向けの追加調整 */
 @media(max-height:700px){
   body.in-test-mode .card{padding:8px 12px}
   body.in-test-mode #testArea{gap:3px}
@@ -649,7 +640,6 @@ canvas {
 
 <main class="card hidden" id="mainCard">
 
-<!-- 画面１：出題漢字の事前学習画面 -->
 <section id="kanjiPreviewArea" class="hidden">
   <button class="btn-top-right" id="backToMenuFromKanjiBtn">🏠 コース選択へ</button>
   <div class="preview-header" style="margin-top: 10px;">
@@ -662,7 +652,6 @@ canvas {
   </div>
 </section>
 
-<!-- 画面２：テスト開始前の確認案内画面 -->
 <section id="problemPreviewArea" class="hidden">
   <button class="btn-top-right" id="backToMenuFromPreviewBtn">🏠 コース選択へ</button>
   <div class="ready-container">
@@ -678,13 +667,13 @@ canvas {
   </div>
 </section>
 
-<!-- 漢字テスト実行画面 -->
 <section id="testArea" class="hidden">
 <button class="btn-top-right" id="finishBtn">🏠 コース選択</button>
 
 <div class="topbar">
   <div class="progress"><strong id="currentNumber">1</strong> / <span id="totalNumber">10</span> 問</div>
   <div class="badge-group">
+    <div class="badge" id="problemNoBadge">No.001</div>
     <div class="badge badge-grade" id="gradeBadge">小5</div>
     <div class="badge">正解: <span id="correctCount">0</span></div>
     <div class="badge" id="questionType">1文字</div>
@@ -720,7 +709,6 @@ canvas {
 </div>
 </section>
 
-<!-- 最終結果画面 -->
 <section class="result" id="resultArea">
 <div class="result-icon">🎉</div><div class="result-title">おつかれさまでした！</div>
 <div class="result-score" id="finalScore">0 / 0</div>
@@ -729,10 +717,11 @@ canvas {
 <button class="btn btn-finish" id="backToMenuBtn" style="margin-top:8px">コース選択に戻る</button>
 </section>
 </main>
-<div class="footer">漢字テスト・手書き練習アプリ</div>
+<div class="footer">漢字テスト・手書き練習アプリ（data/kanji.json 連携）</div>
 </div>
 
 <script>
+const DATA_JSON_PATH = "./data/kanji.json";
 const GRADE_ORDER = ["小5", "小6", "中1", "中2", "中3"];
 const GRADE_FULL_LABELS = {
   "小5": "小学5年生",
@@ -741,11 +730,38 @@ const GRADE_FULL_LABELS = {
   "中2": "中学2年生",
   "中3": "中学3年生"
 };
-const STORAGE_KEY = "kanji_test_offline_mondai_v1";
+const STORAGE_KEY = "kanji_test_offline_kanji_v2";
 const FALLBACK_DATA = [
-  { grade: "小5", kanji: ["増", "加"], mondai: "人口が（ぞう）（か）している", yomikata: "じんこうが ぞうかしている" },
-  { grade: "小5", kanji: ["任", "地"], mondai: "（にん）（ち）に赴く", yomikata: "にんちに おもむく" },
-  { grade: "小5", kanji: ["責", "任"], mondai: "（せき）（にん）の重い役目を引き受ける", yomikata: "せきにんの おもいやくめを ひきうける" }
+  {
+    "number": "001",
+    "grade": "小5",
+    "kanji": [
+      "貿",
+      "易"
+    ],
+    "mondai": "（ぼう）（えき）が 盛んだ。",
+    "yomikata": "ぼうえきがさかんだ"
+  },
+  {
+    "number": "002",
+    "grade": "小5",
+    "kanji": [
+      "技",
+      "術"
+    ],
+    "mondai": "（ぎ）（じゅつ）を 身につける。",
+    "yomikata": "ぎじゅつをみにつける"
+  },
+  {
+    "number": "003",
+    "grade": "小5",
+    "kanji": [
+      "準",
+      "備"
+    ],
+    "mondai": "（じゅん）（び）を 整える。",
+    "yomikata": "じゅんびをととのえる"
+  }
 ];
 
 let allQuestions = [];
@@ -765,7 +781,7 @@ const clearLocalJsonBtn = $("clearLocalJsonBtn");
 const dataStatusEl = $("dataStatus");
 const gradeFilterEl = $("gradeFilter");
 const sectionSelectArea = $("sectionSelectArea"), sectionGrid = $("sectionGrid"), mainCard = $("mainCard"), headerSubtitle = $("headerSubtitle");
-const questionEl = $("question"), currentNumberEl = $("currentNumber"), totalNumberEl = $("totalNumber"), questionTypeEl = $("questionType"), gradeBadgeEl = $("gradeBadge"), correctCountEl = $("correctCount"), writingArea = $("writingArea");
+const questionEl = $("question"), currentNumberEl = $("currentNumber"), totalNumberEl = $("totalNumber"), problemNoBadgeEl = $("problemNoBadge"), questionTypeEl = $("questionType"), gradeBadgeEl = $("gradeBadge"), correctCountEl = $("correctCount"), writingArea = $("writingArea");
 const clearBtn = $("clearBtn"), undoBtn = $("undoBtn"), checkBtn = $("checkBtn"), nextBtn = $("nextBtn"), finishBtn = $("finishBtn");
 const answer = $("answer"), answerPlaceholder = $("answerPlaceholder"), selfGrading = $("selfGrading"), correctBtn = $("correctBtn"), incorrectBtn = $("incorrectBtn");
 const testArea = $("testArea"), resultArea = $("resultArea"), restartBtn = $("restartBtn"), backToMenuBtn = $("backToMenuBtn"), finalScore = $("finalScore");
@@ -784,6 +800,14 @@ function normalizeGrade(rawGrade) {
   if (g === "中学2年生" || g === "中2") return "中2";
   if (g === "中学3年生" || g === "中3") return "中3";
   return g;
+}
+
+function formatNumberCode(rawNumber, fallbackIndex) {
+  if (rawNumber !== undefined && rawNumber !== null && String(rawNumber).trim() !== "") {
+    const s = String(rawNumber).trim();
+    return /^\d+$/.test(s) ? s.padStart(3, "0") : s;
+  }
+  return String(fallbackIndex + 1).padStart(3, "0");
 }
 
 function formatGradeSummary(grades) {
@@ -914,11 +938,12 @@ function triggerConfetti(){
  } catch(e) {}
 }
 
-function parseMondaiItem(item) {
+function parseMondaiItem(item, index) {
   const kanjiList = item.kanji || [];
   const rawSentence = item.mondai || "";
   const readings = [];
   const grade = normalizeGrade(item.grade);
+  const number = formatNumberCode(item.number, index);
 
   let sentenceTemplate = "";
   let i = 0;
@@ -944,6 +969,7 @@ function parseMondaiItem(item) {
   }));
 
   return {
+    number,
     grade,
     type: words.length,
     words: words,
@@ -952,18 +978,21 @@ function parseMondaiItem(item) {
   };
 }
 
-function applyRawMondaiData(rawMondaiData, sourceLabel, saveToLocal = false) {
-  if (!Array.isArray(rawMondaiData) || rawMondaiData.length === 0) {
+function applyRawKanjiData(rawData, sourceLabel, saveToLocal = false) {
+  if (!Array.isArray(rawData) || rawData.length === 0) {
     throw new Error("有効な問題配列ではありません");
   }
-  const valid = rawMondaiData.every(item =>
+  const valid = rawData.every(item =>
     item && Array.isArray(item.kanji) && item.kanji.length > 0 && typeof item.mondai === "string"
   );
   if (!valid) {
     throw new Error("JSONの形式が正しくありません（kanji, mondai が必要です）");
   }
 
-  allQuestions = rawMondaiData.map(parseMondaiItem);
+  const parsed = rawData.map((item, idx) => parseMondaiItem(item, idx));
+  parsed.sort((a, b) => String(a.number).localeCompare(String(b.number), "en", { numeric: true }));
+
+  allQuestions = parsed;
   selectedGradeFilter = "ALL";
   buildSectionsMeta();
   initGradeFilter();
@@ -975,7 +1004,7 @@ function applyRawMondaiData(rawMondaiData, sourceLabel, saveToLocal = false) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         source: sourceLabel,
-        data: rawMondaiData
+        data: rawData
       }));
     } catch (e) {
       console.warn("localStorage保存に失敗しました", e);
@@ -983,20 +1012,20 @@ function applyRawMondaiData(rawMondaiData, sourceLabel, saveToLocal = false) {
   }
 }
 
-async function fetchServerMondaiJson() {
-  const response = await fetch('mondai.json');
-  if (!response.ok) throw new Error('JSONファイルの読み込みに失敗しました');
+async function fetchServerKanjiJson() {
+  const response = await fetch(DATA_JSON_PATH, { cache: "no-store" });
+  if (!response.ok) throw new Error('data/kanji.json の読み込みに失敗しました');
   return await response.json();
 }
 
-async function loadMondaiData(forceServer = false) {
+async function loadKanjiData(forceServer = false) {
   if (!forceServer) {
     try {
       const savedRaw = localStorage.getItem(STORAGE_KEY);
       if (savedRaw) {
         const parsed = JSON.parse(savedRaw);
         if (parsed && Array.isArray(parsed.data)) {
-          applyRawMondaiData(parsed.data, `保存済: ${parsed.source || "ローカルJSON"}`, false);
+          applyRawKanjiData(parsed.data, `保存済: ${parsed.source || "ローカルJSON"}`, false);
           return;
         }
       }
@@ -1006,12 +1035,12 @@ async function loadMondaiData(forceServer = false) {
   }
 
   try {
-    const rawMondaiData = await fetchServerMondaiJson();
-    applyRawMondaiData(rawMondaiData, "サーバー/同階層 mondai.json", false);
+    const rawKanjiData = await fetchServerKanjiJson();
+    applyRawKanjiData(rawKanjiData, "data/kanji.json", false);
   } catch (error) {
     console.warn("自動取得に失敗したためフォールバックを使用します:", error);
-    applyRawMondaiData(FALLBACK_DATA, "オフライン簡易見本（JSON読込推奨）", false);
-    headerSubtitle.textContent = "オフライン起動中：上の「JSON読込」から mondai.json を選べます";
+    applyRawKanjiData(FALLBACK_DATA, "オフライン簡易見本（JSON読込推奨）", false);
+    headerSubtitle.textContent = "オフライン起動中：上の「JSON読込」から data/kanji.json を選べます";
   }
 }
 
@@ -1022,7 +1051,7 @@ jsonFileInput.addEventListener("change", (event) => {
   reader.onload = (e) => {
     try {
       const parsed = JSON.parse(String(e.target?.result || ""));
-      applyRawMondaiData(parsed, `読込: ${file.name}`, true);
+      applyRawKanjiData(parsed, `読込: ${file.name}`, true);
       playSound("correct");
     } catch (err) {
       alert(`JSONの読み込みに失敗しました: ${err.message}`);
@@ -1035,11 +1064,11 @@ jsonFileInput.addEventListener("change", (event) => {
 reloadServerJsonBtn.addEventListener("click", async () => {
   playSound("tap");
   try {
-    const raw = await fetchServerMondaiJson();
-    applyRawMondaiData(raw, "サーバー/同階層 mondai.json", false);
+    const raw = await fetchServerKanjiJson();
+    applyRawKanjiData(raw, "data/kanji.json", false);
     playSound("correct");
   } catch (err) {
-    alert("サーバーから再取得できませんでした（オフライン時は「JSON読込」をお使いください）。");
+    alert("data/kanji.json から再取得できませんでした（オフライン時は「JSON読込」をお使いください）。");
   }
 });
 
@@ -1048,7 +1077,7 @@ clearLocalJsonBtn.addEventListener("click", async () => {
   try {
     localStorage.removeItem(STORAGE_KEY);
   } catch (e) {}
-  await loadMondaiData(true);
+  await loadKanjiData(true);
 });
 
 function buildSectionsMeta() {
@@ -1060,11 +1089,13 @@ function buildSectionsMeta() {
     const end = Math.min((i + 1) * size, allQuestions.length);
     const slice = allQuestions.slice(start, end);
     const grades = Array.from(new Set(slice.map(q => q.grade)));
+    const firstNo = slice[0]?.number ?? String(BASE_QUESTION + start).padStart(3, "0");
+    const lastNo = slice[slice.length - 1]?.number ?? String(BASE_QUESTION + end - 1).padStart(3, "0");
     sectionsMeta.push({
       index: i,
       chapterNum: BASE_CHAPTER + i,
-      startNum: BASE_QUESTION + start,
-      endNum: BASE_QUESTION + end - 1,
+      startNum: firstNo,
+      endNum: lastNo,
       count: end - start,
       grades,
       gradeSummary: formatGradeSummary(grades)
@@ -1080,7 +1111,9 @@ function updateHeaderOverview() {
     : `漢字テスト（${summary}）`;
   document.title = `${mainTitle.textContent}テスト`;
   const totalChapters = sectionsMeta.length;
-  headerSubtitle.textContent = `${summary}｜第１章 〜 第${totalChapters}章（問１〜問${allQuestions.length}）`;
+  const firstNo = allQuestions[0]?.number ?? "001";
+  const lastNo = allQuestions[allQuestions.length - 1]?.number ?? String(allQuestions.length).padStart(3, "0");
+  headerSubtitle.textContent = `${summary}｜第１章 〜 第${totalChapters}章（No.${firstNo}〜No.${lastNo}）`;
 }
 
 function initGradeFilter() {
@@ -1138,7 +1171,7 @@ function initSectionMenu(){
     card.innerHTML = `
       <span class="grade-chip">${meta.gradeSummary}</span>
       <div class="section-card-title">第 ${meta.chapterNum} 章</div>
-      <div class="section-card-sub">問 ${meta.startNum} 〜 問 ${meta.endNum} （${meta.count}問）</div>
+      <div class="section-card-sub">No.${meta.startNum} 〜 No.${meta.endNum} （${meta.count}問）</div>
     `;
     card.addEventListener("click", () => selectSection(meta.index));
     sectionGrid.appendChild(card);
@@ -1155,7 +1188,7 @@ function selectSection(i){
   const meta = sectionsMeta[i];
   const gradeLabel = meta ? meta.gradeSummary : formatGradeSummary(questions.map(q => q.grade));
 
-  headerSubtitle.textContent = `${gradeLabel}｜第 ${BASE_CHAPTER + i} 章 （問 ${BASE_QUESTION + start} 〜 問 ${BASE_QUESTION + end - 1}）`;
+  headerSubtitle.textContent = `${gradeLabel}｜第 ${BASE_CHAPTER + i} 章 （No.${meta.startNum} 〜 No.${meta.endNum}）`;
   previewGradeBadge.textContent = gradeLabel;
   readyGradeBadge.textContent = gradeLabel;
 
@@ -1328,6 +1361,7 @@ function showQuestion(){
  const item=questions[currentIndex];
  currentNumberEl.textContent=currentIndex+1;
  totalNumberEl.textContent=questions.length;
+ problemNoBadgeEl.textContent="No." + item.number;
  gradeBadgeEl.textContent=item.grade || "小5";
  questionTypeEl.textContent=item.words.length + "文字";
  questionEl.innerHTML=createQuestionHTML(item);
@@ -1404,7 +1438,7 @@ if(window.ResizeObserver){
 }
 
 window.onload=()=>{
-  loadMondaiData(false);
+  loadKanjiData(false);
 };
 </script>
 </body>
