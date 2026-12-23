@@ -52,13 +52,8 @@ body {
   transition: background .15s ease, transform .15s ease;
 }
 
-.menu-button:hover {
-  background: #252c37;
-}
-
-.menu-button:active {
-  transform: scale(.95);
-}
+.menu-button:hover { background: #252c37; }
+.menu-button:active { transform: scale(.95); }
 
 .menu-button span {
   display: block;
@@ -69,17 +64,9 @@ body {
   transition: transform .2s ease, opacity .2s ease;
 }
 
-.menu-button.open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.menu-button.open span:nth-child(2) {
-  opacity: 0;
-}
-
-.menu-button.open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
+.menu-button.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-button.open span:nth-child(2) { opacity: 0; }
+.menu-button.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 .sidebar {
   position: fixed;
@@ -96,9 +83,7 @@ body {
   box-shadow: 18px 0 50px rgba(0,0,0,.45);
 }
 
-.sidebar.open {
-  transform: translateX(0);
-}
+.sidebar.open { transform: translateX(0); }
 
 .sidebar-title {
   font-size: 20px;
@@ -126,14 +111,8 @@ body {
   transition: background .15s ease, border-color .15s ease, transform .15s ease;
 }
 
-.sidebar-link:hover {
-  background: #303846;
-  border-color: #4a566d;
-}
-
-.sidebar-link:active {
-  transform: scale(.98);
-}
+.sidebar-link:hover { background: #303846; border-color: #4a566d; }
+.sidebar-link:active { transform: scale(.98); }
 
 .sidebar-link.current {
   background: #2b3450;
@@ -152,10 +131,7 @@ body {
   transition: opacity .25s ease, visibility .25s ease;
 }
 
-.menu-overlay.open {
-  opacity: 1;
-  visibility: visible;
-}
+.menu-overlay.open { opacity: 1; visibility: visible; }
 
 /* メインアプリ */
 .app {
@@ -183,9 +159,7 @@ h1 {
   font-size: 14px;
 }
 
-.progress-wrap {
-  margin-bottom: 18px;
-}
+.progress-wrap { margin-bottom: 18px; }
 
 .progress-info {
   display: flex;
@@ -221,15 +195,15 @@ h1 {
   margin-bottom: 14px;
 }
 
-.category {
+.grade-badge {
   display: inline-block;
-  padding: 6px 14px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: #252c39;
-  color: #93c5fd;
+  background: #1e3a5f;
+  color: #7dd3fc;
   font-size: 13px;
-  font-weight: 700;
-  border: 1px solid rgba(147,197,253,0.2);
+  font-weight: 800;
+  border: 1px solid rgba(125,211,252,0.35);
 }
 
 .q-no-badge {
@@ -241,6 +215,17 @@ h1 {
   font-size: 13px;
   font-weight: 800;
   border: 1px solid rgba(251,191,36,0.3);
+}
+
+.category {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #252c39;
+  color: #93c5fd;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid rgba(147,197,253,0.2);
 }
 
 .problem-box {
@@ -258,11 +243,7 @@ h1 {
   white-space: pre-wrap;
 }
 
-.furigana {
-  font-size: 0.8em;
-  font-weight: 600;
-  opacity: 0.9;
-}
+.furigana { font-size: 0.8em; font-weight: 600; opacity: 0.9; }
 
 .scratchpad-card {
   background: #141821;
@@ -294,10 +275,7 @@ h1 {
   gap: 6px;
 }
 
-.scratchpad-tools {
-  display: flex;
-  gap: 8px;
-}
+.scratchpad-tools { display: flex; gap: 8px; }
 
 .tool-btn {
   background: #252c37;
@@ -311,15 +289,8 @@ h1 {
   transition: all .15s ease;
 }
 
-.tool-btn:hover {
-  background: #303846;
-}
-
-.tool-btn.active {
-  background: #2563eb;
-  border-color: #60a5fa;
-  color: #fff;
-}
+.tool-btn:hover { background: #303846; }
+.tool-btn.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
 
 .scratchpad-container {
   width: 100%;
@@ -362,13 +333,8 @@ h1 {
   transition: filter .15s, transform .1s ease;
 }
 
-.show-answer-btn:hover {
-  filter: brightness(1.1);
-}
-
-.show-answer-btn:active {
-  transform: translateY(2px);
-}
+.show-answer-btn:hover { filter: brightness(1.1); }
+.show-answer-btn:active { transform: translateY(2px); }
 
 .modal-overlay {
   position: fixed;
@@ -394,28 +360,12 @@ h1 {
 }
 
 @keyframes modalIn {
-  from {
-    opacity: 0;
-    transform: scale(.88) translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+  from { opacity: 0; transform: scale(.88) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-.modal-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: #9da6b6;
-  margin-bottom: 8px;
-}
-
-.modal-title.celebrate {
-  color: #ffd15c;
-  font-size: 26px;
-  font-weight: 800;
-}
+.modal-title { font-size: 20px; font-weight: 700; color: #9da6b6; margin-bottom: 8px; }
+.modal-title.celebrate { color: #ffd15c; font-size: 26px; font-weight: 800; }
 
 .modal-problem {
   font-size: 16px;
@@ -429,11 +379,7 @@ h1 {
   white-space: pre-wrap;
 }
 
-.modal-label {
-  font-size: 14px;
-  color: #8f99aa;
-  margin-top: 14px;
-}
+.modal-label { font-size: 14px; color: #8f99aa; margin-top: 14px; }
 
 .modal-answer {
   font-size: clamp(20px, 5vw, 26px);
@@ -446,10 +392,7 @@ h1 {
   white-space: pre-wrap;
 }
 
-.modal-choices {
-  display: flex;
-  gap: 12px;
-}
+.modal-choices { display: flex; gap: 12px; }
 
 .modal-button {
   flex: 1;
@@ -462,9 +405,7 @@ h1 {
   transition: filter .15s, transform .1s ease;
 }
 
-.modal-button:active {
-  transform: translateY(2px);
-}
+.modal-button:active { transform: translateY(2px); }
 
 .btn-correct {
   background: linear-gradient(135deg, #10b981, #059669);
@@ -478,18 +419,40 @@ h1 {
   box-shadow: 0 4px 15px rgba(239,68,68,0.3);
 }
 
-.start,
-.result {
-  text-align: center;
-  padding: 10px 0;
-}
+.start, .result { text-align: center; padding: 10px 0; }
 
-.start p,
-.result p {
+.start p, .result p {
   color: #adb5c4;
   line-height: 1.7;
   font-size: 15px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+}
+
+.grade-filter-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.grade-filter-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #39445a;
+  background: #212836;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+.grade-filter-btn:hover { background: #2b3446; }
+.grade-filter-btn.active {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #fff;
 }
 
 .set-selection-title {
@@ -526,15 +489,9 @@ h1 {
   transform: translateY(-2px);
 }
 
-.set-card:active {
-  transform: translateY(0);
-}
+.set-card:active { transform: translateY(0); }
 
-.set-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+.set-card-header { display: flex; justify-content: space-between; align-items: center; }
 
 .set-card-badge {
   font-size: 12px;
@@ -545,19 +502,10 @@ h1 {
   font-weight: 700;
 }
 
-.set-card-name {
-  font-size: 17px;
-  font-weight: 800;
-  color: #f1f5f9;
-}
+.set-card-name { font-size: 17px; font-weight: 800; color: #f1f5f9; }
+.set-card-desc { font-size: 13px; color: #94a3b8; }
 
-.set-card-desc {
-  font-size: 13px;
-  color: #94a3b8;
-}
-
-.start button,
-.result button {
+.start button, .result button {
   display: block;
   width: 100%;
   max-width: 380px;
@@ -577,9 +525,7 @@ h1 {
   box-shadow: 0 4px 15px rgba(37,99,235,0.3);
 }
 
-.btn-primary:hover {
-  filter: brightness(1.1);
-}
+.btn-primary:hover { filter: brightness(1.1); }
 
 .btn-secondary {
   background: #2e3646;
@@ -587,43 +533,17 @@ h1 {
   border: 1px solid #414b5d !important;
 }
 
-.btn-secondary:hover {
-  background: #384255;
-}
+.btn-secondary:hover { background: #384255; }
 
-.score {
-  font-size: 58px;
-  font-weight: 900;
-  color: #60a5fa;
-  margin: 12px 0;
-}
+.score { font-size: 58px; font-weight: 900; color: #60a5fa; margin: 12px 0; }
 
 @media(max-width:480px) {
-  body {
-    padding: 10px;
-  }
-
-  .app {
-    padding: 18px 14px;
-    border-radius: 20px;
-  }
-
-  .scratchpad-container {
-    height: 200px;
-  }
-
-  .modal {
-    padding: 24px 18px;
-  }
-
-  .menu-button {
-    top: 12px;
-    left: 12px;
-  }
-
-  .set-grid {
-    grid-template-columns: 1fr;
-  }
+  body { padding: 10px; }
+  .app { padding: 18px 14px; border-radius: 20px; }
+  .scratchpad-container { height: 200px; }
+  .modal { padding: 24px 18px; }
+  .menu-button { top: 12px; left: 12px; }
+  .set-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -647,21 +567,11 @@ h1 {
 <nav id="sidebar" class="sidebar" aria-label="サイトメニュー">
   <div class="sidebar-title">メニュー</div>
   <div class="sidebar-menu">
-    <a class="sidebar-link" href="https://hinatabokko-jp.github.io/hinatabokko-app/">
-      漢字テスト
-    </a>
-    <a class="sidebar-link" href="https://hinatabokko-jp.github.io/hinatabokko-app/page2">
-      計算トレーニング
-    </a>
-    <a class="sidebar-link" href="https://hinatabokko-jp.github.io/hinatabokko-app/rika.html">
-      理科トレーニング
-    </a>
-    <a class="sidebar-link current" href="#">
-      社会科トレーニング
-    </a>
-    <a class="sidebar-link" href="https://hinatabokko-jp.github.io/hinatabokko-app/page4">
-      百人一首
-    </a>
+    <a class="sidebar-link" href="https://hinatabokko-jp.github.io/hinatabokko-app/">漢字テスト</a>
+    <a class="sidebar-link" href="https://hinatabokko-jp.github.io/hinatabokko-app/page2">計算トレーニング</a>
+    <a class="sidebar-link" href="https://hinatabokko-jp.github.io/hinatabokko-app/rika.html">理科トレーニング</a>
+    <a class="sidebar-link current" href="#">社会科トレーニング</a>
+    <a class="sidebar-link" href="https://hinatabokko-jp.github.io/hinatabokko-app/page4">百人一首</a>
   </div>
 </nav>
 
@@ -677,6 +587,7 @@ const QUESTIONS_PER_SET = 10;
 
 let audioCtx = null;
 let questionData = [];
+let selectedGradeFilter = "ALL";
 
 const menuButton = document.getElementById("menu-button");
 const sidebar = document.getElementById("sidebar");
@@ -704,13 +615,9 @@ menuOverlay.addEventListener("click", closeMenu);
 function initAudio() {
   if (!audioCtx) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (AudioContextClass) {
-      audioCtx = new AudioContextClass();
-    }
+    if (AudioContextClass) audioCtx = new AudioContextClass();
   }
-  if (audioCtx && audioCtx.state === "suspended") {
-    audioCtx.resume();
-  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
 }
 
 function playCorrectSound() {
@@ -761,6 +668,20 @@ function formatFurigana(text) {
   return text.replace(/([（\(])([\u3040-\u309F]+)([）\)])/g, '<span class="furigana">$1$2$3</span>');
 }
 
+function normalizeGrade(grade) {
+  if (typeof grade !== "string" || !grade.trim()) return "小５";
+  const g = grade.trim();
+  const map = {
+    "小学1年生": "小１", "1年": "小１", "小1": "小１",
+    "小学2年生": "小２", "2年": "小２", "小2": "小２",
+    "小学3年生": "小３", "3年": "小３", "小3": "小３",
+    "小学4年生": "小４", "4年": "小４", "小4": "小４",
+    "小学5年生": "小５", "5年": "小５", "小5": "小５",
+    "小学6年生": "小６", "6年": "小６", "小6": "小６"
+  };
+  return map[g] || g;
+}
+
 /* 外部JSONファイル (data/shakai.json) からの読み込み処理 */
 async function loadQuestions() {
   const screen = document.getElementById("screen");
@@ -768,16 +689,14 @@ async function loadQuestions() {
 
   try {
     const response = await fetch(DATA_URL, { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
     const rawQuestions = await response.json();
 
     questionData = rawQuestions.map((q, i) => {
       const no = Number.isInteger(q.no) ? q.no : (Number.isInteger(q.id) ? q.id : i + 1);
       return {
         no,
-        set: Math.floor(i / QUESTIONS_PER_SET) + 1,
+        grade: normalizeGrade(q.grade),
         mondai: q.mondai,
         kotae: q.kotae
       };
@@ -809,6 +728,11 @@ function shuffle(array) {
     [result[i], result[j]] = [result[j], result[i]];
   }
   return result;
+}
+
+function getFilteredPool() {
+  if (selectedGradeFilter === "ALL") return questionData;
+  return questionData.filter(q => q.grade === selectedGradeFilter);
 }
 
 /* 手書きキャンバス (Scratchpad) クラス */
@@ -844,15 +768,12 @@ class Scratchpad {
     this.ctx.restore();
   }
 
-  setMode(mode) {
-    this.mode = mode;
-  }
+  setMode(mode) { this.mode = mode; }
 
   getPos(e) {
     const rect = this.canvas.getBoundingClientRect();
     let clientX = e.clientX;
     let clientY = e.clientY;
-
     if (e.touches && e.touches.length > 0) {
       clientX = e.touches[0].clientX;
       clientY = e.touches[0].clientY;
@@ -860,14 +781,12 @@ class Scratchpad {
       clientX = e.changedTouches[0].clientX;
       clientY = e.changedTouches[0].clientY;
     }
-
     return { x: clientX - rect.left, y: clientY - rect.top };
   }
 
   startDrawing(e) {
     if (e.cancelable) e.preventDefault();
     if (e.stopPropagation) e.stopPropagation();
-
     this.isDrawing = true;
     if (e.pointerId !== undefined && this.canvas.setPointerCapture) {
       try {
@@ -875,7 +794,6 @@ class Scratchpad {
         this.activePointerId = e.pointerId;
       } catch (err) {}
     }
-
     const pos = this.getPos(e);
     this.lastX = pos.x;
     this.lastY = pos.y;
@@ -885,12 +803,10 @@ class Scratchpad {
     if (!this.isDrawing) return;
     if (e.cancelable) e.preventDefault();
     if (e.stopPropagation) e.stopPropagation();
-
     const pos = this.getPos(e);
     this.ctx.beginPath();
     this.ctx.moveTo(this.lastX, this.lastY);
     this.ctx.lineTo(pos.x, pos.y);
-
     if (this.mode === "pen") {
       this.ctx.globalCompositeOperation = "source-over";
       this.ctx.strokeStyle = "#f8fafc";
@@ -899,7 +815,6 @@ class Scratchpad {
       this.ctx.globalCompositeOperation = "destination-out";
       this.ctx.lineWidth = 26;
     }
-
     this.ctx.stroke();
     this.lastX = pos.x;
     this.lastY = pos.y;
@@ -908,27 +823,20 @@ class Scratchpad {
   stopDrawing(e) {
     if (!this.isDrawing) return;
     if (e && e.cancelable) e.preventDefault();
-
     this.isDrawing = false;
     if (this.activePointerId !== null && this.canvas.releasePointerCapture) {
-      try {
-        this.canvas.releasePointerCapture(this.activePointerId);
-      } catch (err) {}
+      try { this.canvas.releasePointerCapture(this.activePointerId); } catch (err) {}
       this.activePointerId = null;
     }
   }
 
   bindEvents() {
     const opts = { passive: false };
-    const preventAll = (e) => {
-      if (e.cancelable) e.preventDefault();
-    };
-
+    const preventAll = (e) => { if (e.cancelable) e.preventDefault(); };
     this.canvas.addEventListener("pointerdown", (e) => this.startDrawing(e), opts);
     this.canvas.addEventListener("pointermove", (e) => this.draw(e), opts);
     this.canvas.addEventListener("pointerup", (e) => this.stopDrawing(e), opts);
     this.canvas.addEventListener("pointercancel", (e) => this.stopDrawing(e), opts);
-
     this.canvas.addEventListener("contextmenu", preventAll);
     this.canvas.addEventListener("selectstart", preventAll);
   }
@@ -936,20 +844,31 @@ class Scratchpad {
 
 /* スタート画面 */
 function showStart() {
-  const totalSets = Math.ceil(questionData.length / QUESTIONS_PER_SET);
+  const grades = [...new Set(questionData.map(q => q.grade))];
+  const filterBtnsHtml = [
+    `<button class="grade-filter-btn ${selectedGradeFilter === "ALL" ? "active" : ""}" data-grade="ALL" type="button">すべて（${questionData.length}）</button>`,
+    ...grades.map(g => {
+      const cnt = questionData.filter(q => q.grade === g).length;
+      return `<button class="grade-filter-btn ${selectedGradeFilter === g ? "active" : ""}" data-grade="${g}" type="button">${g}（${cnt}）</button>`;
+    })
+  ].join("");
+
+  const pool = getFilteredPool();
+  const totalSets = Math.max(1, Math.ceil(pool.length / QUESTIONS_PER_SET));
 
   let setCardsHtml = "";
   for (let s = 1; s <= totalSets; s++) {
-    const setQuestions = questionData.filter(q => q.set === s);
-    const startNo = setQuestions[0]?.no ?? ((s - 1) * QUESTIONS_PER_SET + 1);
-    const endNo = setQuestions[setQuestions.length - 1]?.no ?? Math.min(s * QUESTIONS_PER_SET, questionData.length);
+    const setQuestions = pool.slice((s - 1) * QUESTIONS_PER_SET, s * QUESTIONS_PER_SET);
+    if (setQuestions.length === 0) continue;
+    const startNo = setQuestions[0].no;
+    const endNo = setQuestions[setQuestions.length - 1].no;
     setCardsHtml += `
       <div class="set-card" data-set="${s}">
         <div class="set-card-header">
           <span class="set-card-badge">全 ${setQuestions.length} 問</span>
         </div>
         <div class="set-card-name">📌 セット ${s}</div>
-        <div class="set-card-desc">No.${startNo} 〜 No.${endNo} のトレーニング</div>
+        <div class="set-card-desc">No.${startNo} 〜 No.${endNo}（${selectedGradeFilter === "ALL" ? "全学年" : selectedGradeFilter}）</div>
       </div>
     `;
   }
@@ -958,16 +877,25 @@ function showStart() {
     <div class="start">
       <h1>社会科トレーニング</h1>
       <p>
-        問題文を読んで、手書き欄に回答を書こう！<br>
+        学年を選んでセットに挑戦しよう！<br>
         「答えを見る」ボタンを押して自分で答え合わせができます。
       </p>
 
-      <div class="set-selection-title">学習するセットを選択してください（全 ${questionData.length} 問）：</div>
+      <div class="grade-filter-bar">${filterBtnsHtml}</div>
+
+      <div class="set-selection-title">学習するセットを選択してください（対象 ${pool.length} 問）：</div>
       <div class="set-grid">
-        ${setCardsHtml}
+        ${setCardsHtml || '<p>該当する問題がありません。</p>'}
       </div>
     </div>
   `;
+
+  document.querySelectorAll(".grade-filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedGradeFilter = btn.getAttribute("data-grade");
+      showStart();
+    });
+  });
 
   document.querySelectorAll(".set-card").forEach(card => {
     card.addEventListener("click", () => {
@@ -981,7 +909,8 @@ function showStart() {
 /* ゲーム開始 */
 function startGame(setNum = 1) {
   currentSetIndex = setNum;
-  const filteredQuestions = questionData.filter(q => q.set === setNum);
+  const pool = getFilteredPool();
+  const filteredQuestions = pool.slice((setNum - 1) * QUESTIONS_PER_SET, setNum * QUESTIONS_PER_SET);
   questions = shuffle(filteredQuestions);
   TOTAL = questions.length;
   current = 0;
@@ -1006,6 +935,7 @@ function renderQuestion() {
     </div>
 
     <div class="category-wrap">
+      <span class="grade-badge">${q.grade}</span>
       <span class="q-no-badge">No.${q.no}</span>
       <span class="category">地理・社会用語</span>
     </div>
@@ -1014,9 +944,7 @@ function renderQuestion() {
 
     <div class="scratchpad-card">
       <div class="scratchpad-header">
-        <div class="scratchpad-title">
-          ✍ ここに手書きで答えを書こう
-        </div>
+        <div class="scratchpad-title">✍ ここに手書きで答えを書こう</div>
         <div class="scratchpad-tools">
           <button class="tool-btn active" id="tool-pen" type="button">ペン</button>
           <button class="tool-btn" id="tool-eraser" type="button">消しゴム</button>
@@ -1028,9 +956,7 @@ function renderQuestion() {
       </div>
     </div>
 
-    <button id="btn-show-answer" class="show-answer-btn" type="button">
-      答えを見る
-    </button>
+    <button id="btn-show-answer" class="show-answer-btn" type="button">答えを見る</button>
   `;
 
   const canvasEl = document.getElementById("scratch-canvas");
@@ -1052,9 +978,7 @@ function renderQuestion() {
     penBtn.classList.remove("active");
   });
 
-  clearBtn.addEventListener("click", () => {
-    scratchpadInstance.clear();
-  });
+  clearBtn.addEventListener("click", () => scratchpadInstance.clear());
 
   document.getElementById("btn-show-answer").addEventListener("click", () => {
     initAudio();
@@ -1066,29 +990,12 @@ function celebrate(isLarge = false) {
   if (typeof confetti === "function") {
     try {
       const count = isLarge ? 160 : 100;
-      confetti({
-        particleCount: count,
-        spread: 80,
-        startVelocity: 35,
-        origin: { y: .65 }
-      });
-
+      confetti({ particleCount: count, spread: 80, startVelocity: 35, origin: { y: .65 } });
       setTimeout(() => {
-        confetti({
-          particleCount: Math.round(count * 0.7),
-          spread: 120,
-          startVelocity: 28,
-          origin: { x: .15, y: .7 }
-        });
+        confetti({ particleCount: Math.round(count * 0.7), spread: 120, startVelocity: 28, origin: { x: .15, y: .7 } });
       }, 120);
-
       setTimeout(() => {
-        confetti({
-          particleCount: Math.round(count * 0.7),
-          spread: 120,
-          startVelocity: 28,
-          origin: { x: .85, y: .7 }
-        });
+        confetti({ particleCount: Math.round(count * 0.7), spread: 120, startVelocity: 28, origin: { x: .85, y: .7 } });
       }, 220);
     } catch (e) {}
   }
@@ -1097,10 +1004,7 @@ function celebrate(isLarge = false) {
 /* 答え合わせモーダル表示 */
 function showAnswerModal() {
   const q = questions[current];
-
-  let formattedAnswer = q.kotae.replace(/([,，])/g, "$1\n");
-  formattedAnswer = formatFurigana(formattedAnswer);
-
+  let formattedAnswer = formatFurigana(q.kotae.replace(/([,，])/g, "$1\n"));
   const formattedMondai = formatFurigana(q.mondai);
 
   const overlay = document.createElement("div");
@@ -1108,7 +1012,7 @@ function showAnswerModal() {
 
   overlay.innerHTML = `
     <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-title">正解の確認（No.${q.no}）</div>
+      <div class="modal-title">正解の確認（${q.grade} / No.${q.no}）</div>
       <div class="modal-problem">${formattedMondai}</div>
       <div class="modal-label">正しい答え</div>
       <div class="modal-answer">${formattedAnswer}</div>
@@ -1154,17 +1058,13 @@ function showCompletionModal() {
       <div style="color:#adb5c4; font-size:15px; line-height:1.6; margin-bottom:20px;">
         トレーニングを完走しました！<br>
         最終結果:
-        <strong style="color:#60a5fa; font-size:26px;">
-          ${score} / ${TOTAL}
-        </strong>
-        問正解
+        <strong style="color:#60a5fa; font-size:26px;">${score} / ${TOTAL}</strong> 問正解
       </div>
       <button class="modal-button btn-primary" id="modal-result-btn" type="button" style="width:100%;">結果画面へ</button>
     </div>
   `;
 
   document.body.appendChild(overlay);
-
   playCorrectSound();
   celebrate(true);
 
@@ -1176,25 +1076,18 @@ function showCompletionModal() {
 
 function nextQuestion() {
   current++;
-  if (current >= TOTAL) {
-    showCompletionModal();
-  } else {
-    renderQuestion();
-  }
+  if (current >= TOTAL) showCompletionModal();
+  else renderQuestion();
 }
 
 /* 結果画面 */
 function showResult() {
   const percent = Math.round((score / TOTAL) * 100);
-
   const message =
-    percent === 100
-      ? "🏆 パーフェクト！社会マスターだね！"
-      : percent >= 80
-      ? "🌟 よくできました！素晴らしい記憶力！"
-      : percent >= 50
-      ? "👏 がんばったね！繰り返し復習しよう！"
-      : "💪 何度もチャレンジして覚えよう！";
+    percent === 100 ? "🏆 パーフェクト！社会マスターだね！" :
+    percent >= 80 ? "🌟 よくできました！素晴らしい記憶力！" :
+    percent >= 50 ? "👏 がんばったね！繰り返し復習しよう！" :
+    "💪 何度もチャレンジして覚えよう！";
 
   document.getElementById("screen").innerHTML = `
     <div class="result">
