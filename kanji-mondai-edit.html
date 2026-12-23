@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>漢字問題データエディター (mondai.json)</title>
+    <title>漢字問題データエディター (data/kanji.json)</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -41,7 +41,7 @@
                         <h1 class="text-xl font-bold bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
                             漢字問題マネージャー
                         </h1>
-                        <p class="text-xs text-slate-400">mondai.json 編集・管理システム（番号自動採番・学年対応）</p>
+                        <p class="text-xs text-slate-400">data/kanji.json 編集・管理システム（番号自動採番・学年対応）</p>
                     </div>
                 </div>
 
@@ -63,7 +63,7 @@
                         <input type="file" id="json-file-input" accept=".json,application/json" class="hidden" onchange="importJsonFile(event)">
                     </label>
 
-                    <button type="button" onclick="reloadExternalJson()" class="px-3 py-1.5 bg-sky-900/60 hover:bg-sky-800/80 text-sky-200 border border-sky-700/50 rounded-lg text-sm font-medium transition flex items-center gap-1.5" title="外部JSONから再読み込み">
+                    <button type="button" onclick="reloadExternalJson()" class="px-3 py-1.5 bg-sky-900/60 hover:bg-sky-800/80 text-sky-200 border border-sky-700/50 rounded-lg text-sm font-medium transition flex items-center gap-1.5" title="./data/kanji.json から再読み込み">
                         <i class="fa-solid fa-cloud-arrow-down text-xs"></i> サーバーから再取得
                     </button>
 
@@ -254,7 +254,7 @@
         <div class="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-2xl p-6 shadow-2xl relative flex flex-col max-h-[85vh]">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-lg font-bold text-slate-100 flex items-center gap-2">
-                    <i class="fa-solid fa-code text-sky-400"></i> JSON プレビュー / 出力
+                    <i class="fa-solid fa-code text-sky-400"></i> JSON プレビュー / 出力 (data/kanji.json)
                 </h3>
                 <button type="button" onclick="closeJsonModal()" class="text-slate-400 hover:text-slate-200">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -272,7 +272,7 @@
                         閉じる
                     </button>
                     <button type="button" onclick="downloadJsonFile()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-medium rounded-xl text-sm transition flex items-center gap-2">
-                        <i class="fa-solid fa-download"></i> mondai.json をダウンロード
+                        <i class="fa-solid fa-download"></i> kanji.json をダウンロード
                     </button>
                 </div>
             </div>
@@ -286,8 +286,8 @@
     </div>
 
     <script>
-        const JSON_URL = 'https://hinatabokko-jp.github.io/hinatabokko-app/mondai.json';
-        const STORAGE_KEY = 'mondai_json_data';
+        const JSON_URL = './data/kanji.json';
+        const STORAGE_KEY = 'kanji_json_data';
         const GRADES = ['小5', '小6', '中1', '中2', '中3'];
 
         // Initial Dataset as fallback if fetch fails
@@ -372,27 +372,28 @@
             document.getElementById('next-no-btn').textContent = nextNo;
         }
 
-        // Load data on page load (Fetch from URL)
+        // Load data on page load (Fetch from ./data/kanji.json)
         window.addEventListener('DOMContentLoaded', async () => {
             renderGradeFilterBar();
             await loadMondaiData();
         });
 
         async function loadMondaiData() {
-            showToast("外部JSONデータを読み込んでいます...");
+            showToast("./data/kanji.json を読み込んでいます...");
             try {
-                const response = await fetch(`${JSON_URL}?t=${Date.now()}`);
+                const separator = JSON_URL.includes('?') ? '&' : '?';
+                const response = await fetch(`${JSON_URL}${separator}t=${Date.now()}`);
                 if (!response.ok) throw new Error('ネットワークエラー');
                 const data = await response.json();
                 if (Array.isArray(data)) {
                     questionsData = sanitizeItems(data);
                     saveDataToLocal(false);
-                    showToast(`外部JSONから読み込みました（最終No.${getLastNumber()}）`);
+                    showToast(`kanji.json から読み込みました（最終No.${getLastNumber()}）`);
                 } else {
                     throw new Error('フォーマット不正');
                 }
             } catch (error) {
-                console.warn("外部JSONの取得に失敗しました。ローカルストレージまたはフォールバックを使用します。", error);
+                console.warn("./data/kanji.json の取得に失敗しました。ローカルストレージまたはフォールバックを使用します。", error);
                 const savedData = localStorage.getItem(STORAGE_KEY);
                 if (savedData) {
                     try {
@@ -691,10 +692,10 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'mondai.json';
+            a.download = 'kanji.json';
             a.click();
             URL.revokeObjectURL(url);
-            showToast("mondai.json をダウンロードしました");
+            showToast("kanji.json をダウンロードしました");
         }
 
         // File Import
@@ -740,7 +741,7 @@
 
         // Reload External JSON
         async function reloadExternalJson() {
-            if (confirm("サーバー（GitHub）から最新のJSONデータを再取得しますか？（未保存の変更がある場合は上書きされる可能性があります）")) {
+            if (confirm("./data/kanji.json から最新のJSONデータを再取得しますか？（未保存の変更がある場合は上書きされる可能性があります）")) {
                 await loadMondaiData();
             }
         }
