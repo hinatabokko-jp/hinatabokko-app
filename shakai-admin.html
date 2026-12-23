@@ -128,18 +128,34 @@ h1 {
   margin-bottom: 12px;
 }
 
-.search-input {
-  width: 100%;
+.filter-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.search-input, .grade-select {
   background: #222938;
   border: 1px solid #343e52;
   border-radius: 12px;
   padding: 11px 14px;
   color: #f2f4f8;
   font-size: 14px;
-  margin-bottom: 14px;
+  font-family: inherit;
 }
 
-.search-input:focus {
+.search-input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.grade-select {
+  min-width: 140px;
+  font-weight: 700;
+}
+
+.search-input:focus, .grade-select:focus, .form-textarea:focus {
   outline: none;
   border-color: #3b82f6;
 }
@@ -168,6 +184,18 @@ h1 {
 .admin-item-info {
   flex: 1;
   min-width: 0;
+}
+
+.grade-pill {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(147, 197, 253, 0.35);
 }
 
 .admin-item-q {
@@ -232,11 +260,6 @@ h1 {
   min-height: 110px;
 }
 
-.form-textarea:focus {
-  outline: none;
-  border-color: #10b981;
-}
-
 @media(max-width:600px) {
   body { padding: 10px; }
   .app { padding: 18px 14px; border-radius: 20px; }
@@ -257,11 +280,27 @@ h1 {
 <script>
 const DATA_URL = "./data/shakai.json";
 const EXPORT_FILENAME = "shakai.json";
+const GRADE_OPTIONS = ["小１", "小２", "小３", "小４", "小５", "小６", "中学", "その他"];
 
 let rawQuestions = [];
 let searchKeyword = "";
+let gradeFilter = "ALL";
 let isDirty = false;
 let loadNotice = "";
+
+function normalizeGrade(grade) {
+  if (typeof grade !== "string" || !grade.trim()) return "小５";
+  const g = grade.trim();
+  const map = {
+    "小学1年生": "小１", "1年": "小１", "小1": "小１",
+    "小学2年生": "小２", "2年": "小２", "小2": "小２",
+    "小学3年生": "小３", "3年": "小３", "小3": "小３",
+    "小学4年生": "小４", "4年": "小４", "小4": "小４",
+    "小学5年生": "小５", "5年": "小５", "小5": "小５",
+    "小学6年生": "小６", "6年": "小６", "小6": "小６"
+  };
+  return map[g] || g;
+}
 
 function normalizeQuestions(list) {
   if (!Array.isArray(list)) return [];
@@ -269,6 +308,7 @@ function normalizeQuestions(list) {
     .filter(item => item && typeof item.mondai === "string" && typeof item.kotae === "string")
     .map((item, idx) => ({
       no: idx + 1,
+      grade: normalizeGrade(item.grade),
       mondai: item.mondai,
       kotae: item.kotae
     }));
@@ -277,6 +317,7 @@ function normalizeQuestions(list) {
 function renumberQuestions() {
   rawQuestions = rawQuestions.map((item, idx) => ({
     no: idx + 1,
+    grade: normalizeGrade(item.grade),
     mondai: item.mondai,
     kotae: item.kotae
   }));
@@ -293,8 +334,8 @@ async function loadQuestions() {
   } catch (err) {
     console.warn("外部JSONの取得に失敗したため、サンプルデータを使用します", err);
     rawQuestions = normalizeQuestions([
-      { mondai: "地球上で、\n北の方角のいちばん端にある地点を何といいますか。", kotae: "北極" },
-      { mondai: "地球上で、\n南の方角の端にある地点を何というでしょう。", kotae: "南極" }
+      { grade: "小５", mondai: "地球上で、\n北の方角のいちばん端にある地点を何といいますか。", kotae: "北極" },
+      { grade: "小５", mondai: "地球上で、\n南の方角の端にある地点を何というでしょう。", kotae: "南極" }
     ]);
     isDirty = false;
     loadNotice = `${DATA_URL} が見つからないためサンプル表示中です`;
@@ -315,15 +356,23 @@ function renderAdminList() {
   const filtered = rawQuestions
     .map((q, idx) => ({ q, idx }))
     .filter(({ q }) => {
+      if (gradeFilter !== "ALL" && q.grade !== gradeFilter) return false;
       if (!kw) return true;
       const noMatch = String(q.no).includes(kw) || `no.${q.no}`.includes(kw) || `#${q.no}`.includes(kw);
-      return noMatch || q.mondai.toLowerCase().includes(kw) || q.kotae.toLowerCase().includes(kw);
+      return (
+        noMatch ||
+        q.grade.toLowerCase().includes(kw) ||
+        q.mondai.toLowerCase().includes(kw) ||
+        q.kotae.toLowerCase().includes(kw)
+      );
     });
 
   const listHtml = filtered.map(({ q, idx }) => `
     <div class="admin-item">
       <div class="admin-item-info">
-        <div class="admin-item-q">No.${q.no}: ${escapeHtml(q.mondai)}</div>
+        <div class="admin-item-q">
+          <span class="grade-pill">${escapeHtml(q.grade)}</span>No.${q.no}: ${escapeHtml(q.mondai)}
+        </div>
         <div class="admin-item-a">答: ${escapeHtml(q.kotae).replace(/\n/g, " / ")}</div>
       </div>
       <div class="admin-actions">
@@ -339,16 +388,21 @@ function renderAdminList() {
     ? `<span class="dirty-badge">未出力の変更あり</span>`
     : `<span class="dirty-badge saved">同期済み</span>`;
 
+  const gradeFilterOptions = [
+    `<option value="ALL" ${gradeFilter === "ALL" ? "selected" : ""}>全学年</option>`,
+    ...GRADE_OPTIONS.map(g => `<option value="${g}" ${gradeFilter === g ? "selected" : ""}>${g}</option>`)
+  ].join("");
+
   document.getElementById("screen").innerHTML = `
     <div class="admin-container">
       <h1>問題JSONデータ管理</h1>
       <p class="admin-desc">
-        社会科の問題を追加・編集・並び替えし、<strong>${EXPORT_FILENAME}</strong> として出力できます。<br>
+        社会科の問題（学年つき）を追加・編集・並び替えし、<strong>${EXPORT_FILENAME}</strong> として出力できます。<br>
         出力後は <code>data/${EXPORT_FILENAME}</code> に上書き配置してください。
       </p>
 
       <div class="status-bar">
-        <span>${escapeHtml(loadNotice)}（全 ${rawQuestions.length} 問）</span>
+        <span>${escapeHtml(loadNotice)}（全 ${rawQuestions.length} 問 / 表示 ${filtered.length} 問）</span>
         ${dirtyBadge}
       </div>
 
@@ -358,19 +412,29 @@ function renderAdminList() {
         <button class="btn-secondary" type="button" onclick="exportJsonFile()">📥 ${EXPORT_FILENAME} 出力</button>
       </div>
 
-      <input
-        type="search"
-        id="search-input"
-        class="search-input"
-        placeholder="番号（例: 15, No.15）・問題文・答えで検索..."
-        value="${escapeHtml(searchKeyword)}"
-      >
+      <div class="filter-row">
+        <select id="grade-filter" class="grade-select" aria-label="学年で絞り込み">
+          ${gradeFilterOptions}
+        </select>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="番号（例: 15）・学年（小５）・問題文・答えで検索..."
+          value="${escapeHtml(searchKeyword)}"
+        >
+      </div>
 
       <div class="admin-list">
         ${listHtml || '<div style="color:#9da6b6; text-align:center; padding:24px;">該当する問題がありません</div>'}
       </div>
     </div>
   `;
+
+  document.getElementById("grade-filter").addEventListener("change", (e) => {
+    gradeFilter = e.target.value;
+    renderAdminList();
+  });
 
   const searchEl = document.getElementById("search-input");
   searchEl.addEventListener("input", (e) => {
@@ -409,11 +473,25 @@ window.editQuestion = function(idx) {
 
 function openQuestionForm(idx) {
   const isEdit = idx >= 0;
-  const target = isEdit ? rawQuestions[idx] : { no: rawQuestions.length + 1, mondai: "", kotae: "" };
+  const target = isEdit
+    ? rawQuestions[idx]
+    : { no: rawQuestions.length + 1, grade: gradeFilter !== "ALL" ? gradeFilter : "小５", mondai: "", kotae: "" };
+
+  const selectedGrade = normalizeGrade(target.grade);
+  const gradeOptionsHtml = GRADE_OPTIONS.map(g =>
+    `<option value="${g}" ${selectedGrade === g ? "selected" : ""}>${g}</option>`
+  ).join("");
 
   document.getElementById("screen").innerHTML = `
     <div class="admin-container">
       <h1>${isEdit ? `問題を編集（No.${target.no}）` : `新規問題の追加（No.${target.no}）`}</h1>
+
+      <div class="form-group">
+        <label class="form-label" for="input-grade">学年 (grade)</label>
+        <select id="input-grade" class="grade-select" style="width:100%;">
+          ${gradeOptionsHtml}
+        </select>
+      </div>
 
       <div class="form-group">
         <label class="form-label" for="input-mondai">問題文 (mondai) ※Enterで改行可能</label>
@@ -433,6 +511,7 @@ function openQuestionForm(idx) {
   `;
 
   document.getElementById("btn-save-q").addEventListener("click", () => {
+    const gradeVal = normalizeGrade(document.getElementById("input-grade").value);
     const mondaiVal = document.getElementById("input-mondai").value;
     const kotaeVal = document.getElementById("input-kotae").value;
 
@@ -442,9 +521,9 @@ function openQuestionForm(idx) {
     }
 
     if (isEdit) {
-      rawQuestions[idx] = { no: target.no, mondai: mondaiVal, kotae: kotaeVal };
+      rawQuestions[idx] = { no: target.no, grade: gradeVal, mondai: mondaiVal, kotae: kotaeVal };
     } else {
-      rawQuestions.push({ no: rawQuestions.length + 1, mondai: mondaiVal, kotae: kotaeVal });
+      rawQuestions.push({ no: rawQuestions.length + 1, grade: gradeVal, mondai: mondaiVal, kotae: kotaeVal });
     }
 
     renumberQuestions();
@@ -477,6 +556,7 @@ document.getElementById("json-file-input").addEventListener("change", async (e) 
     }
     rawQuestions = normalized;
     searchKeyword = "";
+    gradeFilter = "ALL";
     isDirty = true;
     loadNotice = `${file.name} を読み込みました`;
     renderAdminList();
