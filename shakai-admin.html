@@ -24,7 +24,7 @@ body {
 }
 
 .app {
-  width: min(800px, 100%);
+  width: min(840px, 100%);
   background: #191e27;
   border: 1px solid #2d3442;
   border-radius: 24px;
@@ -42,12 +42,15 @@ h1 {
 }
 
 .btn-primary, .btn-secondary {
-  display: block;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
   width: 100%;
-  padding: 14px;
+  padding: 13px 14px;
   border: 0;
   border-radius: 14px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   cursor: pointer;
   transition: filter .15s, background .15s;
@@ -75,30 +78,82 @@ h1 {
   background: #384255;
 }
 
-/* JSON管理画面用スタイル */
 .admin-container {
   text-align: left;
 }
+
 .admin-desc {
   color: #9da6b6;
   font-size: 14px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   text-align: center;
+  line-height: 1.6;
 }
-.admin-toolbar {
+
+.status-bar {
   display: flex;
-  gap: 10px;
-  margin-bottom: 16px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #141821;
+  border: 1px solid #2d3442;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: #aeb7c6;
 }
+
+.dirty-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 12px;
+  background: rgba(251, 191, 36, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.dirty-badge.saved {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.admin-toolbar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.search-input {
+  width: 100%;
+  background: #222938;
+  border: 1px solid #343e52;
+  border-radius: 12px;
+  padding: 11px 14px;
+  color: #f2f4f8;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
 .admin-list {
-  max-height: 420px;
+  max-height: 440px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   padding-right: 4px;
 }
+
 .admin-item {
   background: #212836;
   border: 1px solid #343e52;
@@ -109,10 +164,12 @@ h1 {
   align-items: center;
   gap: 10px;
 }
+
 .admin-item-info {
   flex: 1;
-  overflow: hidden;
+  min-width: 0;
 }
+
 .admin-item-q {
   font-size: 14px;
   font-weight: 700;
@@ -121,15 +178,22 @@ h1 {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .admin-item-a {
   font-size: 12px;
   color: #34d399;
   margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+
 .admin-actions {
   display: flex;
   gap: 6px;
+  flex-shrink: 0;
 }
+
 .btn-small {
   padding: 6px 10px;
   border-radius: 8px;
@@ -138,12 +202,15 @@ h1 {
   border: 0;
   cursor: pointer;
 }
+
+.btn-move { background: #334155; color: #e2e8f0; }
 .btn-edit { background: #3b82f6; color: #fff; }
 .btn-delete { background: #ef4444; color: #fff; }
 
 .form-group {
   margin-bottom: 14px;
 }
+
 .form-label {
   display: block;
   font-size: 13px;
@@ -151,6 +218,7 @@ h1 {
   margin-bottom: 6px;
   font-weight: 700;
 }
+
 .form-textarea {
   width: 100%;
   background: #222938;
@@ -161,18 +229,20 @@ h1 {
   font-size: 15px;
   font-family: inherit;
   resize: vertical;
-  min-height: 100px;
-  user-select: text;
-  -webkit-user-select: text;
+  min-height: 110px;
 }
+
 .form-textarea:focus {
   outline: none;
   border-color: #10b981;
 }
 
-@media(max-width:480px) {
+@media(max-width:600px) {
   body { padding: 10px; }
   .app { padding: 18px 14px; border-radius: 20px; }
+  .admin-toolbar { grid-template-columns: 1fr; }
+  .admin-item { flex-direction: column; align-items: stretch; }
+  .admin-actions { justify-content: flex-end; }
 }
 </style>
 </head>
@@ -181,27 +251,58 @@ h1 {
 
 <div class="app">
   <div id="screen"></div>
+  <input type="file" id="json-file-input" accept=".json,application/json" style="display:none;">
 </div>
 
 <script>
+const DATA_URL = "./data/shakai.json";
+const EXPORT_FILENAME = "shakai.json";
+
 let rawQuestions = [];
+let searchKeyword = "";
+let isDirty = false;
+let loadNotice = "";
+
+function normalizeQuestions(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter(item => item && typeof item.mondai === "string" && typeof item.kotae === "string")
+    .map((item, idx) => ({
+      no: idx + 1,
+      mondai: item.mondai,
+      kotae: item.kotae
+    }));
+}
+
+function renumberQuestions() {
+  rawQuestions = rawQuestions.map((item, idx) => ({
+    no: idx + 1,
+    mondai: item.mondai,
+    kotae: item.kotae
+  }));
+}
 
 async function loadQuestions() {
   try {
-    const response = await fetch('questions.json');
-    if (!response.ok) throw new Error('JSONの読み込みに失敗しました');
-    rawQuestions = await response.json();
+    const response = await fetch(DATA_URL, { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    rawQuestions = normalizeQuestions(data);
+    isDirty = false;
+    loadNotice = `${DATA_URL} から読み込みました`;
   } catch (err) {
-    console.warn('外部JSONの取得に失敗したため、デフォルトデータを使用します', err);
-    rawQuestions = [
+    console.warn("外部JSONの取得に失敗したため、サンプルデータを使用します", err);
+    rawQuestions = normalizeQuestions([
       { mondai: "地球上で、\n北の方角のいちばん端にある地点を何といいますか。", kotae: "北極" },
       { mondai: "地球上で、\n南の方角の端にある地点を何というでしょう。", kotae: "南極" }
-    ];
+    ]);
+    isDirty = false;
+    loadNotice = `${DATA_URL} が見つからないためサンプル表示中です`;
   }
 }
 
 function escapeHtml(str) {
-  return str
+  return String(str)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -210,43 +311,94 @@ function escapeHtml(str) {
 }
 
 function renderAdminList() {
-  let listHtml = "";
-  rawQuestions.forEach((q, idx) => {
-    listHtml += `
-      <div class="admin-item">
-        <div class="admin-item-info">
-          <div class="admin-item-q">#${idx + 1}: ${escapeHtml(q.mondai)}</div>
-          <div class="admin-item-a">答: ${escapeHtml(q.kotae).replace(/\n/g, ' / ')}</div>
-        </div>
-        <div class="admin-actions">
-          <button class="btn-small btn-edit" onclick="editQuestion(${idx})">編集</button>
-          <button class="btn-small btn-delete" onclick="deleteQuestion(${idx})">削除</button>
-        </div>
+  const kw = searchKeyword.trim().toLowerCase();
+  const filtered = rawQuestions
+    .map((q, idx) => ({ q, idx }))
+    .filter(({ q }) => {
+      if (!kw) return true;
+      const noMatch = String(q.no).includes(kw) || `no.${q.no}`.includes(kw) || `#${q.no}`.includes(kw);
+      return noMatch || q.mondai.toLowerCase().includes(kw) || q.kotae.toLowerCase().includes(kw);
+    });
+
+  const listHtml = filtered.map(({ q, idx }) => `
+    <div class="admin-item">
+      <div class="admin-item-info">
+        <div class="admin-item-q">No.${q.no}: ${escapeHtml(q.mondai)}</div>
+        <div class="admin-item-a">答: ${escapeHtml(q.kotae).replace(/\n/g, " / ")}</div>
       </div>
-    `;
-  });
+      <div class="admin-actions">
+        <button class="btn-small btn-move" type="button" onclick="moveQuestion(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="上へ">▲</button>
+        <button class="btn-small btn-move" type="button" onclick="moveQuestion(${idx}, 1)" ${idx === rawQuestions.length - 1 ? "disabled" : ""} title="下へ">▼</button>
+        <button class="btn-small btn-edit" type="button" onclick="editQuestion(${idx})">編集</button>
+        <button class="btn-small btn-delete" type="button" onclick="deleteQuestion(${idx})">削除</button>
+      </div>
+    </div>
+  `).join("");
+
+  const dirtyBadge = isDirty
+    ? `<span class="dirty-badge">未出力の変更あり</span>`
+    : `<span class="dirty-badge saved">同期済み</span>`;
 
   document.getElementById("screen").innerHTML = `
     <div class="admin-container">
       <h1>問題JSONデータ管理</h1>
-      <p class="admin-desc">社会科の問題の追加・編集・削除を行い、questions.json として出力できます。</p>
-      
-      <div class="admin-toolbar">
-        <button class="btn-primary" onclick="openQuestionForm(-1)" style="flex:1; font-size:15px; padding:12px;">➕ 新規問題を追加</button>
-        <button class="btn-secondary" onclick="exportJsonFile()" style="flex:1; font-size:15px; padding:12px;">📥 JSON出力</button>
+      <p class="admin-desc">
+        社会科の問題を追加・編集・並び替えし、<strong>${EXPORT_FILENAME}</strong> として出力できます。<br>
+        出力後は <code>data/${EXPORT_FILENAME}</code> に上書き配置してください。
+      </p>
+
+      <div class="status-bar">
+        <span>${escapeHtml(loadNotice)}（全 ${rawQuestions.length} 問）</span>
+        ${dirtyBadge}
       </div>
+
+      <div class="admin-toolbar">
+        <button class="btn-primary" type="button" onclick="openQuestionForm(-1)">➕ 新規問題を追加</button>
+        <button class="btn-secondary" type="button" onclick="triggerImportJson()">📂 JSON読込</button>
+        <button class="btn-secondary" type="button" onclick="exportJsonFile()">📥 ${EXPORT_FILENAME} 出力</button>
+      </div>
+
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="番号（例: 15, No.15）・問題文・答えで検索..."
+        value="${escapeHtml(searchKeyword)}"
+      >
 
       <div class="admin-list">
-        ${listHtml || '<div style="color:#9da6b6; text-align:center; padding:20px;">問題がありません</div>'}
+        ${listHtml || '<div style="color:#9da6b6; text-align:center; padding:24px;">該当する問題がありません</div>'}
       </div>
-
     </div>
   `;
+
+  const searchEl = document.getElementById("search-input");
+  searchEl.addEventListener("input", (e) => {
+    searchKeyword = e.target.value;
+    renderAdminList();
+    const nextEl = document.getElementById("search-input");
+    nextEl.focus();
+    nextEl.setSelectionRange(nextEl.value.length, nextEl.value.length);
+  });
 }
 
+window.moveQuestion = function(idx, delta) {
+  const targetIdx = idx + delta;
+  if (targetIdx < 0 || targetIdx >= rawQuestions.length) return;
+  const temp = rawQuestions[idx];
+  rawQuestions[idx] = rawQuestions[targetIdx];
+  rawQuestions[targetIdx] = temp;
+  renumberQuestions();
+  isDirty = true;
+  renderAdminList();
+};
+
 window.deleteQuestion = function(idx) {
-  if (confirm(`問題 #${idx + 1} を削除しますか？`)) {
+  const targetNo = rawQuestions[idx]?.no ?? idx + 1;
+  if (confirm(`No.${targetNo} を削除しますか？\n削除後、残りの問題は連番に振り直されます。`)) {
     rawQuestions.splice(idx, 1);
+    renumberQuestions();
+    isDirty = true;
     renderAdminList();
   }
 };
@@ -257,25 +409,25 @@ window.editQuestion = function(idx) {
 
 function openQuestionForm(idx) {
   const isEdit = idx >= 0;
-  const target = isEdit ? rawQuestions[idx] : { mondai: "", kotae: "" };
+  const target = isEdit ? rawQuestions[idx] : { no: rawQuestions.length + 1, mondai: "", kotae: "" };
 
   document.getElementById("screen").innerHTML = `
     <div class="admin-container">
-      <h1>${isEdit ? '問題を編集' : '新規問題の追加'}</h1>
-      
+      <h1>${isEdit ? `問題を編集（No.${target.no}）` : `新規問題の追加（No.${target.no}）`}</h1>
+
       <div class="form-group">
-        <label class="form-label">問題文 (mondai) ※Enterで改行可能</label>
+        <label class="form-label" for="input-mondai">問題文 (mondai) ※Enterで改行可能</label>
         <textarea id="input-mondai" class="form-textarea" placeholder="問題文を入力してください">${escapeHtml(target.mondai)}</textarea>
       </div>
 
       <div class="form-group">
-        <label class="form-label">答え (kotae) ※Enterで改行可能</label>
+        <label class="form-label" for="input-kotae">答え (kotae) ※Enterで改行可能</label>
         <textarea id="input-kotae" class="form-textarea" placeholder="答えを入力してください">${escapeHtml(target.kotae)}</textarea>
       </div>
 
       <div style="display:flex; gap:10px; margin-top:20px;">
-        <button class="btn-primary" id="btn-save-q" style="flex:1; padding:14px;">保存する</button>
-        <button class="btn-secondary" id="btn-cancel-q" style="flex:1; padding:14px;">キャンセル</button>
+        <button class="btn-primary" id="btn-save-q" type="button" style="flex:1;">保存する</button>
+        <button class="btn-secondary" id="btn-cancel-q" type="button" style="flex:1;">キャンセル</button>
       </div>
     </div>
   `;
@@ -290,11 +442,13 @@ function openQuestionForm(idx) {
     }
 
     if (isEdit) {
-      rawQuestions[idx] = { mondai: mondaiVal, kotae: kotaeVal };
+      rawQuestions[idx] = { no: target.no, mondai: mondaiVal, kotae: kotaeVal };
     } else {
-      rawQuestions.push({ mondai: mondaiVal, kotae: kotaeVal });
+      rawQuestions.push({ no: rawQuestions.length + 1, mondai: mondaiVal, kotae: kotaeVal });
     }
 
+    renumberQuestions();
+    isDirty = true;
     renderAdminList();
   });
 
@@ -303,20 +457,51 @@ function openQuestionForm(idx) {
   });
 }
 
+function triggerImportJson() {
+  const input = document.getElementById("json-file-input");
+  input.value = "";
+  input.click();
+}
+
+document.getElementById("json-file-input").addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    const normalized = normalizeQuestions(parsed);
+    if (normalized.length === 0) {
+      alert("有効な問題データが見つかりませんでした。");
+      return;
+    }
+    rawQuestions = normalized;
+    searchKeyword = "";
+    isDirty = true;
+    loadNotice = `${file.name} を読み込みました`;
+    renderAdminList();
+  } catch (err) {
+    alert("JSONファイルの読み込みに失敗しました。形式を確認してください。");
+  }
+});
+
 function exportJsonFile() {
+  renumberQuestions();
   const jsonString = JSON.stringify(rawQuestions, null, 2);
   const blob = new Blob([jsonString], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "questions.json";
+  a.download = EXPORT_FILENAME;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+
+  isDirty = false;
+  renderAdminList();
 }
 
-/* 初期化実行 */
 async function initAdmin() {
   await loadQuestions();
   renderAdminList();
