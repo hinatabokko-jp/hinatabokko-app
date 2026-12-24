@@ -11,34 +11,117 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-body {
+html, body {
   margin: 0;
-  min-height: 100vh;
+  height: 100%;
   font-family: "Segoe UI", "Noto Sans JP", -apple-system, sans-serif;
   background: #10131a;
   color: #f2f4f8;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 16px;
 }
 
-.app {
-  width: min(840px, 100%);
-  background: #191e27;
-  border: 1px solid #2d3442;
-  border-radius: 24px;
-  padding: 24px;
-  box-shadow: 0 18px 50px rgba(0,0,0,.4);
-  position: relative;
+body {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 14px;
   overflow: hidden;
 }
 
+.app {
+  width: min(1280px, 100%);
+  height: 100%;
+  background: #191e27;
+  border: 1px solid #2d3442;
+  border-radius: 22px;
+  padding: 16px 20px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.4);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2a3242;
+  flex-shrink: 0;
+}
+
 h1 {
-  margin: 0 0 8px;
-  text-align: center;
-  font-size: clamp(22px, 5vw, 28px);
+  margin: 0;
+  font-size: clamp(20px, 2.3vw, 25px);
   letter-spacing: .04em;
+  white-space: nowrap;
+}
+
+.admin-desc {
+  color: #9da6b6;
+  font-size: 12.5px;
+  margin: 0;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.two-col {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.panel {
+  background: #141821;
+  border: 1px solid #2b3342;
+  border-radius: 18px;
+  padding: 16px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-left {
+  overflow: hidden;
+}
+
+.panel-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mode-pill {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  background: rgba(59, 130, 246, 0.16);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.mode-pill.add {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.form-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .btn-primary, .btn-secondary {
@@ -47,47 +130,39 @@ h1 {
   align-items: center;
   gap: 6px;
   width: 100%;
-  padding: 13px 14px;
+  padding: 11px 14px;
   border: 0;
-  border-radius: 14px;
-  font-size: 15px;
+  border-radius: 12px;
+  font-size: 14px;
   font-weight: 800;
   cursor: pointer;
-  transition: filter .15s, background .15s;
+  transition: filter .15s, background .15s, transform .08s;
   text-align: center;
   text-decoration: none;
+}
+
+.btn-primary:active, .btn-secondary:active {
+  transform: scale(0.99);
 }
 
 .btn-primary {
   background: linear-gradient(135deg, #10b981, #059669);
   color: #fff;
-  box-shadow: 0 4px 15px rgba(16,185,129,0.3);
+  box-shadow: 0 4px 15px rgba(16,185,129,0.28);
 }
 
 .btn-primary:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.08);
 }
 
 .btn-secondary {
-  background: #2e3646;
-  color: #d0d7e5;
-  border: 1px solid #414b5d;
+  background: #2a3242;
+  color: #dce3f0;
+  border: 1px solid #3f4a5e;
 }
 
 .btn-secondary:hover {
-  background: #384255;
-}
-
-.admin-container {
-  text-align: left;
-}
-
-.admin-desc {
-  color: #9da6b6;
-  font-size: 14px;
-  margin-bottom: 14px;
-  text-align: center;
-  line-height: 1.6;
+  background: #343e52;
 }
 
 .status-bar {
@@ -96,20 +171,21 @@ h1 {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  background: #141821;
+  background: #1b212d;
   border: 1px solid #2d3442;
   border-radius: 12px;
-  padding: 10px 14px;
-  margin-bottom: 14px;
-  font-size: 13px;
+  padding: 9px 13px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
   color: #aeb7c6;
+  flex-shrink: 0;
 }
 
 .dirty-badge {
-  padding: 3px 10px;
+  padding: 2px 9px;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 12px;
+  font-size: 11.5px;
   background: rgba(251, 191, 36, 0.16);
   color: #fbbf24;
   border: 1px solid rgba(251, 191, 36, 0.35);
@@ -123,62 +199,96 @@ h1 {
 
 .admin-toolbar {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
 }
 
 .filter-row {
   display: flex;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .search-input, .grade-select {
   background: #222938;
   border: 1px solid #343e52;
   border-radius: 12px;
-  padding: 11px 14px;
+  padding: 10px 13px;
   color: #f2f4f8;
-  font-size: 14px;
+  font-size: 13.5px;
   font-family: inherit;
 }
 
 .search-input {
   flex: 1;
-  min-width: 220px;
+  min-width: 200px;
 }
 
 .grade-select {
-  min-width: 140px;
+  min-width: 130px;
   font-weight: 700;
 }
 
 .search-input:focus, .grade-select:focus, .form-textarea:focus {
   outline: none;
-  border-color: #3b82f6;
+  border-color: #10b981;
+}
+
+#screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .admin-list {
-  max-height: 440px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 8px;
   padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+.admin-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admin-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-list::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+
+.admin-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
 }
 
 .admin-item {
   background: #212836;
   border: 1px solid #343e52;
   border-radius: 12px;
-  padding: 12px;
+  padding: 10px 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
+}
+
+.admin-item.is-editing {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.45);
 }
 
 .admin-item-info {
@@ -199,7 +309,7 @@ h1 {
 }
 
 .admin-item-q {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   color: #f1f5f9;
   white-space: nowrap;
@@ -210,7 +320,7 @@ h1 {
 .admin-item-a {
   font-size: 12px;
   color: #34d399;
-  margin-top: 4px;
+  margin-top: 3px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -223,7 +333,7 @@ h1 {
 }
 
 .btn-small {
-  padding: 6px 10px;
+  padding: 6px 9px;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 700;
@@ -231,20 +341,33 @@ h1 {
   cursor: pointer;
 }
 
+.btn-small:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
 .btn-move { background: #334155; color: #e2e8f0; }
 .btn-edit { background: #3b82f6; color: #fff; }
 .btn-delete { background: #ef4444; color: #fff; }
 
 .form-group {
-  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.form-group-mondai {
+  flex: 1;
+  min-height: 92px;
 }
 
 .form-label {
   display: block;
-  font-size: 13px;
+  font-size: 12.5px;
   color: #9da6b6;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .form-textarea {
@@ -252,18 +375,161 @@ h1 {
   background: #222938;
   border: 1px solid #343e52;
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   color: #f2f4f8;
-  font-size: 15px;
+  font-size: 14px;
   font-family: inherit;
-  resize: vertical;
-  min-height: 110px;
+  line-height: 1.45;
 }
 
-@media(max-width:600px) {
-  body { padding: 10px; }
-  .app { padding: 18px 14px; border-radius: 20px; }
-  .admin-toolbar { grid-template-columns: 1fr; }
+.form-textarea-mondai {
+  flex: 1;
+  min-height: 92px;
+  resize: none;
+}
+
+.form-textarea-kotae {
+  height: 82px;
+  min-height: 76px;
+  resize: none;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.save-toast {
+  font-size: 12px;
+  color: #34d399;
+  min-height: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* モーダル */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 14, 0.72);
+  backdrop-filter: blur(4px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal {
+  width: min(820px, 100%);
+  max-height: 88vh;
+  background: #191e27;
+  border: 1px solid #384357;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.6);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.modal-close {
+  background: #2b3342;
+  color: #e2e8f0;
+  border: 1px solid #404c62;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-preview {
+  width: 100%;
+  flex: 1;
+  min-height: 320px;
+  max-height: 55vh;
+  background: #0f131b;
+  color: #e2e8f0;
+  border: 1px solid #2e384b;
+  border-radius: 12px;
+  padding: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  resize: none;
+  overflow: auto;
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.copy-feedback {
+  font-size: 12.5px;
+  color: #34d399;
+  font-weight: 700;
+  min-height: 18px;
+}
+
+@media(max-width: 900px) {
+  html, body {
+    height: auto;
+    overflow: auto;
+  }
+  body {
+    padding: 10px;
+  }
+  .app {
+    height: auto;
+    padding: 16px 12px;
+    border-radius: 20px;
+  }
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .admin-desc {
+    text-align: left;
+  }
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+  .panel-left {
+    overflow: visible;
+  }
+  .form-textarea-mondai {
+    min-height: 140px;
+  }
+  .admin-list {
+    max-height: 420px;
+  }
+}
+
+@media(max-width: 600px) {
+  .admin-toolbar, .modal-actions { grid-template-columns: 1fr; }
   .admin-item { flex-direction: column; align-items: stretch; }
   .admin-actions { justify-content: flex-end; }
 }
@@ -273,8 +539,72 @@ h1 {
 <body>
 
 <div class="app">
-  <div id="screen"></div>
+  <header class="app-header">
+    <h1>問題JSONデータ管理</h1>
+    <p class="admin-desc">
+      左パネルで問題を連続追加・編集し、右パネルで一覧管理できます。<br>
+      shakai.json保存から、プレビュー確認・コピー・ダウンロードを行い、<code>data/shakai.json</code>に上書き配置してください。
+    </p>
+  </header>
+
+  <div class="two-col">
+    <!-- 左カラム：新規問題追加・編集 -->
+    <section class="panel panel-left" aria-label="新規問題の追加・編集">
+      <h2 class="panel-title">
+        <span id="form-heading">新規問題の追加（No.1）</span>
+        <span id="form-mode-badge" class="mode-pill add">追加モード</span>
+      </h2>
+
+      <div class="form-layout">
+        <div class="form-group">
+          <label class="form-label" for="input-grade">学年 (grade)</label>
+          <select id="input-grade" class="grade-select" style="width:100%;"></select>
+        </div>
+
+        <div class="form-group form-group-mondai">
+          <label class="form-label" for="input-mondai">問題文 (mondai) ※Enterで改行可能</label>
+          <textarea id="input-mondai" class="form-textarea form-textarea-mondai" placeholder="問題文を入力してください"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="input-kotae">答え (kotae) ※Enterで改行可能</label>
+          <textarea id="input-kotae" class="form-textarea form-textarea-kotae" placeholder="答えを入力してください"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-primary" id="btn-save-q" type="button" style="flex:1.4;">保存する</button>
+          <button class="btn-secondary" id="btn-cancel-q" type="button" style="flex:1;">クリア</button>
+        </div>
+        <div id="save-toast" class="save-toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 右カラム：メイン管理画面 -->
+    <section class="panel" aria-label="問題一覧・管理">
+      <div id="screen"></div>
+    </section>
+  </div>
+
   <input type="file" id="json-file-input" accept=".json,application/json" style="display:none;">
+</div>
+
+<!-- shakai.json プレビュー＆出力モーダル -->
+<div id="export-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="export-modal-title" class="modal-title">shakai.json プレビュー</h2>
+      <button type="button" class="modal-close" id="btn-close-modal">✕ 閉じる</button>
+    </div>
+
+    <textarea id="json-preview-area" class="modal-preview" readonly spellcheck="false"></textarea>
+
+    <div id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="btn-copy-json">📋 shakai.jsonの内容全体をコピー</button>
+      <button type="button" class="btn-primary" id="btn-download-json">📥 json出力</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -287,6 +617,7 @@ let searchKeyword = "";
 let gradeFilter = "ALL";
 let isDirty = false;
 let loadNotice = "";
+let editingIndex = -1; // -1 は新規追加モード
 
 function normalizeGrade(grade) {
   if (typeof grade !== "string" || !grade.trim()) return "小５";
@@ -323,6 +654,11 @@ function renumberQuestions() {
   }));
 }
 
+function buildJsonString() {
+  renumberQuestions();
+  return JSON.stringify(rawQuestions, null, 2);
+}
+
 async function loadQuestions() {
   try {
     const response = await fetch(DATA_URL, { cache: "no-store" });
@@ -351,6 +687,64 @@ function escapeHtml(str) {
     .replace(/'/g, "&#039;");
 }
 
+function renderGradeSelectOptions(selectEl, selectedGrade) {
+  const normalized = normalizeGrade(selectedGrade);
+  const options = GRADE_OPTIONS.includes(normalized)
+    ? GRADE_OPTIONS
+    : [...GRADE_OPTIONS, normalized];
+  selectEl.innerHTML = options
+    .map(g => `<option value="${escapeHtml(g)}" ${g === normalized ? "selected" : ""}>${escapeHtml(g)}</option>`)
+    .join("");
+}
+
+function syncFormUI(options = {}) {
+  const { focusMondai = false, clearFields = false, message = "" } = options;
+  const headingEl = document.getElementById("form-heading");
+  const badgeEl = document.getElementById("form-mode-badge");
+  const gradeEl = document.getElementById("input-grade");
+  const mondaiEl = document.getElementById("input-mondai");
+  const kotaeEl = document.getElementById("input-kotae");
+  const cancelBtn = document.getElementById("btn-cancel-q");
+  const toastEl = document.getElementById("save-toast");
+
+  const isEdit = editingIndex >= 0 && editingIndex < rawQuestions.length;
+
+  if (isEdit) {
+    const target = rawQuestions[editingIndex];
+    headingEl.textContent = `問題を編集（No.${target.no}）`;
+    badgeEl.textContent = "編集中";
+    badgeEl.classList.remove("add");
+    renderGradeSelectOptions(gradeEl, target.grade);
+    mondaiEl.value = target.mondai;
+    kotaeEl.value = target.kotae;
+    cancelBtn.textContent = "キャンセル";
+  } else {
+    editingIndex = -1;
+    headingEl.textContent = `新規問題の追加（No.${rawQuestions.length + 1}）`;
+    badgeEl.textContent = "追加モード";
+    badgeEl.classList.add("add");
+    if (!gradeEl.options.length) {
+      renderGradeSelectOptions(gradeEl, gradeFilter !== "ALL" ? gradeFilter : "小５");
+    }
+    cancelBtn.textContent = "クリア";
+    if (clearFields) {
+      mondaiEl.value = "";
+      kotaeEl.value = "";
+    }
+  }
+
+  if (message) {
+    toastEl.textContent = message;
+  }
+
+  if (focusMondai) {
+    requestAnimationFrame(() => {
+      mondaiEl.focus();
+      mondaiEl.setSelectionRange(mondaiEl.value.length, mondaiEl.value.length);
+    });
+  }
+}
+
 function renderAdminList() {
   const kw = searchKeyword.trim().toLowerCase();
   const filtered = rawQuestions
@@ -368,7 +762,7 @@ function renderAdminList() {
     });
 
   const listHtml = filtered.map(({ q, idx }) => `
-    <div class="admin-item">
+    <div class="admin-item ${idx === editingIndex ? "is-editing" : ""}">
       <div class="admin-item-info">
         <div class="admin-item-q">
           <span class="grade-pill">${escapeHtml(q.grade)}</span>No.${q.no}: ${escapeHtml(q.mondai)}
@@ -394,45 +788,39 @@ function renderAdminList() {
   ].join("");
 
   document.getElementById("screen").innerHTML = `
-    <div class="admin-container">
-      <h1>問題JSONデータ管理</h1>
-      <p class="admin-desc">
-        社会科の問題（学年つき）を追加・編集・並び替えし、<strong>${EXPORT_FILENAME}</strong> として出力できます。<br>
-        出力後は <code>data/${EXPORT_FILENAME}</code> に上書き配置してください。
-      </p>
+    <div class="status-bar">
+      <span>${escapeHtml(loadNotice)}（全 ${rawQuestions.length} 問 / 表示 ${filtered.length} 問）</span>
+      ${dirtyBadge}
+    </div>
 
-      <div class="status-bar">
-        <span>${escapeHtml(loadNotice)}（全 ${rawQuestions.length} 問 / 表示 ${filtered.length} 問）</span>
-        ${dirtyBadge}
-      </div>
+    <div class="admin-toolbar">
+      <button class="btn-secondary" type="button" onclick="triggerImportJson()">📂 JSON読込</button>
+      <button class="btn-primary" type="button" onclick="openExportModal()">📥 ${EXPORT_FILENAME}保存</button>
+    </div>
 
-      <div class="admin-toolbar">
-        <button class="btn-primary" type="button" onclick="openQuestionForm(-1)">➕ 新規問題を追加</button>
-        <button class="btn-secondary" type="button" onclick="triggerImportJson()">📂 JSON読込</button>
-        <button class="btn-secondary" type="button" onclick="exportJsonFile()">📥 ${EXPORT_FILENAME} 出力</button>
-      </div>
+    <div class="filter-row">
+      <select id="grade-filter" class="grade-select" aria-label="学年で絞り込み">
+        ${gradeFilterOptions}
+      </select>
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="番号（例: 15）・学年（小５）・問題文・答えで検索..."
+        value="${escapeHtml(searchKeyword)}"
+      >
+    </div>
 
-      <div class="filter-row">
-        <select id="grade-filter" class="grade-select" aria-label="学年で絞り込み">
-          ${gradeFilterOptions}
-        </select>
-        <input
-          type="search"
-          id="search-input"
-          class="search-input"
-          placeholder="番号（例: 15）・学年（小５）・問題文・答えで検索..."
-          value="${escapeHtml(searchKeyword)}"
-        >
-      </div>
-
-      <div class="admin-list">
-        ${listHtml || '<div style="color:#9da6b6; text-align:center; padding:24px;">該当する問題がありません</div>'}
-      </div>
+    <div class="admin-list">
+      ${listHtml || '<div style="color:#9da6b6; text-align:center; padding:24px;">該当する問題がありません</div>'}
     </div>
   `;
 
   document.getElementById("grade-filter").addEventListener("change", (e) => {
     gradeFilter = e.target.value;
+    if (editingIndex < 0 && gradeFilter !== "ALL") {
+      renderGradeSelectOptions(document.getElementById("input-grade"), gradeFilter);
+    }
     renderAdminList();
   });
 
@@ -444,6 +832,8 @@ function renderAdminList() {
     nextEl.focus();
     nextEl.setSelectionRange(nextEl.value.length, nextEl.value.length);
   });
+
+  syncFormUI();
 }
 
 window.moveQuestion = function(idx, delta) {
@@ -452,6 +842,10 @@ window.moveQuestion = function(idx, delta) {
   const temp = rawQuestions[idx];
   rawQuestions[idx] = rawQuestions[targetIdx];
   rawQuestions[targetIdx] = temp;
+
+  if (editingIndex === idx) editingIndex = targetIdx;
+  else if (editingIndex === targetIdx) editingIndex = idx;
+
   renumberQuestions();
   isDirty = true;
   renderAdminList();
@@ -461,6 +855,11 @@ window.deleteQuestion = function(idx) {
   const targetNo = rawQuestions[idx]?.no ?? idx + 1;
   if (confirm(`No.${targetNo} を削除しますか？\n削除後、残りの問題は連番に振り直されます。`)) {
     rawQuestions.splice(idx, 1);
+    if (editingIndex === idx) {
+      editingIndex = -1;
+    } else if (editingIndex > idx) {
+      editingIndex -= 1;
+    }
     renumberQuestions();
     isDirty = true;
     renderAdminList();
@@ -468,71 +867,58 @@ window.deleteQuestion = function(idx) {
 };
 
 window.editQuestion = function(idx) {
-  openQuestionForm(idx);
+  editingIndex = idx;
+  renderAdminList();
+  syncFormUI({ focusMondai: true, message: `No.${rawQuestions[idx].no} を編集中です` });
 };
 
-function openQuestionForm(idx) {
-  const isEdit = idx >= 0;
-  const target = isEdit
-    ? rawQuestions[idx]
-    : { no: rawQuestions.length + 1, grade: gradeFilter !== "ALL" ? gradeFilter : "小５", mondai: "", kotae: "" };
+function bindFormEvents() {
+  const saveBtn = document.getElementById("btn-save-q");
+  const cancelBtn = document.getElementById("btn-cancel-q");
 
-  const selectedGrade = normalizeGrade(target.grade);
-  const gradeOptionsHtml = GRADE_OPTIONS.map(g =>
-    `<option value="${g}" ${selectedGrade === g ? "selected" : ""}>${g}</option>`
-  ).join("");
-
-  document.getElementById("screen").innerHTML = `
-    <div class="admin-container">
-      <h1>${isEdit ? `問題を編集（No.${target.no}）` : `新規問題の追加（No.${target.no}）`}</h1>
-
-      <div class="form-group">
-        <label class="form-label" for="input-grade">学年 (grade)</label>
-        <select id="input-grade" class="grade-select" style="width:100%;">
-          ${gradeOptionsHtml}
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="input-mondai">問題文 (mondai) ※Enterで改行可能</label>
-        <textarea id="input-mondai" class="form-textarea" placeholder="問題文を入力してください">${escapeHtml(target.mondai)}</textarea>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="input-kotae">答え (kotae) ※Enterで改行可能</label>
-        <textarea id="input-kotae" class="form-textarea" placeholder="答えを入力してください">${escapeHtml(target.kotae)}</textarea>
-      </div>
-
-      <div style="display:flex; gap:10px; margin-top:20px;">
-        <button class="btn-primary" id="btn-save-q" type="button" style="flex:1;">保存する</button>
-        <button class="btn-secondary" id="btn-cancel-q" type="button" style="flex:1;">キャンセル</button>
-      </div>
-    </div>
-  `;
-
-  document.getElementById("btn-save-q").addEventListener("click", () => {
+  saveBtn.addEventListener("click", () => {
     const gradeVal = normalizeGrade(document.getElementById("input-grade").value);
-    const mondaiVal = document.getElementById("input-mondai").value;
-    const kotaeVal = document.getElementById("input-kotae").value;
+    const mondaiEl = document.getElementById("input-mondai");
+    const kotaeEl = document.getElementById("input-kotae");
+    const mondaiVal = mondaiEl.value;
+    const kotaeVal = kotaeEl.value;
 
     if (!mondaiVal.trim() || !kotaeVal.trim()) {
       alert("問題文と答えの両方を入力してください。");
+      if (!mondaiVal.trim()) mondaiEl.focus();
+      else kotaeEl.focus();
       return;
     }
 
-    if (isEdit) {
-      rawQuestions[idx] = { no: target.no, grade: gradeVal, mondai: mondaiVal, kotae: kotaeVal };
+    let message = "";
+    if (editingIndex >= 0 && editingIndex < rawQuestions.length) {
+      const savedNo = rawQuestions[editingIndex].no;
+      rawQuestions[editingIndex] = { no: savedNo, grade: gradeVal, mondai: mondaiVal, kotae: kotaeVal };
+      editingIndex = -1;
+      message = `No.${savedNo} を更新しました。続けて新規追加できます。`;
     } else {
       rawQuestions.push({ no: rawQuestions.length + 1, grade: gradeVal, mondai: mondaiVal, kotae: kotaeVal });
+      const newNo = rawQuestions.length;
+      message = `No.${newNo} を保存しました。続けて入力できます。`;
     }
 
     renumberQuestions();
     isDirty = true;
     renderAdminList();
+    syncFormUI({ clearFields: true, focusMondai: true, message });
   });
 
-  document.getElementById("btn-cancel-q").addEventListener("click", () => {
+  cancelBtn.addEventListener("click", () => {
+    const wasEdit = editingIndex >= 0;
+    editingIndex = -1;
+    document.getElementById("input-mondai").value = "";
+    document.getElementById("input-kotae").value = "";
     renderAdminList();
+    syncFormUI({
+      clearFields: true,
+      focusMondai: true,
+      message: wasEdit ? "編集をキャンセルし、新規追加モードに戻しました。" : "入力欄をクリアしました。"
+    });
   });
 }
 
@@ -555,19 +941,54 @@ document.getElementById("json-file-input").addEventListener("change", async (e) 
       return;
     }
     rawQuestions = normalized;
+    editingIndex = -1;
     searchKeyword = "";
     gradeFilter = "ALL";
     isDirty = true;
     loadNotice = `${file.name} を読み込みました`;
     renderAdminList();
+    syncFormUI({ clearFields: true, focusMondai: true, message: `${file.name} を読み込みました。` });
   } catch (err) {
     alert("JSONファイルの読み込みに失敗しました。形式を確認してください。");
   }
 });
 
-function exportJsonFile() {
-  renumberQuestions();
-  const jsonString = JSON.stringify(rawQuestions, null, 2);
+function openExportModal() {
+  const modal = document.getElementById("export-modal");
+  const previewArea = document.getElementById("json-preview-area");
+  const feedback = document.getElementById("copy-feedback");
+
+  previewArea.value = buildJsonString();
+  feedback.textContent = "";
+  modal.classList.add("is-open");
+}
+
+function closeExportModal() {
+  document.getElementById("export-modal").classList.remove("is-open");
+}
+
+async function copyJsonToClipboard() {
+  const jsonString = document.getElementById("json-preview-area").value || buildJsonString();
+  const feedback = document.getElementById("copy-feedback");
+
+  try {
+    await navigator.clipboard.writeText(jsonString);
+    feedback.textContent = `${EXPORT_FILENAME} の内容をクリップボードにコピーしました。`;
+  } catch (err) {
+    const area = document.getElementById("json-preview-area");
+    area.focus();
+    area.select();
+    try {
+      document.execCommand("copy");
+      feedback.textContent = `${EXPORT_FILENAME} の内容をクリップボードにコピーしました。`;
+    } catch (_) {
+      feedback.textContent = "コピーに失敗しました。プレビュー欄を選択して手動コピーしてください。";
+    }
+  }
+}
+
+function downloadJsonFile() {
+  const jsonString = document.getElementById("json-preview-area").value || buildJsonString();
   const blob = new Blob([jsonString], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -580,11 +1001,32 @@ function exportJsonFile() {
 
   isDirty = false;
   renderAdminList();
+  document.getElementById("copy-feedback").textContent = `${EXPORT_FILENAME} をダウンロードしました。`;
+}
+
+function bindModalEvents() {
+  document.getElementById("btn-close-modal").addEventListener("click", closeExportModal);
+  document.getElementById("btn-copy-json").addEventListener("click", copyJsonToClipboard);
+  document.getElementById("btn-download-json").addEventListener("click", downloadJsonFile);
+
+  document.getElementById("export-modal").addEventListener("click", (e) => {
+    if (e.target.id === "export-modal") closeExportModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.getElementById("export-modal").classList.contains("is-open")) {
+      closeExportModal();
+    }
+  });
 }
 
 async function initAdmin() {
+  bindFormEvents();
+  bindModalEvents();
+  renderGradeSelectOptions(document.getElementById("input-grade"), "小５");
   await loadQuestions();
   renderAdminList();
+  syncFormUI({ clearFields: true, focusMondai: true });
 }
 
 if (document.readyState === "loading") {
